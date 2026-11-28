@@ -151,7 +151,7 @@ S failed it at L400. The frozen monotone rule therefore gives **L\* = 200**. No 
 
 Full numbers are in `experiments/PLAN.md`. Raw reports are local and gitignored (`reports/v4/`).
 
-## Phase 10 — Protocol v5 (gateway cap × shape) 🟡 FROZEN (rev 3); no stage run
+## Phase 10 — Protocol v5 (S/A/B complete) → X1 (closed at G0) → X2 (G1 complete; G0 blocked on owner)
 
 Design: `docs/PROTOCOL_V5.md` (FROZEN 2026-11-24). ADR-Q19 accepted. No v5 stage is approved for GPU execution.
 
@@ -180,7 +180,12 @@ Design: `docs/PROTOCOL_V5.md` (FROZEN 2026-11-24). ADR-Q19 accepted. No v5 stage
 | X1 closeout | ✅ 2026-11-25: X1 closed at G0 preflight (g0m0 not admissible: A1 FAIL `fb81bef`, equivalence not established; no confirmatory X1 data). `docs/X1_CLOSEOUT.md`; X2 draft proposal `docs/PROTOCOL_X2_DRAFT.md` (not approved, not frozen) |
 | X2 offline preparation | ✅ 2026-11-25: protocol rev 2 (freeze candidate), instrumentation spec + host audit, Q1 sizing (T1s, K 64 x M 40), generator/stage/qualify/analysis/freeze/pins + tests, G1 snapshot daemon (TF, off by default), backup manifest. X2 Freeze 1 NOT executed; nothing live |
 | X2 Freeze 1 + G1 orchestration | ✅ 2026-11-25: X2 Freeze Commit 1 (`4704eb3`, = 6fc5707 candidate); aws_ops x2-inputs + X2 run-stage (ECS Exec qualification); runner entry wrapper; image/entryPoint fixes; readiness check + Wi-Fi baseline; campaign runbook. Nothing live |
+| X2 g1m0 (AWS L4, Qwen) | ✅ 2026-11-25/26: qualification + calA 6/6; low 10 tok/s; the frozen coverage gate refused the original main freeze (`81e9e4f`) → Amendment A2 (stratified competitor arrivals) FROZEN `08b8a27`; A2 main 4/4 blocks, no reruns (`ec0bf6d`); GPU terminated; descriptive summary only |
+| X2 g1m1 (AWS L4, Mistral) | ✅ 2026-11-26/27: qualification PASS; calA freeze refused (live mistral-mode `/tokenize` adds a trailing EOS under concurrency, `aac5bec`/`990774e`) → Amendment A3 (sequential counting) FROZEN `72e6681`; calA 6/6; low 10 tok/s; A2 main 4/4 blocks, 14/14 gates per cell (`7ae04c3`); GPU terminated; descriptive summary only |
+| X2 AWS evidence audit | ✅ 2026-11-27 (read-only): 3,287/3,287 S3 objects == local mirror; CloudWatch exported; cleanup **proposed, not executed** (`docs/X2_AWS_EVIDENCE_AND_CLEANUP.md`). No off-machine backup yet (owner action) |
+| X2 G0 (owned RTX 3090: g0m0, g0m1) | 🚫 offline-ready 2026-11-27 (`docs/X2_G0_READINESS.md`, `docs/X2_G0_RUNBOOK.md`); blocked on owner: wired Ethernet (B-X2-1), host hygiene (B-X2-2), cached snapshots, R7 decision (A2 for G0 main), per-step approvals. ≈ 18–19 h for both, $0 AWS |
+| X2 cross-platform analysis | ⬜ not run (no interim looks); own approval after all admissible platforms complete |
 
-## Verification (this pass)
-`uv run pytest -q` → see Phase 9 report; `ruff` + `mypy` clean;
-`terraform fmt/validate/test` green. No AWS resources created.
+## Verification (last pass, 2026-11-27)
+`uv run pytest -q` → 664 passed, 1 skipped (opt-in real-GPU); `ruff` + `mypy` clean;
+`terraform fmt/validate/test` green. Pins v5/X2/A2/A3/X1/A1 match.
