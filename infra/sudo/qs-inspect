@@ -1,0 +1,30 @@
+#!/bin/bash
+# /usr/local/sbin/qs-inspect  (root:root 0755). Passwordless via /etc/sudoers.d/quotashift-maint, exactly one argument.
+# READ-ONLY root inspections that a normal user cannot do. Prints counts / names / states only; never rules, secrets,
+# tokens, keys or file contents. Changes nothing.
+set -euo pipefail
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+[ "$(id -u)" = 0 ] || { echo "qs-inspect: run via sudo" >&2; exit 3; }
+[ $# -eq 1 ] || { echo "usage: qs-inspect {units|firewall-counts|docker-ps|sshd-auth|disk}" >&2; exit 2; }
+case "$1" in
+  units)
+    for u in ssh NetworkManager docker containerd nvidia-persistenced tailscaled gdm unattended-upgrades apt-daily.timer apt-daily-upgrade.timer; do
+      printf '%s=%s/%s\n' "$u" "$(systemctl is-active "$u" 2>/dev/null || true)" "$(systemctl is-enabled "$u" 2>/dev/null || true)"; done
+    printf 'k3s unit files: %s\n' "$(systemctl list-unit-files --no-legend 2>/dev/null | grep -ci '^k3s' || true)" ;;
+  firewall-counts)
+    for t in iptables ip6tables; do
+      d=$($t-save 2>/dev/null || true)
+      printf '%s rules=%s docker=%s tailscale=%s kube/cni/flannel=%s\n' "$t" "$(grep -c '^-A' <<<"$d" || true)" \
+        "$(grep '^-A' <<<"$d" | grep -c 'DOCKER' || true)" "$(grep '^-A' <<<"$d" | grep -c ' ts-' || true)" \
+        "$(grep '^-A' <<<"$d" | grep -cE 'KUBE-|CNI-|[Ff]lannel' || true)"
+    done ;;
+  docker-ps)
+    docker ps -a --format '{{.Names}} {{.State}} {{.Image}}' 2>/dev/null || echo "docker not available" ;;
+  sshd-auth)
+    sshd -T 2>/dev/null | grep -E '^(pubkeyauthentication|passwordauthentication|kbdinteractiveauthentication|permitrootlogin|authenticationmethods) ' || true ;;
+  disk)
+    df -h / | tail -1
+    du -sh /var/lib/docker /var/lib/containerd /var/log 2>/dev/null || true ;;
+  *) echo "usage: qs-inspect {units|firewall-counts|docker-ps|sshd-auth|disk}" >&2; exit 2 ;;
+esac

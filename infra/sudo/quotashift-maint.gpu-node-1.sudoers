@@ -1,0 +1,14 @@
+# /etc/sudoers.d/quotashift-maint  (gpu-node-1)  root:root 0440. Installed by infra/sudo/install.sh; removed by rollback.sh.
+# QuotaShift least-privilege maintenance for user tb (docs/INFRA_SUDO_POLICY.md). No shell, no wildcards, no
+# sudoedit, no SETENV, run-as root only, every command pinned to an exact argument AND to the helper's SHA-256 digest
+# (sudo refuses if a helper file changes). Everything else still needs tb's password.
+
+Cmnd_Alias QS_INSPECT = \
+    sha256:2cb36602e6c107671584942cead988c0eaddc119fff264a64a52147f4117eebc /usr/local/sbin/qs-inspect units, \
+    sha256:2cb36602e6c107671584942cead988c0eaddc119fff264a64a52147f4117eebc /usr/local/sbin/qs-inspect firewall-counts, \
+    sha256:2cb36602e6c107671584942cead988c0eaddc119fff264a64a52147f4117eebc /usr/local/sbin/qs-inspect docker-ps, \
+    sha256:2cb36602e6c107671584942cead988c0eaddc119fff264a64a52147f4117eebc /usr/local/sbin/qs-inspect sshd-auth, \
+    sha256:2cb36602e6c107671584942cead988c0eaddc119fff264a64a52147f4117eebc /usr/local/sbin/qs-inspect disk
+
+Defaults!QS_INSPECT env_reset, !setenv
+tb ALL=(root) NOPASSWD: QS_INSPECT

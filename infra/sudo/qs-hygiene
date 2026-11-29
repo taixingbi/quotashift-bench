@@ -1,0 +1,43 @@
+#!/bin/bash
+# /usr/local/sbin/qs-hygiene  (root:root 0755). Passwordless via /etc/sudoers.d/quotashift-maint, exactly one argument.
+# X2 G0 host hygiene (B-X2-2): stop / restart a FIXED list of maintenance units for the current boot only.
+# Never disables, masks or edits a unit; never touches ssh, NetworkManager, networking, docker, containerd, NVIDIA,
+# vLLM, gdm or tailscale. State: /run/quotashift (tmpfs, root-only). Log: /var/log/quotashift/qs.log (root-only).
+set -euo pipefail
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+[ "$(id -u)" = 0 ] || { echo "qs-hygiene: run via sudo" >&2; exit 3; }
+[ $# -eq 1 ] || { echo "usage: qs-hygiene {status|plan|apply|revert}" >&2; exit 2; }
+UNITS=(unattended-upgrades.service apt-daily.timer apt-daily-upgrade.timer sysstat-collect.timer fwupd-refresh.timer
+       anacron.timer man-db.timer motd-news.timer update-notifier-download.timer dpkg-db-backup.timer logrotate.timer
+       fstrim.timer)
+STATE_DIR=/run/quotashift; STATE=$STATE_DIR/hygiene.before
+LOG_DIR=/var/log/quotashift
+log() { install -d -o root -g root -m 0700 "$LOG_DIR"; printf '%s qs-hygiene %s by %s\n' "$(date -u +%FT%TZ)" "$*" "${SUDO_USER:-root}" >> "$LOG_DIR/qs.log"; }
+known() { local u; for u in "${UNITS[@]}"; do [ "$u" = "$1" ] && return 0; done; return 1; }
+case "$1" in
+  status)
+    for u in "${UNITS[@]}"; do printf '%s=%s/%s\n' "$u" "$(systemctl is-active "$u" 2>/dev/null || true)" "$(systemctl is-enabled "$u" 2>/dev/null || true)"; done
+    if [ -f "$STATE" ]; then echo "applied this boot: $(tr '\n' ' ' < "$STATE")"; else echo "not applied"; fi ;;
+  plan)
+    for u in "${UNITS[@]}"; do echo "would stop $u (revert: start)"; done ;;
+  apply)
+    [ ! -e "$STATE" ] || { echo "already applied this boot (revert first)" >&2; exit 4; }
+    if pgrep -x apt-get >/dev/null || pgrep -x dpkg >/dev/null || pgrep -x apt >/dev/null; then
+      echo "a package operation is running; refusing" >&2; exit 4; fi
+    install -d -o root -g root -m 0700 "$STATE_DIR"
+    tmp=$(mktemp "$STATE_DIR/.before.XXXXXX")
+    for u in "${UNITS[@]}"; do
+      s=$(systemctl is-active "$u" 2>/dev/null || true)
+      if [ "$s" = active ] || [ "$s" = activating ]; then echo "$u" >> "$tmp"; fi
+    done
+    mv "$tmp" "$STATE"
+    while read -r u; do systemctl stop "$u"; echo "stopped $u"; done < "$STATE"
+    log "apply: $(tr '\n' ' ' < "$STATE")" ;;
+  revert)
+    [ -f "$STATE" ] || { echo "not applied this boot; nothing to revert"; exit 0; }
+    while read -r u; do known "$u" || { echo "unexpected unit in state file: $u" >&2; exit 5; }; done < "$STATE"
+    while read -r u; do systemctl start "$u"; echo "started $u"; done < "$STATE"
+    log "revert: $(tr '\n' ' ' < "$STATE")"; rm -f "$STATE" ;;
+  *) echo "usage: qs-hygiene {status|plan|apply|revert}" >&2; exit 2 ;;
+esac
