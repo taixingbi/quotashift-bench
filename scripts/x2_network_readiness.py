@@ -46,11 +46,19 @@ def host_addr(host: str) -> str:
     return next((ln.split()[1] for ln in out.splitlines() if ln.startswith("hostname ")), host)
 
 
+def hardware_port(listing: str, dev: str) -> str | None:
+    """Hardware Port name for `dev` in `networksetup -listallhardwareports` output (which starts with a blank line)."""
+    for block in listing.strip().split("\n\n"):
+        lines = [ln.strip() for ln in block.strip().splitlines()]
+        if f"Device: {dev}" in lines and lines[0].startswith("Hardware Port: "):
+            return lines[0].split(": ", 1)[1]
+    return None
+
+
 def runner_interface(addr: str) -> dict:
     if platform.system() == "Darwin":
         dev = next((ln.split()[-1] for ln in sh(["route", "-n", "get", addr]).splitlines() if "interface:" in ln), None)
-        ports = sh(["networksetup", "-listallhardwareports"]).split("\n\n")
-        port = next((b.split("\n")[0].split(": ", 1)[1] for b in ports if f"Device: {dev}" in b), None) if dev else None
+        port = hardware_port(sh(["networksetup", "-listallhardwareports"]), dev) if dev else None
         wired = port is not None and not re.search(r"wi-?fi|airport|wireless", port, re.I)
         return {"device": dev, "hardware_port": port, "wired": wired}
     dev = re.search(r" dev (\S+)", sh(["ip", "route", "get", addr]))

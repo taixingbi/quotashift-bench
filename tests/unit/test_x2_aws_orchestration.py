@@ -274,6 +274,17 @@ def test_readiness_stats_and_no_address_leak():
         assert not nr.IPV4.search(f.read_text()), f
 
 
+def test_readiness_hardware_port_handles_leading_blank_and_exact_device():
+    import x2_network_readiness as nr
+    listing = ("\nHardware Port: Ethernet\nDevice: en0\nEthernet Address: x\n\n"
+               "Hardware Port: Wi-Fi\nDevice: en1\nEthernet Address: y\n\n"
+               "Hardware Port: Ethernet Adapter (en10)\nDevice: en10\nEthernet Address: z\n\nVLAN Configurations\n===\n")
+    assert nr.hardware_port(listing, "en0") == "Ethernet"
+    assert nr.hardware_port(listing, "en1") == "Wi-Fi"
+    assert nr.hardware_port(listing, "en10") == "Ethernet Adapter (en10)"
+    assert nr.hardware_port(listing, "en9") is None
+
+
 def test_overlays_are_layered_in_order_and_unknown_ones_refused(tmp_path):
     env = _bins(tmp_path)
     r, log = _run(env, "plan", "research", QUOTASHIFT_OVERLAYS="x2 m1-mistral")
