@@ -322,3 +322,15 @@
     sysstat every 10 min.
   - A reversible script has been prepared, not executed: `scripts/x2_g0_host_hygiene.sh`.
   - The desktop renders on the AMD iGPU, not the RTX 3090.
+- **X2-A5 shortens the idle gap between stages (2026-11-29).**
+  - Under an A5 authorization the next stage starts once its gates pass, usually within minutes. Interactive stages
+    started whenever the owner returned.
+  - The protocol fixes no gap. Each block still begins with a verified prefix-cache reset, boundary snapshots and a
+    15 s guard.
+  - A residual warm-GPU or thermal difference between A5 and interactive stages is possible. It does not depend on
+    outcomes; the stage timestamps are in each STAGE_LOG.
+- **X2-A5 replicates each frozen `main()` live branch rather than calling it.**
+  - Equivalence (same functions, same arguments, same written bytes) is asserted by unit tests against each frozen
+    `main()`.
+  - Changing a frozen driver would break the X2, A2 and A3 pins first, so drift cannot happen silently.
+

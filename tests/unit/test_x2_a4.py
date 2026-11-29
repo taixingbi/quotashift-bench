@@ -162,9 +162,10 @@ def test_post_run_audit(tmp_path):
 def test_pin_write_requires_owner_token(monkeypatch, capsys):
     monkeypatch.delenv("QUOTASHIFT_APPROVED", raising=False)
     monkeypatch.setattr(sys, "argv", ["pin_x2_a4.py", "--write"])
+    before = A4.MANIFEST.read_bytes() if A4.MANIFEST.exists() else None   # frozen 2026-11-29 (babfd44)
     assert pin_x2_a4.main() == 3
     assert "x2_amend_a4" in capsys.readouterr().err
-    assert not A4.MANIFEST.exists()
+    assert (A4.MANIFEST.read_bytes() if A4.MANIFEST.exists() else None) == before
 
 
 def test_manifest_covers_a4_files_and_earlier_manifests():

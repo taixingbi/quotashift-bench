@@ -630,3 +630,33 @@ Written **before** the re-run, from the read-only forensic review of attempt 1 (
   arrival laws, gates, thresholds and hypotheses.
 - **Documents:** `docs/PROTOCOL_X2_AMENDMENT_A4.md`, `docs/X2_AMENDMENT_A4_REVIEW.md`.
 - **Freeze:** pending the owner token `x2_amend_a4`.
+
+## ADR-X2-A5 — X2 Amendment A5: owner pre-authorization of G0 stages (operational) (2026-11-29)
+- **Context:**
+  - Every frozen live X2 driver needs an owner token and a TTY "yes" per stage.
+  - G0 is a chain of stages lasting hours (about 14.7 h for g0m0 calA through g0m1 main). Each "yes" idles the GPU
+    until the owner returns; on 2026-11-29 the rig waited 16:09–17:37 for the calA "yes".
+  - The owner asked for an explicit, auditable, pre-authorized workflow that keeps every scientific parameter and
+    frozen artifact.
+- **Decision:** `scripts/x2_a5.py`, which is not a change to any frozen file.
+  - A one-time authorization manifest names the scope, the exact steps (argv and token), the frozen hashes, the base
+    commit, the server identity, the transport, expiry, revocation, the no-retry rule and the audit locations.
+  - The manifest is committed, approved by the owner, and sealed with `x2_a5_authorize_<id>`.
+  - `exec` re-verifies the authorization for each live step, then calls the same frozen functions the frozen `main()`
+    calls with `interactive_ok=True`. Equivalence is tested against each frozen `main()`.
+  - `run` walks the steps in the frozen runbook order. A gate runs before each step and evidence is checked after it;
+    it stops at the first problem.
+- **Rejected:**
+  - Piping "yes" into stdin, or a fake TTY in production: a hidden bypass.
+  - Setting `QUOTASHIFT_IN_VPC_RUNNER=1` on the Mac: it would mislabel the run as the G1 in-VPC path.
+  - Editing the frozen drivers: it would break the X2, A2 and A3 pins.
+- **Not changed:**
+  - Any measured quantity, sample count, load shape, rate rule, threshold, seed, stopping rule or analysis.
+  - The frozen single-rerun allowance, which stays manual and owner-only; A5 never reruns.
+  - Interactive runs without A5.
+- **Scientific note:**
+  - The only outcome A5 reads is the frozen rate rule's `low` and `low_feasible`, plus the owner's pre-data low = 5
+    stop.
+  - The inter-stage idle time becomes shorter. This is a recorded limitation, not a parameter.
+  - A5 is prospective. g0m0 qualification and all G1 stages keep their interactive provenance.
+
