@@ -1,0 +1,169 @@
+# k3s_remove remove on gpu-node-1 at 2026-11-29T19:52:21Z
+## units
+k3s-agent.service                              enabled         enabled
+k3s=inactive/not-found
+k3s-agent=activating/enabled
+k3s-containerd-compat=inactive/not-found
+## agent env file (key names only)
+  K3S_TOKEN
+  K3S_URL
+## official scripts
+577867e703418433 /usr/local/bin/k3s-agent-uninstall.sh
+6990bdded9a67693 /usr/local/bin/k3s-killall.sh
+## data
+220G	/var/lib/rancher/k3s/agent
+233M	/var/lib/rancher/k3s/data
+233M	/var/lib/rancher/k3s/storage
+7.7M	/var/lib/kubelet
+8.0K	/etc/rancher/node
+116M	/var/log/pods
+156K	/var/log/containers
+## local-path storage (/var/lib/rancher/k3s/storage)
+entries: 163; files: 109; size: 233M
+  drwxrwsrwx root 4096 2026-11-03 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data
+  drwxr-sr-x nobody 4096 2026-11-01 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6C0VH9E04W4K31PS2X0NA0K
+  drwxr-sr-x nobody 4096 2026-11-02 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6DYN2EKT6HK89A9X1SZNKD0
+  drwxr-sr-x nobody 4096 2026-10-19 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5B69MPRHGW2MJ90R89J6QYM
+  drwxr-sr-x nobody 4096 2026-10-21 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5F1WQ7EPF6X9ZJ544238VT3
+  drwxr-sr-x nobody 4096 2026-10-28 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M62BW3NJDAC48XHS5NGQ2ZBD
+  drwxr-sr-x nobody 4096 2026-10-30 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M667F67W4N0MQWZMKWXF8S9J
+  drwxr-sr-x nobody 4096 2026-10-23 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5MV9B0WW0S6J0GQ3NE4QPZK
+  drwxrwsr-x nobody 4096 2026-11-03 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/wal
+  drwxr-sr-x nobody 4096 2026-11-03 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6GH1S7KCV4Q8SE1W9KTRK26
+  drwxr-sr-x nobody 4096 2026-10-28 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M60E2JF4SN6JWKZKFD8ME823
+  drwxr-sr-x nobody 4096 2026-10-26 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5WJFG0H46C0VS51HW3AQQJ4
+  drwxr-sr-x nobody 4096 2026-10-27 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5YG916KFJ51BZ7ZDV0P0PDC
+  drwxr-sr-x nobody 4096 2026-10-29 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M649NN01RZ1ZR6VTTN8W7XZR
+  drwxr-sr-x nobody 4096 2026-10-20 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5D4360P0AKCSNPXQRPH9Y44
+  drwxr-sr-x nobody 4096 2026-11-03 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6GA61WW9KK897Y6EEB1A6ZM
+  drwxr-sr-x nobody 4096 2026-11-03 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6GQXGCW00ZFAVQZ241DM9A5
+  drwxr-sr-x nobody 4096 2026-10-22 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5JXFSPNBYNP8WKXZBN5GQ0P
+  drwxrwsr-x nobody 4096 2026-11-03 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/chunks_head
+  drwxr-sr-x nobody 4096 2026-11-03 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6FWEKPV84905RMXQ92QKF6Y
+  drwxr-sr-x nobody 4096 2026-10-22 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5GZP8FQ6QCKW8YP12SZV0X3
+  drwxr-sr-x nobody 4096 2026-11-03 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6GYS7R8FYFKX7HDWN7RHDJW
+  drwxr-sr-x nobody 4096 2026-10-25 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5RPWDG92W91CE9ZX6WT31NY
+  drwxr-sr-x nobody 4096 2026-10-25 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5TMNYP5CAKQHDZ6AN1PWBEQ
+  drwxr-sr-x nobody 4096 2026-11-03 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6GH1S4VCF37BX2NTD2ZH6S3
+  drwxr-sr-x nobody 4096 2026-10-31 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6A31ZYNW16TRWNXTXAH6Y04
+  drwxr-sr-x nobody 4096 2026-10-31 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6858ERST78TFG88D0Y31FZR
+  -rw-rw-r-- nobody 0 2026-06-15 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/lock
+  drwxr-sr-x nobody 4096 2026-10-24 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5PS2W67CN5EDN5B7MCJCED5
+  -rw-rw-r-- nobody 20001 2026-09-11 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/queries.active
+## k3s containerd images/containers (counts only)
+220G	/var/lib/rancher/k3s/agent/containerd
+## mounts
+## /var/log/containers entries that are NOT symlinks into /var/log/pods
+## /var/log/pods namespaces
+      1 argocd
+      7 gpu-operator
+      2 kube-system
+      2 monitoring
+      1 vllm
+## iptables
+iptables rules total=12 k3s_related=0
+ip6tables rules total=7 k3s_related=0
+## docker containers (names/state only)
+vllm_reranker exited
+vllm-embedding exited
+dcgm-exporter exited
+## system containerd namespaces
+NAME LABELS 
+moby        
+pvc guard passed: pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data (109 files, 233M)
+guards passed
+## before
+iptables rules total=12 k3s_related=0
+ip6tables rules total=7 k3s_related=0
+## 0 owner-authorized deletion of local-path volume pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data
+deleted /var/lib/rancher/k3s/storage
+## 2 official uninstall
++ id -u
++ [ 0 -eq 0 ]
++ K3S_DATA_DIR=/var/lib/rancher/k3s
++ /usr/local/bin/k3s-killall.sh
++ [ -s /etc/systemd/system/k3s-agent.service ]
++ basename /etc/systemd/system/k3s-agent.service
++ systemctl stop k3s-agent.service
++ [ -x /etc/init.d/k3s* ]
++ killtree
++ kill -9
++ do_unmount_and_remove /run/k3s
++ set +x
++ do_unmount_and_remove /var/lib/kubelet/pods
++ set +x
++ do_unmount_and_remove /var/lib/kubelet/plugins
++ set +x
++ do_unmount_and_remove /run/netns/cni-
++ set +x
++ ip netns show
++ grep cni-
++ xargs -r -t -n 1 ip netns delete
++ remove_interfaces
++ ip link show
++ grep master cni0
++ read ignore iface ignore
++ ip link delete cni0
+Cannot find device "cni0"
++ ip link delete flannel.1
+Cannot find device "flannel.1"
++ ip link delete flannel-v6.1
+Cannot find device "flannel-v6.1"
++ ip link delete kube-ipvs0
+Cannot find device "kube-ipvs0"
++ ip link delete flannel-wg
+Cannot find device "flannel-wg"
++ ip link delete flannel-wg-v6
+Cannot find device "flannel-wg-v6"
++ command -v tailscale
++ [ -n /usr/bin/tailscale ]
++ tailscale set --advertise-routes=
++ rm -rf /var/lib/cni/
++ iptables-save
++ grep -v KUBE-
++ grep -v CNI-
++ grep -iv flannel
++ iptables-restore
++ ip6tables-save
++ grep -v KUBE-
++ grep -v CNI-
++ grep -iv flannel
++ ip6tables-restore
++ command -v systemctl
+/usr/bin/systemctl
++ systemctl disable k3s-agent
+Removed "/etc/systemd/system/multi-user.target.wants/k3s-agent.service".
++ systemctl reset-failed k3s-agent
+Failed to reset failed state of unit k3s-agent.service: Unit k3s-agent.service not loaded.
++ systemctl daemon-reload
++ command -v rc-update
++ rm -f /etc/systemd/system/k3s-agent.service
++ rm -f /etc/systemd/system/k3s-agent.service.env
++ trap remove_uninstall EXIT
++ [ -L /usr/local/bin/kubectl ]
++ rm -f /usr/local/bin/kubectl
++ [ -L /usr/local/bin/crictl ]
++ rm -f /usr/local/bin/crictl
++ [ -L /usr/local/bin/ctr ]
++ rm -rf /etc/rancher/k3s
++ rm -rf /run/k3s
++ rm -rf /run/flannel
++ clean_mounted_directory /var/lib/rancher/k3s
++ grep -q  /var/lib/rancher/k3s /proc/mounts
++ rm -rf /var/lib/rancher/k3s
++ return 0
++ rm -rf /var/lib/kubelet
++ rm -f /usr/local/bin/k3s
++ rm -f /usr/local/bin/k3s-killall.sh
++ type yum
++ type rpm-ostree
++ type zypper
++ remove_uninstall
++ rm -f /usr/local/bin/k3s-agent-uninstall.sh
+## 3 k3s-only leftovers
+## after
+iptables rules total=12 k3s_related=0
+ip6tables rules total=7 k3s_related=0
+## remaining
+none of the k3s paths remain
+# done 2026-11-29T19:52:32Z

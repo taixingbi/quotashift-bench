@@ -1,0 +1,123 @@
+# k3s_remove remove on gpu-node-1 at 2026-11-29T19:45:54Z
+## units
+k3s-agent.service                              enabled         enabled
+k3s=inactive/not-found
+k3s-agent=activating/enabled
+k3s-containerd-compat=inactive/not-found
+## agent env file (key names only)
+  K3S_TOKEN
+  K3S_URL
+## official scripts
+577867e703418433 /usr/local/bin/k3s-agent-uninstall.sh
+6990bdded9a67693 /usr/local/bin/k3s-killall.sh
+## data
+220G	/var/lib/rancher/k3s/agent
+233M	/var/lib/rancher/k3s/data
+233M	/var/lib/rancher/k3s/storage
+7.7M	/var/lib/kubelet
+8.0K	/etc/rancher/node
+116M	/var/log/pods
+156K	/var/log/containers
+## local-path storage (/var/lib/rancher/k3s/storage)
+entries: 163; files: 109; size: 233M
+  drwxrwsrwx root 4096 2026-11-03 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data
+  drwxr-sr-x nobody 4096 2026-11-01 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6C0VH9E04W4K31PS2X0NA0K
+  drwxr-sr-x nobody 4096 2026-11-02 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6DYN2EKT6HK89A9X1SZNKD0
+  drwxr-sr-x nobody 4096 2026-10-19 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5B69MPRHGW2MJ90R89J6QYM
+  drwxr-sr-x nobody 4096 2026-10-21 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5F1WQ7EPF6X9ZJ544238VT3
+  drwxr-sr-x nobody 4096 2026-10-28 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M62BW3NJDAC48XHS5NGQ2ZBD
+  drwxr-sr-x nobody 4096 2026-10-30 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M667F67W4N0MQWZMKWXF8S9J
+  drwxr-sr-x nobody 4096 2026-10-23 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5MV9B0WW0S6J0GQ3NE4QPZK
+  drwxrwsr-x nobody 4096 2026-11-03 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/wal
+  drwxr-sr-x nobody 4096 2026-11-03 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6GH1S7KCV4Q8SE1W9KTRK26
+  drwxr-sr-x nobody 4096 2026-10-28 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M60E2JF4SN6JWKZKFD8ME823
+  drwxr-sr-x nobody 4096 2026-10-26 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5WJFG0H46C0VS51HW3AQQJ4
+  drwxr-sr-x nobody 4096 2026-10-27 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5YG916KFJ51BZ7ZDV0P0PDC
+  drwxr-sr-x nobody 4096 2026-10-29 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M649NN01RZ1ZR6VTTN8W7XZR
+  drwxr-sr-x nobody 4096 2026-10-20 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5D4360P0AKCSNPXQRPH9Y44
+  drwxr-sr-x nobody 4096 2026-11-03 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6GA61WW9KK897Y6EEB1A6ZM
+  drwxr-sr-x nobody 4096 2026-11-03 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6GQXGCW00ZFAVQZ241DM9A5
+  drwxr-sr-x nobody 4096 2026-10-22 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5JXFSPNBYNP8WKXZBN5GQ0P
+  drwxrwsr-x nobody 4096 2026-11-03 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/chunks_head
+  drwxr-sr-x nobody 4096 2026-11-03 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6FWEKPV84905RMXQ92QKF6Y
+  drwxr-sr-x nobody 4096 2026-10-22 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5GZP8FQ6QCKW8YP12SZV0X3
+  drwxr-sr-x nobody 4096 2026-11-03 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6GYS7R8FYFKX7HDWN7RHDJW
+  drwxr-sr-x nobody 4096 2026-10-25 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5RPWDG92W91CE9ZX6WT31NY
+  drwxr-sr-x nobody 4096 2026-10-25 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5TMNYP5CAKQHDZ6AN1PWBEQ
+  drwxr-sr-x nobody 4096 2026-11-03 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6GH1S4VCF37BX2NTD2ZH6S3
+  drwxr-sr-x nobody 4096 2026-10-31 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6A31ZYNW16TRWNXTXAH6Y04
+  drwxr-sr-x nobody 4096 2026-10-31 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6858ERST78TFG88D0Y31FZR
+  -rw-rw-r-- nobody 0 2026-06-15 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/lock
+  drwxr-sr-x nobody 4096 2026-10-24 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5PS2W67CN5EDN5B7MCJCED5
+  -rw-rw-r-- nobody 20001 2026-09-11 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/queries.active
+## k3s containerd images/containers (counts only)
+220G	/var/lib/rancher/k3s/agent/containerd
+## mounts
+## /var/log/containers entries that are NOT symlinks into /var/log/pods
+## /var/log/pods namespaces
+      1 argocd
+      7 gpu-operator
+      2 kube-system
+      2 monitoring
+      1 vllm
+## iptables
+iptables rules total=12 k3s_related=0
+ip6tables rules total=7 k3s_related=0
+## docker containers (names/state only)
+vllm_reranker exited
+vllm-embedding exited
+dcgm-exporter exited
+## system containerd namespaces
+NAME LABELS 
+moby        
+GUARD: local-path storage holds files; REFUSING (owner must decide):
+  1103657 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6C0VH9E04W4K31PS2X0NA0K/index
+  10826499 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6C0VH9E04W4K31PS2X0NA0K/chunks/000001
+  900 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6C0VH9E04W4K31PS2X0NA0K/meta.json
+  9 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6C0VH9E04W4K31PS2X0NA0K/tombstones
+  1103689 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6DYN2EKT6HK89A9X1SZNKD0/index
+  10811197 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6DYN2EKT6HK89A9X1SZNKD0/chunks/000001
+  900 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6DYN2EKT6HK89A9X1SZNKD0/meta.json
+  9 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6DYN2EKT6HK89A9X1SZNKD0/tombstones
+  939842 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5B69MPRHGW2MJ90R89J6QYM/index
+  8610318 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5B69MPRHGW2MJ90R89J6QYM/chunks/000001
+  899 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5B69MPRHGW2MJ90R89J6QYM/meta.json
+  9 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5B69MPRHGW2MJ90R89J6QYM/tombstones
+  939810 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5F1WQ7EPF6X9ZJ544238VT3/index
+  8571507 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5F1WQ7EPF6X9ZJ544238VT3/chunks/000001
+  899 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5F1WQ7EPF6X9ZJ544238VT3/meta.json
+  9 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5F1WQ7EPF6X9ZJ544238VT3/tombstones
+  939810 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M62BW3NJDAC48XHS5NGQ2ZBD/index
+  8570197 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M62BW3NJDAC48XHS5NGQ2ZBD/chunks/000001
+  899 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M62BW3NJDAC48XHS5NGQ2ZBD/meta.json
+  9 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M62BW3NJDAC48XHS5NGQ2ZBD/tombstones
+  939810 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M667F67W4N0MQWZMKWXF8S9J/index
+  8583521 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M667F67W4N0MQWZMKWXF8S9J/chunks/000001
+  899 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M667F67W4N0MQWZMKWXF8S9J/meta.json
+  9 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M667F67W4N0MQWZMKWXF8S9J/tombstones
+  939826 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5MV9B0WW0S6J0GQ3NE4QPZK/index
+  8580317 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5MV9B0WW0S6J0GQ3NE4QPZK/chunks/000001
+  899 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5MV9B0WW0S6J0GQ3NE4QPZK/meta.json
+  9 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5MV9B0WW0S6J0GQ3NE4QPZK/tombstones
+  98304 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/wal/checkpoint.00002511/00000000
+  8585216 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/wal/00002514
+  3141632 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/wal/00002515
+  8585216 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/wal/00002512
+  8585216 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/wal/00002513
+  639673 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6GH1S7KCV4Q8SE1W9KTRK26/index
+  3598819 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6GH1S7KCV4Q8SE1W9KTRK26/chunks/000001
+  700 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6GH1S7KCV4Q8SE1W9KTRK26/meta.json
+  9 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M6GH1S7KCV4Q8SE1W9KTRK26/tombstones
+  939826 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M60E2JF4SN6JWKZKFD8ME823/index
+  8576404 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M60E2JF4SN6JWKZKFD8ME823/chunks/000001
+  899 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M60E2JF4SN6JWKZKFD8ME823/meta.json
+  9 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M60E2JF4SN6JWKZKFD8ME823/tombstones
+  939826 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5WJFG0H46C0VS51HW3AQQJ4/index
+  8575810 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5WJFG0H46C0VS51HW3AQQJ4/chunks/000001
+  899 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5WJFG0H46C0VS51HW3AQQJ4/meta.json
+  9 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5WJFG0H46C0VS51HW3AQQJ4/tombstones
+  939862 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5YG916KFJ51BZ7ZDV0P0PDC/index
+  8587814 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5YG916KFJ51BZ7ZDV0P0PDC/chunks/000001
+  899 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5YG916KFJ51BZ7ZDV0P0PDC/meta.json
+  9 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M5YG916KFJ51BZ7ZDV0P0PDC/tombstones
+  939810 /var/lib/rancher/k3s/storage/pvc-86be03dc-1698-40d1-860b-af8ce296b982_monitoring_prometheus-data/01M649NN01RZ1ZR6VTTN8W7XZR/index

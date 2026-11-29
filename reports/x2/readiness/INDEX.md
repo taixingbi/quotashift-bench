@@ -15,3 +15,5 @@ measurement, whatever interface the ICMP and ssh checks used. The wired HTTP fig
 | `2026-11-29T184142_host-preflight-gpu-node-2.json` | `b2f7be676d33900d` | Phase 3 read-only host preflight (`scripts/x2_g0_host_preflight.py`) | vLLM env, running server vs template, cached snapshots, GPU, units, memory/load, ssh snapshot transport |
 | `2026-11-29T192644_host-preflight-gpu-node-2.json` | `131b1f4124979f2e` | host preflight after the FRESH g0m0 server start (template flags/env equal) | — |
 | `2026-11-29T192655_pre-qual-g0m0.json` | `558bb12f1582d689` | B-X2-1 re-check before g0m0 qualification | http_health on the A4 wired URL; http_on_wired true |
+| `2026-11-29T195341_post-k3s-removal.json` | `5331c9ed5e7889ce` | B-X2-1 re-check after the K3s removal (docs/INFRA_K3S_REMOVAL.md) | http_health on the A4 wired URL; http_on_wired true |
+| `2026-11-29T195426_host-preflight-gpu-node-2.json` | `a7237da3c9153058` | host preflight after the K3s removal (no k3s-agent) | — |

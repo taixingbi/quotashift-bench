@@ -4,8 +4,11 @@
 - This is infrastructure cleanup, not part of the X2 protocol. It changes no frozen artifact.
 - It runs before g0m0 qualification, so the G0 host baseline (snapshot inventory, readiness) is taken after removal.
 
-**Status:** Phase 1 audit complete, read-only, 2026-11-29 14:36–14:45 EST. Phase 2 needs the owner's sudo
-(`scripts/infra/k3s_remove.sh`).
+**Status: COMPLETE on both hosts (2026-11-29).**
+- gpu-node-2 was removed at 14:45 EST.
+- gpu-node-1 was removed at 14:52 EST, after the owner explicitly authorized deleting the Prometheus PVC.
+- The owner ran every step with interactive sudo; no credential was handled or logged.
+- Logs are in `reports/infra/k3s/`, with no secrets (env file key names only) and no addresses.
 
 ## Phase 1: safety audit (read-only, no sudo)
 
@@ -81,3 +84,47 @@
 - Logs go to `~tb/x2/k3s_<host>_{inspect,remove}.log`, with no secrets.
 
 The owner runs it sequentially, gpu-node-2 then gpu-node-1. Claude verifies each host before the next.
+
+## Phase 2 execution
+
+| Host | Run | Result |
+|---|---|---|
+| gpu-node-2 | `remove` (14:45:49 EST; script `26dcca42…`) | guards passed (no storage); compat unit disabled and removed; official uninstall ran to completion; leftovers removed. iptables k3s-related rules 0 before and 0 after (12/7 total). "none of the k3s paths remain" |
+| gpu-node-1 | `remove` (14:45:54 EST) | **refused by the storage guard**, with no change. Local-path storage held one volume, `pvc-86be03dc-…_monitoring_prometheus-data`: Prometheus TSDB, 109 files, 233 MB, blocks from 2026-10-19 to 11-03. The run also showed **220 GB of k3s containerd images** under `agent/containerd`. A `pipefail` early exit in the guard listing was found and fixed; the run was still fail-closed |
+| gpu-node-1 | `remove --delete-storage-pvc pvc-86be03dc-…` (14:52:21 EST; script `0a521e15…`), after owner authorization: "I do not need the historical Prometheus data … explicitly authorize permanent deletion" | PVC guard passed: the only entry, a real directory, nothing mounted, no process using it, no k3s shim. That one volume was deleted, then the official uninstall ran to completion; leftovers removed. iptables k3s-related 0/0. "none of the k3s paths remain" |
+
+**PVC guard tests** (non-root, scratch directory on gpu-node-1): an exact single PVC passes; an extra entry, a bad
+name, an open file, a working directory inside the volume, and a symlink are all refused.
+
+## Phase 3 and 4 verification (read-only, 14:53 EST)
+
+| Check | gpu-node-1 | gpu-node-2 |
+|---|---|---|
+| k3s unit files, active units, processes | 0 / inactive / 0 | 0 / inactive / 0 |
+| `k3s`, `kubectl`, `crictl`, `ctr` (k3s symlink) | absent | absent |
+| `/var/lib/rancher`, `/etc/rancher`, `/var/lib/kubelet`, `/run/k3s`, `/run/flannel`, `/var/lib/cni`, pod logs | absent | absent |
+| `/etc/cni` | absent | `net.d` present, empty and root 0700, recreated 14:45 by the **system containerd** CRI plugin (its default CNI conf dir; no package owns it). Not k3s-owned; left |
+| k3s mounts, cni/flannel interfaces, 10.42/10.43 routes, cni netns, startup refs | 0 | 0 |
+| iptables rules matching KUBE-, CNI- or flannel | 0 | 0 |
+| Disk `/` after | 293 G used, 506 G free (the 220 GB of k3s images are gone) | 180 G used, 686 G free |
+
+The state diff before and after (14:41 vs 14:53) covers running services, enabled units, addresses, routes, GPU, vLLM
+processes, HF cache sizes, docker/containerd/tailscaled/NetworkManager/ssh/nvidia-persistenced, DNS and HTTPS.
+- **The only difference** is the k3s units no longer being enabled: `k3s-agent` on both hosts, plus
+  `k3s-containerd-compat` on gpu-node-2.
+- No unrelated service was stopped or changed.
+- Wired 10.10.10.1 and 10.10.10.2 are unchanged. Default routes still go through Wi-Fi, and internet works
+  (HTTPS 200).
+- RTX 3090 drivers 595.71.05 and 595.99.02 are healthy.
+- The same vLLM processes are still running (pids unchanged), and both serve Qwen over the wired network.
+
+**X2 G0 readiness after cleanup (gpu-node-2):**
+- `2026-11-29T195341_post-k3s-removal.json`: network ready, ICMP 0 % loss, `/health` median 3.17 ms, HTTP on wired.
+- `…195426_host-preflight-gpu-node-2.json`: flags and env equal the template, vLLM 0.17.1, snapshot transport OK.
+- A4 preflight: `ready: true`.
+
+**Left alone, by design:**
+- Docker, with 3 exited containers on gpu-node-1: `vllm_reranker`, `vllm-embedding`, `dcgm-exporter`.
+- System containerd and its config, which has an nvidia default runtime.
+- `/usr/local/nvidia` (GPU Operator toolkit files) and the nvidia-container-toolkit packages.
+- `/etc/docker/daemon.json`, tailscale and fly.

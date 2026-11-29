@@ -1,0 +1,138 @@
+# k3s_remove remove on gpu-node-2 at 2026-11-29T19:45:02Z
+## units
+k3s-agent.service                              enabled         enabled
+k3s-containerd-compat.service                  enabled         enabled
+k3s=inactive/not-found
+k3s-agent=activating/enabled
+k3s-containerd-compat=failed/enabled
+## agent env file (key names only)
+  K3S_TOKEN
+  K3S_URL
+## official scripts
+577867e703418433 /usr/local/bin/k3s-agent-uninstall.sh
+6990bdded9a67693 /usr/local/bin/k3s-killall.sh
+## data
+221G	/var/lib/rancher/k3s/agent
+233M	/var/lib/rancher/k3s/data
+912K	/var/lib/kubelet
+8.0K	/etc/rancher/node
+58M	/var/log/pods
+148K	/var/log/containers
+## local-path storage (/var/lib/rancher/k3s/storage)
+absent
+## k3s containerd images/containers (counts only)
+221G	/var/lib/rancher/k3s/agent/containerd
+## mounts
+## /var/log/containers entries that are NOT symlinks into /var/log/pods
+## /var/log/pods namespaces
+      1 ai-prod
+      7 gpu-operator
+      2 kube-system
+      1 monitoring
+      1 vllm
+## iptables
+iptables rules total=22 k3s_related=0
+ip6tables rules total=7 k3s_related=0
+## docker containers (names/state only)
+vllm_reranker exited
+vllm-embedding exited
+dcgm-exporter exited
+## system containerd namespaces
+NAME LABELS 
+moby        
+guards passed
+## before
+iptables rules total=22 k3s_related=0
+ip6tables rules total=7 k3s_related=0
+## 1 compat unit
+Removed "/etc/systemd/system/multi-user.target.wants/k3s-containerd-compat.service".
+## 2 official uninstall
++ id -u
++ [ 0 -eq 0 ]
++ K3S_DATA_DIR=/var/lib/rancher/k3s
++ /usr/local/bin/k3s-killall.sh
++ [ -s /etc/systemd/system/k3s-agent.service ]
++ basename /etc/systemd/system/k3s-agent.service
++ systemctl stop k3s-agent.service
++ [ -x /etc/init.d/k3s* ]
++ killtree
++ kill -9
++ do_unmount_and_remove /run/k3s
++ set +x
++ do_unmount_and_remove /var/lib/kubelet/pods
++ set +x
++ do_unmount_and_remove /var/lib/kubelet/plugins
++ set +x
++ do_unmount_and_remove /run/netns/cni-
++ set +x
++ ip netns show
++ grep cni-
++ xargs -r -t -n 1 ip netns delete
++ remove_interfaces
++ ip link show
++ grep master cni0
++ read ignore iface ignore
++ ip link delete cni0
+Cannot find device "cni0"
++ ip link delete flannel.1
+Cannot find device "flannel.1"
++ ip link delete flannel-v6.1
+Cannot find device "flannel-v6.1"
++ ip link delete kube-ipvs0
+Cannot find device "kube-ipvs0"
++ ip link delete flannel-wg
+Cannot find device "flannel-wg"
++ ip link delete flannel-wg-v6
+Cannot find device "flannel-wg-v6"
++ command -v tailscale
++ [ -n  ]
++ rm -rf /var/lib/cni/
++ iptables-save
++ grep -v KUBE-
++ grep -v CNI-
++ grep -iv flannel
++ iptables-restore
++ ip6tables-save
++ grep -v KUBE-
++ grep -v CNI-
++ ip6tables-restore
++ grep -iv flannel
++ command -v systemctl
+/usr/bin/systemctl
++ systemctl disable k3s-agent
+Removed "/etc/systemd/system/multi-user.target.wants/k3s-agent.service".
++ systemctl reset-failed k3s-agent
+Failed to reset failed state of unit k3s-agent.service: Unit k3s-agent.service not loaded.
++ systemctl daemon-reload
++ command -v rc-update
++ rm -f /etc/systemd/system/k3s-agent.service
++ rm -f /etc/systemd/system/k3s-agent.service.env
++ trap remove_uninstall EXIT
++ [ -L /usr/local/bin/kubectl ]
++ rm -f /usr/local/bin/kubectl
++ [ -L /usr/local/bin/crictl ]
++ rm -f /usr/local/bin/crictl
++ [ -L /usr/local/bin/ctr ]
++ rm -f /usr/local/bin/ctr
++ rm -rf /etc/rancher/k3s
++ rm -rf /run/k3s
++ rm -rf /run/flannel
++ clean_mounted_directory /var/lib/rancher/k3s
++ grep -q  /var/lib/rancher/k3s /proc/mounts
++ rm -rf /var/lib/rancher/k3s
++ return 0
++ rm -rf /var/lib/kubelet
++ rm -f /usr/local/bin/k3s
++ rm -f /usr/local/bin/k3s-killall.sh
++ type yum
++ type rpm-ostree
++ type zypper
++ remove_uninstall
++ rm -f /usr/local/bin/k3s-agent-uninstall.sh
+## 3 k3s-only leftovers
+## after
+iptables rules total=22 k3s_related=0
+ip6tables rules total=7 k3s_related=0
+## remaining
+none of the k3s paths remain
+# done 2026-11-29T19:45:49Z
