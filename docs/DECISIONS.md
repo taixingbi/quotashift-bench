@@ -597,3 +597,36 @@ Written **before** the re-run, from the read-only forensic review of attempt 1 (
 - **Not changed:** the frozen drivers, A2, A3, every protocol file and every threshold.
 - **Recommended for owner decision:** use A2 for G0 main, as on G1.
 - **Documents:** `docs/X2_G0_READINESS.md`, `docs/X2_G0_RUNBOOK.md`, `docs/X2_AWS_EVIDENCE_AND_CLEANUP.md`.
+
+## ADR-X2-A4 — X2 Amendment A4: G0 wired transport (DRAFT; owner decision, not frozen) (2026-11-29)
+- **Context:**
+  - The X2 Freeze 1 G0 target files pin `backend_url` to the gpu-node-2 Wi-Fi address. They were frozen before the
+    wired network existed.
+  - B-X2-1, which predates every G0 measurement, requires the G0 measured path to be wired.
+  - The wired network 10.10.10.0/24 has no gateway, so the frozen URL can never use it.
+- **Owner decisions (2026-11-29):**
+  - both G0 models run on gpu-node-2, sequentially;
+  - addresses: runner 10.10.10.10, gpu-node-2 serving and SSH 10.10.10.2;
+  - gpu-node-1 stays outside X2;
+  - X2-A2 for both G0 main stages; X2-A3 only for Mistral counting;
+  - every frozen artifact is preserved.
+- **Decision:** a load-time overlay, `quotashift.x2.transport_a4`, called from the previously unpinned
+  `quotashift.targets.load_target`.
+  - It replaces exactly `backend_url` with `http://10.10.10.2:8000` for `x2-g0-qwen` and `x2-g0-mistral` only.
+  - It applies only to target files whose bytes equal their X2 Freeze 1 pins.
+  - Activation: `QUOTASHIFT_X2_TRANSPORT=X2-A4`.
+- **Fail-closed rules:**
+  - a G0 target with the variable unset, an unknown value, a missing or changed A4 freeze, or a non-wired
+    `QUOTASHIFT_X2_SSH_HOST` is refused;
+  - the frozen drivers load the target after their approval and TTY checks and before any request, so a forgotten
+    override costs no traffic and no qualification attempt.
+- **Rejected:**
+  - editing the pinned target files (would break X2 Freeze 1);
+  - a new target file such as `x2-g0w-qwen.yaml` (the frozen Wi-Fi targets would stay loadable, so forgetting the
+    switch would silently run over Wi-Fi, and the pinned runbook and records name the frozen targets);
+  - a `QUOTASHIFT_BACKEND_URL`-style free-form override (it does not fail closed and accepts any address);
+  - changing `/etc/hosts` or DNS (invisible to provenance).
+- **Not changed:** every v5, X2, A2, A3, X1 and A1 byte; models, revisions, flags, prompts, tokens, counters, seeds,
+  arrival laws, gates, thresholds and hypotheses.
+- **Documents:** `docs/PROTOCOL_X2_AMENDMENT_A4.md`, `docs/X2_AMENDMENT_A4_REVIEW.md`.
+- **Freeze:** pending the owner token `x2_amend_a4`.

@@ -1,0 +1,30 @@
+{
+ "kind": "X2 Amendment A4 CANDIDATE (non-binding)",
+ "created_utc": "2026-11-29T18:42:12.710202+00:00",
+ "files": {
+  "docs/PROTOCOL_X2_AMENDMENT_A4.md": "4b18a9db4174bbf72f0e0287c6d722eb0b98e5986fcd5a37747e564488179ebf",
+  "src/quotashift/x2/transport_a4.py": "fb06ed0d24e2aba9a03f048f2dfc1a92c99cd77c4d2748f504714bc7122d33e7",
+  "src/quotashift/targets.py": "e9865ccb3754457a140de7b3f8f22f6f6a9321244b06392813d348973dfb6bb1",
+  "scripts/pin_x2_a4.py": "f4ce7f9ccc04bbb75cfedd318ab1b06fa4f838a2568ef46accd7b62ae6568633",
+  "scripts/x2_a4_validate.py": "a4d2a88a851eb61eebda91f3bbbfa55b45d8c4825b0edb3e6bb79133d10f153b"
+ },
+ "earlier_manifests_sha256": {
+  "experiments/v5/FROZEN_SHA256.json": "e8aa80835c2f99a5b9ccec028fef2dba44196c176c0794329612510f7c3ceca2",
+  "experiments/x2/FROZEN_SHA256.json": "b50334681adf26b6524d47bbea98ccb983ada6365ed3871473a1848c1df27787",
+  "experiments/x2_a2/AMENDMENT_A2_SHA256.json": "def1e467f9a7f8b708c1f05ce8153fbcf05ef9c8e9760ba749ec93551c2ed8ed",
+  "experiments/x2_a3/AMENDMENT_A3_SHA256.json": "28316c900f4eef5b6dfcdf8bc809c60ba1246e5b5cdb32abf8fc317a66bd847f",
+  "experiments/x1/FROZEN_SHA256.json": "39ae158cb36389fb6e1e9a0fa1b59d2990267be04800a031b504f86e7aa216f9",
+  "experiments/x1/AMENDMENT_A1_SHA256.json": "d99bdbae58b24a3ef53523d07021bcd50d847aec45de741d1ab68b5bdce2a032"
+ },
+ "overlay": {
+  "field": "backend_url",
+  "from": "http://192.168.86.176:8000",
+  "to": "http://10.10.10.2:8000",
+  "targets_and_frozen_sha256": {
+   "x2-g0-qwen": "e20f5e4d0c318aac253bea8f70b4aa58c67f23352b2df2b35df6b464b4cc4144",
+   "x2-g0-mistral": "0cbb88dc23b0455f02f290ea12546e9340111d5699ac65b41802449e90faee03"
+  }
+ },
+ "activation": "QUOTASHIFT_X2_TRANSPORT=X2-A4; required for x2-g0-* (unset -> refused); QUOTASHIFT_X2_SSH_HOST, when set, must resolve to 10.10.10.2",
+ "unchanged": "every byte of the v5, X2 Freeze 1, X2-A2, X2-A3, X1, A1 artifacts incl. both G0 target files; models, revisions, vLLM flags, max_model_len, prompts, request shapes, token counts and counters, seeds, arrival laws, rates, SLOs, thresholds, gates, hypotheses, analysis; G1 targets; host gpu-node-2 (RTX 3090)"
+}

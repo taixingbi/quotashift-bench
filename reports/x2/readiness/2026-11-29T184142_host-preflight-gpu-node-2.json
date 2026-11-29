@@ -1,0 +1,133 @@
+{
+ "utc": "2026-11-29T18:41:42.946489+00:00",
+ "label": "host-preflight-gpu-node-2 (read-only; X2 G0 Phase 3)",
+ "ssh_destination": "explicit wired address (alias gpu-node-2 still resolves to Wi-Fi)",
+ "vllm_env": {
+  "vllm": "0.17.1",
+  "torch": "2.10.0+cu128",
+  "transformers": "4.57.6"
+ },
+ "running_server": {
+  "running": true,
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "flags": [
+   "--host",
+   "<any>",
+   "--port",
+   "8000",
+   "--dtype",
+   "float16",
+   "--max-model-len",
+   "4096",
+   "--gpu-memory-utilization",
+   "0.80",
+   "--enable-prefix-caching",
+   "--enable-prompt-tokens-details",
+   "--max-num-seqs",
+   "256",
+   "--max-num-batched-tokens",
+   "2048"
+  ],
+  "template_flags": [
+   "--host",
+   "<any>",
+   "--port",
+   "8000",
+   "--dtype",
+   "float16",
+   "--max-model-len",
+   "4096",
+   "--gpu-memory-utilization",
+   "0.80",
+   "--enable-prefix-caching",
+   "--enable-prompt-tokens-details",
+   "--max-num-seqs",
+   "256",
+   "--max-num-batched-tokens",
+   "2048"
+  ],
+  "flags_equal_g0_template": true,
+  "env": {
+   "VLLM_NO_USAGE_STATS": "1",
+   "HF_HUB_DISABLE_TELEMETRY": "1",
+   "VLLM_SERVER_DEV_MODE": "1",
+   "HF_HUB_OFFLINE": "1",
+   "CUDA_VISIBLE_DEVICES": "0"
+  },
+  "env_equal_template": true,
+  "etimes_s": 394296,
+  "started_by_this_check": false
+ },
+ "snapshots": {
+  "Qwen/Qwen2.5-7B-Instruct": {
+   "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+   "present": true,
+   "files": [
+    "config.json",
+    "generation_config.json",
+    "LICENSE",
+    "merges.txt",
+    "model-00001-of-00004.safetensors",
+    "model-00002-of-00004.safetensors",
+    "model-00003-of-00004.safetensors",
+    "model-00004-of-00004.safetensors",
+    "model.safetensors.index.json",
+    "README.md",
+    "tokenizer_config.json",
+    "tokenizer.json",
+    "vocab.json"
+   ],
+   "size": "15G"
+  },
+  "mistralai/Mistral-7B-Instruct-v0.3": {
+   "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+   "present": true,
+   "files": [
+    "config.json",
+    "consolidated.safetensors",
+    "generation_config.json",
+    "params.json",
+    "tokenizer.model.v3"
+   ],
+   "size": "14G",
+   "tokenizer_model_v3_sha256_16": "37f00374dea48658"
+  }
+ },
+ "a3_reference_tokenizer_sha256_16": "37f00374dea48658",
+ "gpu": "NVIDIA GeForce RTX 3090, 595.99.02, 0 %, 19858 MiB, 24576 MiB, P8",
+ "gpu_compute_apps": [
+  "VLLM::EngineCore, 19848 MiB"
+ ],
+ "units": {
+  "k3s-agent": "activating/enabled",
+  "unattended-upgrades": "active/enabled",
+  "apt-daily.timer": "active/enabled",
+  "apt-daily-upgrade.timer": "active/enabled",
+  "sysstat-collect.timer": "active/enabled",
+  "fwupd-refresh.timer": "active/enabled",
+  "anacron.timer": "active/enabled",
+  "man-db.timer": "active/enabled",
+  "motd-news.timer": "active/enabled",
+  "update-notifier-download.timer": "active/enabled",
+  "dpkg-db-backup.timer": "active/enabled",
+  "logrotate.timer": "active/enabled",
+  "fstrim.timer": "active/enabled",
+  "gdm": "active/static"
+ },
+ "k3s_agent_journal_lines_10min": 73,
+ "desktop_gpu": "display on AMD iGPU (drm vendor 0x1002); the RTX 3090 (0x10de) runs only VLLM::EngineCore",
+ "mem_kb": {
+  "MemTotal": 31987652,
+  "MemAvailable": 27020612,
+  "SwapTotal": 8388604,
+  "SwapFree": 8388588
+ },
+ "loadavg": "0.05 0.07 0.02",
+ "nproc": 16,
+ "ssh_snapshot_transport": {
+  "ok": true,
+  "inventory_sha256": "258165011b67e81a6b74e6ff3ae2e31b0ded42bc301f4c2d4aa5b51ce4540fc2",
+  "vllm_pids_found": true
+ }
+}

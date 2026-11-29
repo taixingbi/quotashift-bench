@@ -295,3 +295,30 @@
 - **G0 (local) runs are not dispatch-forced through X2-A3.** On G1 the in-VPC runner routes Mistral freezes and stages through `scripts/x2_a3.py`. G0 runs from an operator terminal, so g0m1 relies on the runbook (`docs/X2_G0_RUNBOOK.md`) and on the non-frozen guard `scripts/x2_counter_check.py`, run before every phase pin. A stage run without A3 against an A3-frozen trace fails closed with `FrozenTraceMismatch`. The unguarded case is a freeze run directly with the frozen counter, which the guard catches.
 - **CloudWatch log retention is 14 days.** All runner and vLLM streams were exported on 2026-11-27 to git-ignored `reports/x2/cloudwatch/` (with SHA256SUMS). Any later AWS action needs a new export before destroy.
 - **No independent off-machine backup yet.** `~/QuotaShift-backups/` is on the same disk. S3 is the only other copy, and it is in the account a destroy would remove (`docs/X2_AWS_EVIDENCE_AND_CLEANUP.md`).
+- **Readiness `/health` figures before 2026-11-29T18:31Z are Wi-Fi measurements (found 2026-11-29).**
+  - `x2_network_readiness.py` read `backend_url` straight from the frozen G0 target file, which holds the gpu-node-2
+    Wi-Fi address.
+  - `http_health` in the `after-ethernet`, `wired-gpu-node-1` and `wired-gpu-node-2` records therefore measured Wi-Fi.
+    For gpu-node-1 it measured a different host altogether.
+  - Their ICMP figures and `network_ready` (interface checks) are valid.
+  - The records are unchanged and annotated in `reports/x2/readiness/INDEX.md`. The corrected wired figure is
+    `2026-11-29T183150_wired-http-a4-gpu-node-2.json`.
+- **G0 wired transport depends on X2-A4, a load-time overlay, not on the frozen target files (2026-11-29).**
+  - The frozen files still say Wi-Fi. Any tool that reads them directly, rather than through
+    `quotashift.targets.load_target`, sees the Wi-Fi URL. Examples are ad-hoc scripts and `export_v5_raw.target_hosts`.
+  - The X2 execution paths contain no address and no direct YAML read (validated).
+  - Run manifests record the effective `base_url`, and `x2_a4_validate.py --audit-results` verifies it after each
+    stage.
+- **Interface evidence for the HTTP path is sampled, not continuous.**
+  - The readiness record samples the port-8000 TCP peer once and the interface byte deltas over one probe.
+  - Live G0 stages record the URL and not the interface. The interface follows from topology: 10.10.10.0/24 exists
+    only on the Ethernet link.
+- **The `gpu-node-2` ssh alias resolves to Wi-Fi.** A4 refuses it as `QUOTASHIFT_X2_SSH_HOST`. G0 commands use the
+  wired address, or a wired alias added by the owner.
+- **gpu-node-2 host hygiene (B-X2-2) not applied as of 2026-11-29 18:41Z.**
+  - Still active: k3s-agent (activating since 2026-11-19, with about 74 log lines per 10 min from failed cluster
+    reconnects), unattended-upgrades, the apt and maintenance timers, and gdm.
+  - Several timers fire inside a roughly 18 h G0 window: apt-daily-upgrade at 06:40, man-db, logrotate, fstrim and
+    sysstat every 10 min.
+  - A reversible script has been prepared, not executed: `scripts/x2_g0_host_hygiene.sh`.
+  - The desktop renders on the AMD iGPU, not the RTX 3090.

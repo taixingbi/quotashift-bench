@@ -1,0 +1,482 @@
+{
+ "label": "X2 Amendment A4 offline validation (DRAFT; temporary manifest; no network)",
+ "created_utc": "2026-11-29T18:36:38.762654+00:00",
+ "n_checks": 54,
+ "n_pass": 53,
+ "hard_failures": 0,
+ "rows": [
+  {
+   "section": "pins",
+   "check": "pin_v5 --check",
+   "ok": true,
+   "detail": [
+    "all frozen artifacts match their pins"
+   ]
+  },
+  {
+   "section": "pins",
+   "check": "pin_x2 --check",
+   "ok": true,
+   "detail": [
+    "X2 frozen artifacts match their pins"
+   ]
+  },
+  {
+   "section": "pins",
+   "check": "pin_x2_a2 --check",
+   "ok": true,
+   "detail": [
+    "X2 Amendment A2 artifacts match their pins"
+   ]
+  },
+  {
+   "section": "pins",
+   "check": "pin_x2_a3 --check",
+   "ok": true,
+   "detail": [
+    "X2 Amendment A3 artifacts match their pins"
+   ]
+  },
+  {
+   "section": "pins",
+   "check": "pin_x1 --check",
+   "ok": true,
+   "detail": [
+    "X1 frozen artifacts match their pins"
+   ]
+  },
+  {
+   "section": "pins",
+   "check": "A4 earlier chain + scope hashes == X2 Freeze 1 target pins",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "section": "pins",
+   "check": "x2-g0-qwen.yaml bytes == X2 Freeze 1 pin (unedited)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "pins",
+   "check": "x2-g0-mistral.yaml bytes == X2 Freeze 1 pin (unedited)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "pins",
+   "check": "A4 freeze status (informational; validation uses a temporary manifest only)",
+   "ok": true,
+   "detail": "absent: A4 is a draft"
+  },
+  {
+   "section": "fail_closed",
+   "check": "x2-g0-qwen: variable unset -> refused",
+   "ok": true,
+   "detail": "REFUSED TransportRefused target x2-g0-qwen: the frozen file carries the Wi-Fi backend_url; G0 runs only over the wired network. Set QUOTASHIFT_X2_TRANSPORT=X2-A4 (docs/PROTOCOL_X2_AMENDMENT_A4.md)"
+  },
+  {
+   "section": "fail_closed",
+   "check": "x2-g0-qwen: wrong value -> refused",
+   "ok": true,
+   "detail": "REFUSED TransportRefused QUOTASHIFT_X2_TRANSPORT='X2-A3' is not a known transport amendment (only 'X2-A4')"
+  },
+  {
+   "section": "fail_closed",
+   "check": "x2-g0-qwen: X2-A4 without the A4 freeze -> refused (hook runs in subprocesses)",
+   "ok": true,
+   "detail": "REFUSED TransportRefused target x2-g0-qwen (X2-A4): AMENDMENT_A4_SHA256.json missing: the X2-A4 freeze has not been made (owner approval x2_amend_a4)"
+  },
+  {
+   "section": "fail_closed",
+   "check": "x2-g0-mistral: variable unset -> refused",
+   "ok": true,
+   "detail": "REFUSED TransportRefused target x2-g0-mistral: the frozen file carries the Wi-Fi backend_url; G0 runs only over the wired network. Set QUOTASHIFT_X2_TRANSPORT=X2-A4 (docs/PROTOCOL_X2_AMENDMENT_A4.md)"
+  },
+  {
+   "section": "fail_closed",
+   "check": "x2-g0-mistral: wrong value -> refused",
+   "ok": true,
+   "detail": "REFUSED TransportRefused QUOTASHIFT_X2_TRANSPORT='X2-A3' is not a known transport amendment (only 'X2-A4')"
+  },
+  {
+   "section": "fail_closed",
+   "check": "x2-g0-mistral: X2-A4 without the A4 freeze -> refused (hook runs in subprocesses)",
+   "ok": true,
+   "detail": "REFUSED TransportRefused target x2-g0-mistral (X2-A4): AMENDMENT_A4_SHA256.json missing: the X2-A4 freeze has not been made (owner approval x2_amend_a4)"
+  },
+  {
+   "section": "fail_closed",
+   "check": "pinned CLI (block-subprocess entry) refuses G0 target without A4 (exit 2)",
+   "ok": true,
+   "detail": {
+    "rc": 2,
+    "out": "target x2-g0-qwen: the frozen file carries the Wi-Fi backend_url; G0 runs only over the wired network. Set QUOTASHIFT_X2_TRANSPORT=X2-A4 (docs/PROTOCOL_X2_AMENDMENT_A4.md)"
+   }
+  },
+  {
+   "section": "fail_closed",
+   "check": "a typo in the variable is refused for every target",
+   "ok": true,
+   "detail": "REFUSED TransportRefused QUOTASHIFT_X2_TRANSPORT='typo' is not a known transport amendment (only 'X2-A4')"
+  },
+  {
+   "section": "overlay",
+   "check": "x2-g0-qwen: only backend_url differs, now http://10.10.10.2:8000",
+   "ok": true,
+   "detail": {
+    "diff": [
+     "backend_url"
+    ],
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "max_model_len": 4096,
+    "gpu_telemetry": "none"
+   }
+  },
+  {
+   "section": "overlay",
+   "check": "x2-g0-mistral: only backend_url differs, now http://10.10.10.2:8000",
+   "ok": true,
+   "detail": {
+    "diff": [
+     "backend_url"
+    ],
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "max_model_len": 4096,
+    "gpu_telemetry": "none"
+   }
+  },
+  {
+   "section": "overlay",
+   "check": "active_target() via QUOTASHIFT_TARGET resolves the overlay",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "invariance",
+   "check": "8 other targets load identically (unset and X2-A4)",
+   "ok": true,
+   "detail": [
+    "aws",
+    "selfhost",
+    "x1-g0-mistral",
+    "x1-g0-qwen",
+    "x1-g1-mistral",
+    "x1-g1-qwen",
+    "x2-g1-mistral",
+    "x2-g1-qwen"
+   ]
+  },
+  {
+   "section": "paths",
+   "check": "x2-g0-qwen: qualification Live.ttft (x2_qualify.py:291)",
+   "ok": true,
+   "detail": {
+    "requests": 1,
+    "hosts": [
+     "10.10.10.2:8000"
+    ]
+   }
+  },
+  {
+   "section": "paths",
+   "check": "x2-g0-qwen: health / target check (check_target)",
+   "ok": true,
+   "detail": {
+    "requests": 3,
+    "hosts": [
+     "10.10.10.2:8000"
+    ]
+   }
+  },
+  {
+   "section": "paths",
+   "check": "x2-g0-qwen: trace-freeze server identity (current_server_identity)",
+   "ok": true,
+   "detail": {
+    "requests": 3,
+    "hosts": [
+     "10.10.10.2:8000"
+    ]
+   }
+  },
+  {
+   "section": "paths",
+   "check": "x2-g0-qwen: stage server_start_fn /metrics (current_server_start)",
+   "ok": true,
+   "detail": {
+    "requests": 1,
+    "hosts": [
+     "10.10.10.2:8000"
+    ]
+   }
+  },
+  {
+   "section": "paths",
+   "check": "x2-g0-qwen: block pre-reset (reset_and_verify)",
+   "ok": true,
+   "detail": {
+    "requests": 10,
+    "hosts": [
+     "10.10.10.2:8000"
+    ]
+   }
+  },
+  {
+   "section": "paths",
+   "check": "x2-g0-qwen: trace-freeze + runtime counter (frozen VllmTokenizer)",
+   "ok": true,
+   "detail": {
+    "requests": 1,
+    "hosts": [
+     "10.10.10.2:8000"
+    ]
+   }
+  },
+  {
+   "section": "paths",
+   "check": "x2-g0-qwen: runtime BackendConfig.base_url (local.backend_for; recorded in manifests)",
+   "ok": true,
+   "detail": "http://10.10.10.2:8000"
+  },
+  {
+   "section": "paths",
+   "check": "x2-g0-mistral: qualification Live.ttft (x2_qualify.py:291)",
+   "ok": true,
+   "detail": {
+    "requests": 1,
+    "hosts": [
+     "10.10.10.2:8000"
+    ]
+   }
+  },
+  {
+   "section": "paths",
+   "check": "x2-g0-mistral: health / target check (check_target)",
+   "ok": true,
+   "detail": {
+    "requests": 3,
+    "hosts": [
+     "10.10.10.2:8000"
+    ]
+   }
+  },
+  {
+   "section": "paths",
+   "check": "x2-g0-mistral: trace-freeze server identity (current_server_identity)",
+   "ok": true,
+   "detail": {
+    "requests": 3,
+    "hosts": [
+     "10.10.10.2:8000"
+    ]
+   }
+  },
+  {
+   "section": "paths",
+   "check": "x2-g0-mistral: stage server_start_fn /metrics (current_server_start)",
+   "ok": true,
+   "detail": {
+    "requests": 1,
+    "hosts": [
+     "10.10.10.2:8000"
+    ]
+   }
+  },
+  {
+   "section": "paths",
+   "check": "x2-g0-mistral: block pre-reset (reset_and_verify)",
+   "ok": true,
+   "detail": {
+    "requests": 10,
+    "hosts": [
+     "10.10.10.2:8000"
+    ]
+   }
+  },
+  {
+   "section": "paths",
+   "check": "x2-g0-mistral: trace-freeze + runtime counter (frozen VllmTokenizer)",
+   "ok": true,
+   "detail": {
+    "requests": 1,
+    "hosts": [
+     "10.10.10.2:8000"
+    ]
+   }
+  },
+  {
+   "section": "paths",
+   "check": "x2-g0-mistral: Mistral A3 sequential counter (a3_counter)",
+   "ok": true,
+   "detail": {
+    "requests": 1,
+    "hosts": [
+     "10.10.10.2:8000"
+    ]
+   }
+  },
+  {
+   "section": "paths",
+   "check": "x2-g0-mistral: runtime BackendConfig.base_url (local.backend_for; recorded in manifests)",
+   "ok": true,
+   "detail": "http://10.10.10.2:8000"
+  },
+  {
+   "section": "paths",
+   "check": "no X2 execution file hardcodes an address or reads a G0 YAML directly",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "section": "counters",
+   "check": "Qwen: frozen VllmTokenizer, 16 workers, wired identity",
+   "ok": true,
+   "detail": {
+    "kind": "vllm /tokenize",
+    "base_url": "http://10.10.10.2:8000",
+    "model": "Qwen/Qwen2.5-7B-Instruct"
+   }
+  },
+  {
+   "section": "counters",
+   "check": "under A3: Qwen still the frozen class (bit-for-bit)",
+   "ok": true,
+   "detail": "VllmTokenizer"
+  },
+  {
+   "section": "counters",
+   "check": "under A3: Mistral sequential, 1 worker, A3 identity on the wired URL",
+   "ok": true,
+   "detail": {
+    "kind": "vllm /tokenize",
+    "base_url": "http://10.10.10.2:8000",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "amendment": "X2-A3",
+    "counting": "sequential",
+    "workers": 1,
+    "guards": [
+     "count==len(tokens)",
+     "no trailing eos_id 2"
+    ]
+   }
+  },
+  {
+   "section": "counters",
+   "check": "A4 does not touch the counter binding",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "ssh",
+   "check": "QUOTASHIFT_X2_SSH_HOST -> wired: accepted",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "section": "ssh",
+   "check": "QUOTASHIFT_X2_SSH_HOST -> Wi-Fi: refused",
+   "ok": true,
+   "detail": [
+    "QUOTASHIFT_X2_SSH_HOST resolves to a non-wired address, not 10.10.10.2 (use a wired alias or the wired address)"
+   ]
+  },
+  {
+   "section": "ssh",
+   "check": "QUOTASHIFT_X2_SSH_HOST -> unresolvable: refused",
+   "ok": true,
+   "detail": [
+    "QUOTASHIFT_X2_SSH_HOST resolves to an unresolvable host, not 10.10.10.2 (use a wired alias or the wired address)"
+   ]
+  },
+  {
+   "section": "ssh",
+   "check": "environment: alias gpu-node-2 resolves to the wired address",
+   "ok": false,
+   "detail": "NOT wired (use the wired address/alias)"
+  },
+  {
+   "section": "ssh",
+   "check": "environment: explicit wired destination resolves to 10.10.10.2",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "ordering",
+   "check": "x2_qualify --live g0m0: approval+yes passed, override forgotten -> refused before any request",
+   "ok": true,
+   "detail": {
+    "outcome": "TransportRefused: target x2-g0-qwen: the frozen file carries the Wi-Fi backend_url; G0 runs only over the wired network. Set QUOTASHIFT_X2",
+    "requests": 0,
+    "qualification_record_created": false
+   }
+  },
+  {
+   "section": "ordering",
+   "check": "x2_stage --live g0m0 calA: approval+yes passed, override forgotten -> refused before any request",
+   "ok": true,
+   "detail": {
+    "outcome": "TransportRefused: target x2-g0-qwen: the frozen file carries the Wi-Fi backend_url; G0 runs only over the wired network. Set QUOTASHIFT_X2",
+    "requests": 0,
+    "qualification_record_created": false
+   }
+  },
+  {
+   "section": "ordering",
+   "check": "x2_a2_stage --live g0m1 main: approval+yes passed, override forgotten -> refused before any request",
+   "ok": true,
+   "detail": {
+    "outcome": "TransportRefused: target x2-g0-mistral: the frozen file carries the Wi-Fi backend_url; G0 runs only over the wired network. Set QUOTASHIFT",
+    "requests": 0,
+    "qualification_record_created": false
+   }
+  },
+  {
+   "section": "ordering",
+   "check": "x2_qualify --live (no token, no TTY): frozen approval gate still refuses first",
+   "ok": true,
+   "detail": [
+    "REFUSED:",
+    "  QUOTASHIFT_APPROVED must be x2_qual_g0m0",
+    "  git tree not clean",
+    "  operator did not confirm interactively"
+   ]
+  },
+  {
+   "section": "ordering",
+   "check": "x2_stage --live calA (no token, no TTY): frozen approval gate still refuses first",
+   "ok": true,
+   "detail": [
+    "REFUSED:",
+    "  QUOTASHIFT_APPROVED must be x2_cal_g0m0 (owner approval for this stage only)",
+    "  operator did not confirm interactively",
+    "  g0m0/calA is not pinned (traces must be frozen and pinned before any calA run)"
+   ]
+  },
+  {
+   "section": "ordering",
+   "check": "x2_a3 stage --live calA g0m1 (no token, no TTY): frozen approval gate still refuses first",
+   "ok": true,
+   "detail": [
+    "X2-A3: x2_stage.py --platform g0m1 --live --phase calA (sequential Mistral token counting)",
+    "REFUSED:",
+    "  QUOTASHIFT_APPROVED must be x2_cal_g0m1 (owner approval for this stage only)",
+    "  operator did not confirm interactively"
+   ]
+  },
+  {
+   "section": "audit",
+   "check": "wired manifests accepted",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "audit",
+   "check": "Wi-Fi manifest rejected",
+   "ok": true,
+   "detail": null
+  }
+ ]
+}

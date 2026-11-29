@@ -73,7 +73,9 @@ def load_target(name: str, targets_dir: Path | None = None) -> TargetProfile:
     path = _dir(targets_dir) / f"{name}.yaml"
     if not path.exists():
         raise ValueError(f"unknown target {name!r}; have {list_targets(targets_dir)}")
-    prof = TargetProfile.model_validate(yaml.safe_load(path.read_text()))
+    from quotashift.x2 import transport_a4  # X2-A4: G0 wired-transport overlay; fail-closed for x2-g0-*
+
+    prof = TargetProfile.model_validate(transport_a4.apply(name, yaml.safe_load(path.read_text()), path))
     if prof.name != name:
         raise ValueError(f"{path}: name {prof.name!r} does not match file name {name!r}")
     return prof

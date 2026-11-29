@@ -21,8 +21,8 @@
 | Repository + pins | clean; v5, X2, A2, A3, X1/A1 match | `pin_*.py --check` |
 | Tests | **664 passed, 1 skipped** (the opt-in real-GPU test); ruff and mypy clean | full suite, 2026-11-27 |
 | G0 launch template | `scripts/x1_g0_server.sh` uses the vLLM 0.17.1 env `vllm0171`, the pinned revisions (Qwen `a09a3545…`, Mistral `c170c708…`), and exactly the G1 task-definition flags (fp16, max-model-len 4096, gpu-mem 0.80, prefix caching, prompt-tokens-details, max-num-seqs 256, max-num-batched-tokens 2048). g0m1 adds `--tokenizer-mode/--config-format/--load-format mistral`, the same as the G1 Mistral overlay. Target profiles `x2-g0-qwen` / `x2-g0-mistral` agree | `tests/unit/test_x2_g0_readiness.py` (parity tests) |
-| Network (B-X2-1) | **blocked**: wired Ethernet at both ends is required. The pre-Ethernet Wi-Fi baseline is recorded | `scripts/x2_network_readiness.py` (read-only), runbook §1 |
-| Host hygiene (B-X2-2) | owner actions listed (k3s agent, unattended-upgrades/apt timers, desktop session); exact read-only verification commands are in the runbook | runbook §1 |
+| Network (B-X2-1) | **wired at both ends, 2026-11-29**: runner en0 Ethernet, gpu-node-2 enp12s0 at 1000 Mb/s. HTTP /health on the wired URL: median 3.4 ms; port-8000 peer on the wired subnet; Wi-Fi rx 0 B during the probe. The frozen G0 targets still point at Wi-Fi, so G0 needs **X2-A4** (DRAFT, not frozen): `docs/PROTOCOL_X2_AMENDMENT_A4.md`. Earlier `/health` figures were Wi-Fi measurements (`reports/x2/readiness/INDEX.md`) | `reports/x2/readiness/2026-11-29T183150_wired-http-a4-gpu-node-2.json`, runbook §1 |
+| Host hygiene (B-X2-2) | **not applied** (2026-11-29 18:41Z): k3s-agent (failed reconnect loop since 11-19), unattended-upgrades, 11 apt/maintenance timers and gdm are active. The desktop is on the AMD iGPU. Reversible script prepared, not executed: `scripts/x2_g0_host_hygiene.sh` | `reports/x2/readiness/2026-11-29T184142_host-preflight-gpu-node-2.json`, runbook §1 |
 | Qualification path | mock g0m0 and g0m1 **pass** (synthetic, plumbing only). Live refusals verified: no token; no TTY confirmation; existing record (no retry); pins not matching; dirty tree; mock output inside the repository | `x2_qualify.py --mock`; tests |
 | Calibration A / main path | frozen drivers, with the G0 snapshot transport over ssh (`QUOTASHIFT_X2_SSH_HOST` required, refused otherwise). The offline freezes pass every frozen gate for every hypothetical hold and rate except 5 tok/s main (§3) | matrix; `test_x2_pipeline.py` |
 | A3 for g0m1 | routed through `scripts/x2_a3.py` (verified); Qwen keeps the frozen counter. **New non-frozen guard** `scripts/x2_counter_check.py` before every phase pin | §4 |
@@ -134,7 +134,7 @@ Durations are from the G1 actuals: qualification 73 min; calA 84 min; main 315�
    (low ≥ 10, every offline A2 check passes), `x2a2_freeze_main_g0m0` and `x2a2_main_g0m0`.
 4. **g0m1:** server restart to Mistral plus `x2_qual_g0m1`; `x2_freeze_calA_g0m1`; `x2_cal_g0m1`; then
    conditionally `x2a2_freeze_main_g0m1` and `x2a2_main_g0m1`. Every freeze and stage goes through `x2_a3.py`.
-5. **Decision (R7):** confirm A2 for G0 main.
+5. **Decision (R7): DECIDED 2026-11-29.** A2 for both G0 main stages; A3 only for Mistral counting.
 6. **Decision (R1), if it arises:** a platform that selects 5 tok/s.
 7. **Separately:** the AWS cleanup (`destroy`, targeted or full) after the off-machine backup; the frozen
    cross-platform analysis once all admissible platforms are complete.
