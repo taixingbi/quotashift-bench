@@ -333,4 +333,15 @@
   - Equivalence (same functions, same arguments, same written bytes) is asserted by unit tests against each frozen
     `main()`.
   - Changing a frozen driver would break the X2, A2 and A3 pins first, so drift cannot happen silently.
+- **X2-A5 launch pattern: never wrap the run in `caffeinate` (2026-11-29).**
+  - `caffeinate -i <cmd>` is not an ancestor of the run, but its command line contains `python … scripts/x2_a5.py
+    run`. The A5 concurrency gate therefore counts it as a foreign X2 driver, and fails closed.
+  - First authorization `a5-20261129-fb90c407`: stopped at 23:16:31Z before `g0m0.calA.stage`, with no request sent
+    and no stage started (`84375cb`). It is consumed and was never resumed.
+  - Correct launch: start the run with `nohup uv run python scripts/x2_a5.py run --auth <id> &`, then
+    `caffeinate -i -w <pid> &`.
+  - The pinned A5 document (section 7) still shows the wrapper form. A5 is frozen, so the code is left unchanged and
+    this entry is the correction.
+  - While a campaign runs, do not run any command whose line contains both a python interpreter and an X2 driver path,
+    except `x2_a5.py status|check|plan`.
 
