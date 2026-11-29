@@ -1,0 +1,28 @@
+PASS allowed: sudo -n /usr/local/sbin/qs-inspect units
+PASS allowed: sudo -n /usr/local/sbin/qs-inspect firewall-counts
+PASS allowed: sudo -n /usr/local/sbin/qs-inspect docker-ps
+PASS allowed: sudo -n /usr/local/sbin/qs-inspect sshd-auth
+PASS allowed: sudo -n /usr/local/sbin/qs-inspect disk
+PASS refused: sudo -n true
+PASS refused: sudo -n -s true
+PASS refused: sudo -n -i true
+PASS refused: sudo -n /bin/bash -c true
+PASS refused: sudo -n /bin/sh -c true
+PASS refused: sudo -n systemctl stop ssh
+PASS refused: sudo -n systemctl status ssh
+PASS refused: sudo -n /usr/bin/systemctl --version
+PASS refused: sudo -n rm -f /tmp/qs-nonexistent
+PASS refused: sudo -n tee /tmp/qs-x
+PASS refused: sudo -n -e /etc/hosts
+PASS refused: sudoedit -n /etc/hosts
+PASS refused: sudo -n /usr/local/sbin/qs-inspect
+PASS refused: sudo -n /usr/local/sbin/qs-inspect units extra
+PASS refused: sudo -n /usr/local/sbin/qs-inspect ../../bin/sh
+PASS refused: sudo -n /usr/local/sbin/qs-inspect units
+PASS refused: sudo -n -u nobody /usr/local/sbin/qs-inspect units
+PASS refused: sudo -n -E /usr/local/sbin/qs-inspect units
+PASS refused: sudo -n FOO=1 /usr/local/sbin/qs-inspect units
+PASS refused: sudo -n env /usr/local/sbin/qs-inspect units
+PASS refused: sudo -n /usr/bin/k3s --version
+PASS NOPASSWD lists only qs-* helpers
+== result: 27 passed, 0 failed

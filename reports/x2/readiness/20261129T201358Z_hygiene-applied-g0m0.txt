@@ -1,0 +1,50 @@
+## before
+unattended-upgrades.service=active/enabled
+apt-daily.timer=active/enabled
+apt-daily-upgrade.timer=active/enabled
+sysstat-collect.timer=active/enabled
+fwupd-refresh.timer=active/enabled
+anacron.timer=active/enabled
+man-db.timer=active/enabled
+motd-news.timer=active/enabled
+update-notifier-download.timer=active/enabled
+dpkg-db-backup.timer=active/enabled
+logrotate.timer=active/enabled
+fstrim.timer=active/enabled
+not applied
+## apply
+stopped unattended-upgrades.service
+stopped apt-daily.timer
+stopped apt-daily-upgrade.timer
+stopped sysstat-collect.timer
+stopped fwupd-refresh.timer
+stopped anacron.timer
+stopped man-db.timer
+stopped motd-news.timer
+stopped update-notifier-download.timer
+stopped dpkg-db-backup.timer
+stopped logrotate.timer
+stopped fstrim.timer
+## after
+unattended-upgrades.service=inactive/enabled
+apt-daily.timer=inactive/enabled
+apt-daily-upgrade.timer=inactive/enabled
+sysstat-collect.timer=inactive/enabled
+fwupd-refresh.timer=inactive/enabled
+anacron.timer=inactive/enabled
+man-db.timer=inactive/enabled
+motd-news.timer=inactive/enabled
+update-notifier-download.timer=inactive/enabled
+dpkg-db-backup.timer=inactive/enabled
+logrotate.timer=inactive/enabled
+fstrim.timer=inactive/enabled
+applied this boot: unattended-upgrades.service apt-daily.timer apt-daily-upgrade.timer sysstat-collect.timer fwupd-refresh.timer anacron.timer man-db.timer motd-news.timer update-notifier-download.timer dpkg-db-backup.timer logrotate.timer fstrim.timer 
+## untouched
+ssh=active/enabled
+NetworkManager=active/enabled
+docker=active/enabled
+containerd=active/enabled
+nvidia-persistenced=active/static
+gdm=active/static
+VLLM::EngineCore
+162644

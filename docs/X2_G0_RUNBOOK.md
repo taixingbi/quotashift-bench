@@ -64,9 +64,10 @@ git add reports/x2/readiness/ && git commit -m "X2 G0 readiness after Ethernet" 
     current boot, with no enable or mask changes. `revert` or a reboot restores the host.
 
     ```sh
-    ssh $G0_SSH 'bash -s' -- plan < scripts/x2_g0_host_hygiene.sh            # prints the commands
-    ssh -t $G0_SSH 'sudo bash -s' -- apply < scripts/x2_g0_host_hygiene.sh   # OWNER (sudo)
-    ssh -t $G0_SSH 'sudo bash -s' -- revert < scripts/x2_g0_host_hygiene.sh  # after G0
+    # since 2026-11-29: root helper via the least-privilege sudo policy (docs/INFRA_SUDO_POLICY.md); no password
+    ssh $G0_SSH 'sudo -n /usr/local/sbin/qs-hygiene status'    # also: plan
+    ssh $G0_SSH 'sudo -n /usr/local/sbin/qs-hygiene apply'     # owner-approved per campaign
+    ssh $G0_SSH 'sudo -n /usr/local/sbin/qs-hygiene revert'    # after G0 (or reboot)
     ```
 
   The readiness record shows their state. X2 never changes host configuration. Read-only verification, the same

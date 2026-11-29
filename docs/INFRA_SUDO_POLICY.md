@@ -1,7 +1,15 @@
 # Least-privilege passwordless sudo for the GPU hosts: PROPOSAL (not installed)
 
-**Status:** proposal, 2026-11-29. **No sudoers file has been changed and nothing is installed.** Installing it needs
-owner approval and the owner's interactive sudo, once per host.
+**Status: INSTALLED on both hosts, 2026-11-29**, by the owner with interactive sudo, after approval.
+- **gpu-node-2** (15:10 EST): inspect and hygiene. `test_policy.sh`: **35 passed, 0 failed**.
+- **gpu-node-1** (15:13 EST): inspect only, no hygiene helper. `test_policy.sh`: **27 passed, 0 failed**.
+- Results are in `reports/infra/sudo/`. `sudo -l -U tb` shows exactly the pinned lines plus tb's pre-existing
+  password rule.
+- **Test fix after the first run:** `sudo -n -l /bin/bash` *queries* the policy and succeeds through tb's existing
+  password rule without running anything. It is replaced by a check that the NOPASSWD entries grant no shell,
+  systemctl, rm or ALL.
+- **Findings from `qs-inspect sshd-auth`:** both hosts have `passwordauthentication yes` and
+  `permitrootlogin without-password`. Disabling SSH password login is recommended; it has not been changed.
 
 **Files** (`infra/sudo/`):
 
