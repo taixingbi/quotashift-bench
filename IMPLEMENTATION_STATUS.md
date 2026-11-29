@@ -185,7 +185,7 @@ Design: `docs/PROTOCOL_V5.md` (FROZEN 2026-11-24). ADR-Q19 accepted. No v5 stage
 | X2 AWS evidence audit | ✅ 2026-11-27 (read-only): 3,287/3,287 S3 objects == local mirror; CloudWatch exported; cleanup **proposed, not executed** (`docs/X2_AWS_EVIDENCE_AND_CLEANUP.md`). No off-machine backup yet (owner action) |
 | X2 G0 (owned RTX 3090: g0m0, g0m1) | 🟡 2026-11-29: A4 FROZEN (`babfd44`); K3s removed from both hosts; least-privilege sudo installed; hygiene applied on gpu-node-2; fresh Qwen server. **g0m0 qualification PASS** (`8339a18`; interactive, 53.4 min); calA built, frozen, pinned (`ecc07c5`); calA stage not started. g0m1 not started |
 | X2-A4 (G0 wired transport) | ✅ FROZEN 2026-11-29 (`babfd44`, token `x2_amend_a4`): loader overlay `backend_url` → `http://10.10.10.2:8000` for x2-g0-* only, fail-closed |
-| X2-A5 (owner stage pre-authorization) | 📝 2026-11-29: operational amendment (`docs/PROTOCOL_X2_AMENDMENT_A5.md`, `scripts/x2_a5.py`): a sealed one-time authorization manifest replaces the per-stage TTY "yes"; frozen drivers unchanged (equivalence tests); no retries, no interim looks; 33 offline tests. Live use needs the A5 freeze (`x2_amend_a5`) and an owner-sealed manifest |
+| X2-A5 (owner stage pre-authorization) | ✅ FROZEN 2026-11-29 (token `x2_amend_a5`; draft `8ea81b7`): operational amendment (`docs/PROTOCOL_X2_AMENDMENT_A5.md`, `scripts/x2_a5.py`): a sealed one-time authorization manifest replaces the per-stage TTY "yes"; frozen drivers unchanged (equivalence tests); no retries, no interim looks; 33 offline tests. Live use needs an owner-sealed campaign manifest |
 | X2 cross-platform analysis | ⬜ not run (no interim looks); own approval after all admissible platforms complete |
 
 ## Verification (last pass, 2026-11-27)

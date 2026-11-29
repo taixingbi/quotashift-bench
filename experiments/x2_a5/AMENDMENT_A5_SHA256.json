@@ -1,0 +1,22 @@
+{
+ "kind": "X2 Amendment A5 (owner stage pre-authorization)",
+ "created_utc": "2026-11-29T22:57:47.981221+00:00",
+ "files": {
+  "docs/PROTOCOL_X2_AMENDMENT_A5.md": "d64c24f6c294b787229883ea965ebf8add4c54754a271be2afaa5a338b90ed20",
+  "scripts/x2_a5.py": "d8eec8d20112541874eb1b1392ab14d2974438e4f174f532ef1337a029634a01",
+  "scripts/pin_x2_a5.py": "723cc6055d3583c5df3cfd099080945169d775221bfea2315289e0824a742bc7",
+  "tests/unit/test_x2_a5.py": "5e5f5a94b8195cb0167505411c963a2295559e92128ed2d413a60aafc7f1a576"
+ },
+ "earlier_manifests_sha256": {
+  "experiments/v5/FROZEN_SHA256.json": "e8aa80835c2f99a5b9ccec028fef2dba44196c176c0794329612510f7c3ceca2",
+  "experiments/x2/FROZEN_SHA256.json": "b50334681adf26b6524d47bbea98ccb983ada6365ed3871473a1848c1df27787",
+  "experiments/x2_a2/AMENDMENT_A2_SHA256.json": "def1e467f9a7f8b708c1f05ce8153fbcf05ef9c8e9760ba749ec93551c2ed8ed",
+  "experiments/x2_a3/AMENDMENT_A3_SHA256.json": "28316c900f4eef5b6dfcdf8bc809c60ba1246e5b5cdb32abf8fc317a66bd847f",
+  "experiments/x1/FROZEN_SHA256.json": "39ae158cb36389fb6e1e9a0fa1b59d2990267be04800a031b504f86e7aa216f9",
+  "experiments/x1/AMENDMENT_A1_SHA256.json": "d99bdbae58b24a3ef53523d07021bcd50d847aec45de741d1ab68b5bdce2a032",
+  "experiments/x2_a4/AMENDMENT_A4_SHA256.json": "14f36cba78a9b28b1c940edb18b044e0d4099876cab2158943f159cb7982ebc8"
+ },
+ "changes": "only how the owner's per-stage confirmation is given: a sealed one-time authorization manifest replaces the interactive TTY 'yes' of x2_qualify / x2_stage / x2_a2_stage (and x2_a3 around them) for the steps it names; the frozen functions run with the frozen arguments",
+ "unchanged": "every byte of every earlier artifact; the frozen drivers and their gates, tokens, pins, ordering, block runner, single-rerun rule (owner-only, never used by A5), budget and server-identity stops; all scientific parameters, the threshold, hypotheses and analysis",
+ "seal_token": "x2_a5_authorize_{auth_id}"
+}

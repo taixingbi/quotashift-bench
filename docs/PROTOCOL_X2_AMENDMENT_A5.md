@@ -1,8 +1,11 @@
 # Protocol X2: Amendment A5, owner pre-authorization of G0 stages
 
-**Status:** DRAFT, offline-validated, not frozen. Requested by the owner on 2026-11-29 ("Fully Automated Stage
-Authorization"). Freeze token `x2_amend_a5` (`scripts/pin_x2_a5.py --write`). A frozen A5 authorizes nothing by itself:
-each campaign needs its own authorization manifest, sealed with its own owner token.
+**Status:** FROZEN 2026-11-29. The owner requested it ("Fully Automated Stage Authorization": "Freeze the amendment
+and record its hashes"). It is pinned by `experiments/x2_a5/AMENDMENT_A5_SHA256.json` (`pin_x2_a5.py --write`, token
+`x2_amend_a5`). The draft is at `8ea81b7`; the only later change is this status block and section 8.
+- A frozen A5 authorizes nothing by itself. Each campaign needs its own authorization manifest, approved by the owner
+  and sealed with its own token.
+- No stage had run under A5 at freeze time.
 
 **Identifier:** `X2-A5`. Kind: **operational**. It changes how the owner's per-stage confirmation is given. It changes
 no measurement, no scientific parameter and no analysis.
@@ -169,8 +172,9 @@ uv run python scripts/x2_a5.py revoke --auth <id> --reason "..."     # or: touch
 
 ## 8. Procedure
 
-1. Owner review of this draft and the offline tests.
-2. A5 freeze: `QUOTASHIFT_APPROVED=x2_amend_a5 uv run python scripts/pin_x2_a5.py --write`, then commit. The owner's
-   2026-11-29 request includes freezing the amendment.
-3. Draft the campaign authorization and commit it. **Owner approval of that manifest** comes next, then the seal, then
+1. Design, implementation and offline tests: **DONE** at `8ea81b7`, with 33 A5 tests and a full suite run.
+2. A5 freeze: `QUOTASHIFT_APPROVED=x2_amend_a5 uv run python scripts/pin_x2_a5.py --write`, then commit: **DONE**
+   with this status.
+3. Draft the campaign authorization and commit it.
+4. **Owner approval of that exact committed manifest**, then the seal (`x2_a5_authorize_<id>`), then `check`, then
    `run`.
