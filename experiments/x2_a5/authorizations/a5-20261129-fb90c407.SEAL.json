@@ -1,0 +1,8 @@
+{
+ "amendment": "X2-A5",
+ "auth_id": "a5-20261129-fb90c407",
+ "auth_sha256": "ea99f5ed49f3e6d804eadd8a8f94bd8565be3b2d12adae7e57b2f15e72bcc7f8",
+ "auth_commit": "4b4ad4d058f5842f38c0ce1c9461304f6410901d",
+ "token": "x2_a5_authorize_a5-20261129-fb90c407",
+ "sealed_utc": "2026-11-29T23:16:20.928752+00:00"
+}
