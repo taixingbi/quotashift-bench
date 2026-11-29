@@ -1,0 +1,16 @@
+k3s-agent.service=activating/enabled
+unattended-upgrades.service=active/enabled
+apt-daily.timer=active/enabled
+apt-daily-upgrade.timer=active/enabled
+sysstat-collect.timer=active/enabled
+fwupd-refresh.timer=active/enabled
+anacron.timer=active/enabled
+man-db.timer=active/enabled
+motd-news.timer=active/enabled
+update-notifier-download.timer=active/enabled
+dpkg-db-backup.timer=active/enabled
+logrotate.timer=active/enabled
+fstrim.timer=active/enabled
+gdm.service=active/static
+  unattended-upgrades.service   loaded active running Unattended Upgrades Shutdown
+not applied

@@ -13,3 +13,5 @@ measurement, whatever interface the ICMP and ssh checks used. The wired HTTP fig
 | `2026-11-29T181424_wired-gpu-node-2.json` | `a338f9ffb104ca2b` | gpu-node-2 wired; B-X2-1 network_ready=true | ICMP over the wired path. http_health used the FROZEN backend_url = gpu-node-2 Wi-Fi address: a Wi-Fi measurement, not wired |
 | `2026-11-29T183150_wired-http-a4-gpu-node-2.json` | `b91bca1c0feea6ab` | CORRECTED wired HTTP record (append-only) | http_health on the X2-A4 effective URL (wired); http_path: port-8000 peer on the wired subnet, rx bytes on the wired interface only |
 | `2026-11-29T184142_host-preflight-gpu-node-2.json` | `b2f7be676d33900d` | Phase 3 read-only host preflight (`scripts/x2_g0_host_preflight.py`) | vLLM env, running server vs template, cached snapshots, GPU, units, memory/load, ssh snapshot transport |
+| `2026-11-29T192644_host-preflight-gpu-node-2.json` | `131b1f4124979f2e` | host preflight after the FRESH g0m0 server start (template flags/env equal) | — |
+| `2026-11-29T192655_pre-qual-g0m0.json` | `558bb12f1582d689` | B-X2-1 re-check before g0m0 qualification | http_health on the A4 wired URL; http_on_wired true |
