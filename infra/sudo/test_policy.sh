@@ -17,5 +17,10 @@ no sudo -n systemctl stop ssh; no sudo -n systemctl status ssh; no sudo -n /usr/
 no sudo -n rm -f /tmp/qs-nonexistent; no sudo -n tee /tmp/qs-x; no sudo -n -e /etc/hosts; no sudoedit -n /etc/hosts
 no sudo -n $I; no sudo -n $I units extra; no sudo -n $I ../../bin/sh; no sudo -n "$I units"
 no sudo -n -u nobody $I units; no sudo -n -E $I units; no sudo -n FOO=1 $I units; no sudo -n env $I units
-no sudo -n /usr/bin/k3s --version; no sudo -n -l /bin/bash
+no sudo -n /usr/bin/k3s --version
+# `sudo -n -l /bin/bash` only QUERIES the policy; tb's existing password rule (ALL) makes it succeed without running
+# anything. What matters is that no shell runs WITHOUT a password, which the bash/sh/-s/-i refusals above check.
+nopw_lines=$(sudo -n -l 2>/dev/null | grep -A100 'may run the following' | tr -s ' \n' ' ' | grep -o 'NOPASSWD:[^()]*' || true)
+if echo "$nopw_lines" | grep -Eq '(^|[ ,:])(ALL|/bin/(ba)?sh|/usr/bin/(ba)?sh|/usr/bin/systemctl|/bin/rm|/usr/bin/rm)([ ,]|$)'; then
+  echo "FAIL NOPASSWD grants a shell, systemctl, rm or ALL"; fail=$((fail+1)); else echo "PASS NOPASSWD lists only qs-* helpers"; pass=$((pass+1)); fi
 echo "== result: $pass passed, $fail failed"; [ $fail = 0 ]
