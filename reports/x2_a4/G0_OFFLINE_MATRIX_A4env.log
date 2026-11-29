@@ -1,0 +1,11 @@
+[13:43:09] g0m0: calA 12 holds, main 40 rates
+[13:58:11] g0m1: calA 12 holds, main 40 rates
+[14:00:20] A3 g0m1 calA hold 1.35: True
+[14:01:46] A3 g0m1 calA hold 2.0: True
+[14:02:42] A3 g0m1 calA hold 3.0: True
+[14:05:01] A3 g0m1 main 10: True
+[14:07:52] A3 g0m1 main 50: True
+[14:11:12] A3 g0m1 main 140: True
+[14:17:12] A3 g0m1 main 295: True
+wrote G0_OFFLINE_MATRIX_A4env.json in 2985.7 s
+exit 0

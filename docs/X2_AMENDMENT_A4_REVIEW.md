@@ -1,6 +1,6 @@
 # X2 Amendment A4 review package: G0 wired transport (DRAFT)
 
-**Prepared:** 2026-11-29, 13:18–14:2x EST. Offline work plus read-only host checks.
+**Prepared:** 2026-11-29, 13:18–14:20 EST. Offline work plus read-only host checks.
 - No GPU experiment, vLLM restart, host service change, AWS action or cross-platform statistic.
 - **A4 is not frozen.** Until it is, every G0 target load is refused.
 
@@ -102,12 +102,31 @@ rejects an empty selection.
 - **Mistral** under A3 gets `SequentialMistralTokenizer`, 1 worker, with the `X2-A3` identity.
 - A4 does not rebind any counter.
 - **G0 offline matrix re-run** with `QUOTASHIFT_X2_TRANSPORT=X2-A4` set. It exercises the frozen generators, the A2
-  stratified law and validator, every frozen offline gate, and A3 against the fault-injecting mock. The result is
-  compared with `reports/x2_g0/G0_OFFLINE_MATRIX.json` in §3.4.
+  stratified law and validator, every frozen offline gate, and A3 against the fault-injecting mock. It is
+  **identical** to `reports/x2_g0/G0_OFFLINE_MATRIX.json` apart from timing and the nondeterministic negative
+  control (§3.4).
 
 ### 3.4 Matrix equality
 
-PENDING (filled in when the background run completes).
+**Result: identical apart from timing**, with one expected exception, the nondeterministic negative control.
+
+- **Run:** `QUOTASHIFT_X2_TRANSPORT=X2-A4 uv run --with sentencepiece python scripts/x2_g0_offline_matrix.py`,
+  13:27:19–14:17:12 EST, wall 2,985.7 s (earlier run 3,081.0 s). Output: `reports/x2_a4/G0_OFFLINE_MATRIX_A4env.json`
+  and `.log`, in `SHA256SUMS`.
+- **Equal to `reports/x2_g0/G0_OFFLINE_MATRIX.json`:** `label`, `holds`, `analytic` (every rate 5–1000), `calA`
+  (12 holds × 2 platforms), `main` (40 rates × 2 platforms; A2 law, validator and every frozen offline gate),
+  `candidate_rates`, and `a3`:
+  - the A3 sequential counter: calA holds 1.35, 2.0 and 3.0, and A2 main at 10, 50, 140 and 295 tok/s, all `True`;
+  - the g0m0 and g0m1 counter classes.
+- The milestone log lines are identical.
+- **The only non-timing difference** is the negative control `frozen 16-worker counter, calA hold 1.35`, which runs
+  against the mock that injects the trailing EOS whenever another `/tokenize` is in flight.
+  - Its injection count depends on thread scheduling: 406 earlier vs 402 now.
+  - So does the number of mis-calibrated requests: 3 vs 7.
+  - **Both runs refuse** (`passed: false`, `TokenizedContextInvalid`), which is what the control must show.
+- **Excluding `wall_s` and that control, the two JSON documents are equal.**
+- **Conclusion:** with A4 active, the X2 and A2 generators, the A2 arrival law and its validator, every frozen offline
+  gate, the Qwen frozen counter and the Mistral A3 counter behave exactly as before.
 
 ## 4. Updated B-X2-1 readiness evidence (`reports/x2/readiness/INDEX.md`)
 
@@ -182,8 +201,8 @@ PENDING (filled in when the background run completes).
 | P2 SSH and readiness (corrected wired record, index) | ✅ | 13:31–13:42 (11 min) |
 | P3 host preflight (record, hygiene script) | ✅ | 13:32–13:42 (10 min) |
 | P4 offline validation: A4 matrix 53/54 (0 hard), pytest, ruff, mypy | ✅ | 13:30–13:41 |
-| P4 G0 matrix re-run under A4 env | see §3.4 | 13:28–≈14:20 (≈ 51 min, the earlier run's wall time) |
-| P5 report and commit | ✅ with this file | 13:42–≈14:25 |
+| P4 G0 matrix re-run under A4 env: identical (§3.4) | ✅ | 13:27:19–14:17:12 (49 min 46 s; earlier 51 min 21 s) |
+| P5 report and commit | ✅ | 13:42–14:20 |
 
 **G0 campaign blocks: 0 / 14 done (0 %).**
 - Per platform, 7 blocks: qualification, calA freeze+pin, calA stage, rates+main files, main freeze+pin, main
