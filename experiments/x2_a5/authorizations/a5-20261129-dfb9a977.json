@@ -1,0 +1,582 @@
+{
+ "amendment": "X2-A5",
+ "auth_id": "a5-20261129-dfb9a977",
+ "kind": "X2 G0 stage pre-authorization (one-time)",
+ "campaign": "X2 G0",
+ "scope": [
+  "g0m0",
+  "g0m1"
+ ],
+ "host": "gpu-node-2",
+ "transport": {
+  "amendment": "X2-A4",
+  "backend_url": "http://10.10.10.2:8000",
+  "ssh_host": "tb@10.10.10.2",
+  "runner_wired": "10.10.10.10"
+ },
+ "platforms": {
+  "g0m0": {
+   "target": "x2-g0-qwen",
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+   "counter": "frozen 16-worker VllmTokenizer",
+   "server_identity": {
+    "process_start_time_seconds": 1795980370.21,
+    "source": "QUALIFICATION.json phase1.facts == live /metrics at draft"
+   }
+  },
+  "g0m1": {
+   "target": "x2-g0-mistral",
+   "model": "mistralai/Mistral-7B-Instruct-v0.3",
+   "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+   "counter": "X2-A3 sequential",
+   "server_identity": "recorded by step g0m1.changeover (template start); fixed thereafter"
+  }
+ },
+ "steps": [
+  {
+   "id": "g0m0.calA.stage",
+   "platform": "g0m0",
+   "kind": "calA",
+   "title": "calibration-A stage",
+   "argv": null,
+   "token": "x2_cal_g0m0",
+   "server": true,
+   "est_min": 85.0,
+   "commit": false,
+   "post": "stage"
+  },
+  {
+   "id": "g0m0.calA.evidence",
+   "platform": "g0m0",
+   "kind": "evidence",
+   "title": "calA checksums + A4 transport audit",
+   "argv": null,
+   "token": null,
+   "server": false,
+   "est_min": 0.5,
+   "commit": true,
+   "post": null
+  },
+  {
+   "id": "g0m0.rates",
+   "platform": "g0m0",
+   "kind": "tool",
+   "title": "rate selection, once (frozen rule)",
+   "argv": [
+    "scripts/x2_select_rates.py",
+    "--platform",
+    "g0m0"
+   ],
+   "token": null,
+   "server": false,
+   "est_min": 0.5,
+   "commit": true,
+   "post": "rates"
+  },
+  {
+   "id": "g0m0.main.build",
+   "platform": "g0m0",
+   "kind": "tool",
+   "title": "main files from RATES.json",
+   "argv": [
+    "scripts/build_x2.py",
+    "main",
+    "--platform",
+    "g0m0",
+    "--rates",
+    "experiments/x2/g0m0/RATES.json"
+   ],
+   "token": null,
+   "server": false,
+   "est_min": 0.5,
+   "commit": true,
+   "post": null
+  },
+  {
+   "id": "g0m0.a2.build",
+   "platform": "g0m0",
+   "kind": "tool",
+   "title": "A2 main files",
+   "argv": [
+    "scripts/build_x2_a2.py",
+    "--platform",
+    "g0m0"
+   ],
+   "token": null,
+   "server": false,
+   "est_min": 0.5,
+   "commit": true,
+   "post": null
+  },
+  {
+   "id": "g0m0.a2.check",
+   "platform": "g0m0",
+   "kind": "tool",
+   "title": "A2 generator check",
+   "argv": [
+    "scripts/build_x2_a2.py",
+    "--platform",
+    "g0m0",
+    "--check"
+   ],
+   "token": null,
+   "server": false,
+   "est_min": 0.5,
+   "commit": false,
+   "post": null
+  },
+  {
+   "id": "g0m0.a2.validate",
+   "platform": "g0m0",
+   "kind": "tool",
+   "title": "A2 offline validation (all checks pass)",
+   "argv": [
+    "scripts/x2_a2_validate.py",
+    "--platform",
+    "g0m0"
+   ],
+   "token": null,
+   "server": false,
+   "est_min": 0.5,
+   "commit": true,
+   "post": "a2_validation"
+  },
+  {
+   "id": "g0m0.main.freeze",
+   "platform": "g0m0",
+   "kind": "tool",
+   "title": "A2 main trace freeze",
+   "argv": [
+    "scripts/freeze_x2_a2_traces.py",
+    "--platform",
+    "g0m0",
+    "--live"
+   ],
+   "token": null,
+   "server": true,
+   "est_min": 1.0,
+   "commit": true,
+   "post": null
+  },
+  {
+   "id": "g0m0.main.counter",
+   "platform": "g0m0",
+   "kind": "tool",
+   "title": "counter identity guard",
+   "argv": [
+    "scripts/x2_counter_check.py",
+    "--platform",
+    "g0m0",
+    "--phase",
+    "main"
+   ],
+   "token": null,
+   "server": false,
+   "est_min": 0.5,
+   "commit": false,
+   "post": null
+  },
+  {
+   "id": "g0m0.main.pin",
+   "platform": "g0m0",
+   "kind": "tool",
+   "title": "A2 main phase pin",
+   "argv": [
+    "scripts/pin_x2_a2.py",
+    "--pin-phase",
+    "g0m0",
+    "main"
+   ],
+   "token": "x2a2_freeze_main_g0m0",
+   "server": false,
+   "est_min": 0.5,
+   "commit": true,
+   "post": null
+  },
+  {
+   "id": "g0m0.main.stage",
+   "platform": "g0m0",
+   "kind": "main",
+   "title": "A2 main stage X2a-X2d",
+   "argv": null,
+   "token": "x2a2_main_g0m0",
+   "server": true,
+   "est_min": 320.0,
+   "commit": false,
+   "post": "stage"
+  },
+  {
+   "id": "g0m0.main.evidence",
+   "platform": "g0m0",
+   "kind": "evidence",
+   "title": "main checksums + A4 transport audit (all platform runs)",
+   "argv": null,
+   "token": null,
+   "server": false,
+   "est_min": 0.5,
+   "commit": true,
+   "post": null
+  },
+  {
+   "id": "g0m1.changeover",
+   "platform": "g0m1",
+   "kind": "changeover",
+   "title": "server stop + start g0m1 (template), identity, host preflight",
+   "argv": null,
+   "token": null,
+   "server": true,
+   "est_min": 4.0,
+   "commit": true,
+   "post": null
+  },
+  {
+   "id": "g0m1.qualify",
+   "platform": "g0m1",
+   "kind": "qualify",
+   "title": "qualification, once",
+   "argv": null,
+   "token": "x2_qual_g0m1",
+   "server": true,
+   "est_min": 55.0,
+   "commit": false,
+   "post": "qualification"
+  },
+  {
+   "id": "g0m1.qual.evidence",
+   "platform": "g0m1",
+   "kind": "evidence",
+   "title": "qualification record + segments checksum",
+   "argv": null,
+   "token": null,
+   "server": false,
+   "est_min": 0.5,
+   "commit": true,
+   "post": null
+  },
+  {
+   "id": "g0m1.calA.build",
+   "platform": "g0m1",
+   "kind": "tool",
+   "title": "calA files (hold_s from qualification phase 1)",
+   "argv": [
+    "scripts/build_x2.py",
+    "calA",
+    "--platform",
+    "g0m1",
+    "--hold-s",
+    "{hold_s}"
+   ],
+   "token": null,
+   "server": false,
+   "est_min": 0.5,
+   "commit": true,
+   "post": null
+  },
+  {
+   "id": "g0m1.calA.freeze",
+   "platform": "g0m1",
+   "kind": "tool",
+   "title": "calA trace freeze via A3",
+   "argv": [
+    "scripts/x2_a3.py",
+    "freeze",
+    "--platform",
+    "g0m1",
+    "--phase",
+    "calA",
+    "--live"
+   ],
+   "token": null,
+   "server": true,
+   "est_min": 1.0,
+   "commit": true,
+   "post": null
+  },
+  {
+   "id": "g0m1.calA.counter",
+   "platform": "g0m1",
+   "kind": "tool",
+   "title": "counter identity guard",
+   "argv": [
+    "scripts/x2_counter_check.py",
+    "--platform",
+    "g0m1",
+    "--phase",
+    "calA"
+   ],
+   "token": null,
+   "server": false,
+   "est_min": 0.5,
+   "commit": false,
+   "post": null
+  },
+  {
+   "id": "g0m1.calA.pin",
+   "platform": "g0m1",
+   "kind": "tool",
+   "title": "calA phase pin",
+   "argv": [
+    "scripts/pin_x2.py",
+    "--pin-phase",
+    "g0m1",
+    "calA"
+   ],
+   "token": "x2_freeze_calA_g0m1",
+   "server": false,
+   "est_min": 0.5,
+   "commit": true,
+   "post": null
+  },
+  {
+   "id": "g0m1.calA.stage",
+   "platform": "g0m1",
+   "kind": "calA",
+   "title": "calibration-A stage via A3",
+   "argv": null,
+   "token": "x2_cal_g0m1",
+   "server": true,
+   "est_min": 85.0,
+   "commit": false,
+   "post": "stage"
+  },
+  {
+   "id": "g0m1.calA.evidence",
+   "platform": "g0m1",
+   "kind": "evidence",
+   "title": "calA checksums + A4 transport audit",
+   "argv": null,
+   "token": null,
+   "server": false,
+   "est_min": 0.5,
+   "commit": true,
+   "post": null
+  },
+  {
+   "id": "g0m1.rates",
+   "platform": "g0m1",
+   "kind": "tool",
+   "title": "rate selection, once (frozen rule)",
+   "argv": [
+    "scripts/x2_select_rates.py",
+    "--platform",
+    "g0m1"
+   ],
+   "token": null,
+   "server": false,
+   "est_min": 0.5,
+   "commit": true,
+   "post": "rates"
+  },
+  {
+   "id": "g0m1.main.build",
+   "platform": "g0m1",
+   "kind": "tool",
+   "title": "main files from RATES.json",
+   "argv": [
+    "scripts/build_x2.py",
+    "main",
+    "--platform",
+    "g0m1",
+    "--rates",
+    "experiments/x2/g0m1/RATES.json"
+   ],
+   "token": null,
+   "server": false,
+   "est_min": 0.5,
+   "commit": true,
+   "post": null
+  },
+  {
+   "id": "g0m1.a2.build",
+   "platform": "g0m1",
+   "kind": "tool",
+   "title": "A2 main files",
+   "argv": [
+    "scripts/build_x2_a2.py",
+    "--platform",
+    "g0m1"
+   ],
+   "token": null,
+   "server": false,
+   "est_min": 0.5,
+   "commit": true,
+   "post": null
+  },
+  {
+   "id": "g0m1.a2.check",
+   "platform": "g0m1",
+   "kind": "tool",
+   "title": "A2 generator check",
+   "argv": [
+    "scripts/build_x2_a2.py",
+    "--platform",
+    "g0m1",
+    "--check"
+   ],
+   "token": null,
+   "server": false,
+   "est_min": 0.5,
+   "commit": false,
+   "post": null
+  },
+  {
+   "id": "g0m1.a2.validate",
+   "platform": "g0m1",
+   "kind": "tool",
+   "title": "A2 offline validation (all checks pass)",
+   "argv": [
+    "scripts/x2_a2_validate.py",
+    "--platform",
+    "g0m1"
+   ],
+   "token": null,
+   "server": false,
+   "est_min": 0.5,
+   "commit": true,
+   "post": "a2_validation"
+  },
+  {
+   "id": "g0m1.main.freeze",
+   "platform": "g0m1",
+   "kind": "tool",
+   "title": "A2 main trace freeze via A3",
+   "argv": [
+    "scripts/x2_a3.py",
+    "freeze",
+    "--platform",
+    "g0m1",
+    "--phase",
+    "main",
+    "--live"
+   ],
+   "token": null,
+   "server": true,
+   "est_min": 1.0,
+   "commit": true,
+   "post": null
+  },
+  {
+   "id": "g0m1.main.counter",
+   "platform": "g0m1",
+   "kind": "tool",
+   "title": "counter identity guard",
+   "argv": [
+    "scripts/x2_counter_check.py",
+    "--platform",
+    "g0m1",
+    "--phase",
+    "main"
+   ],
+   "token": null,
+   "server": false,
+   "est_min": 0.5,
+   "commit": false,
+   "post": null
+  },
+  {
+   "id": "g0m1.main.pin",
+   "platform": "g0m1",
+   "kind": "tool",
+   "title": "A2 main phase pin",
+   "argv": [
+    "scripts/pin_x2_a2.py",
+    "--pin-phase",
+    "g0m1",
+    "main"
+   ],
+   "token": "x2a2_freeze_main_g0m1",
+   "server": false,
+   "est_min": 0.5,
+   "commit": true,
+   "post": null
+  },
+  {
+   "id": "g0m1.main.stage",
+   "platform": "g0m1",
+   "kind": "main",
+   "title": "A2 main stage X2a-X2d via A3",
+   "argv": null,
+   "token": "x2a2_main_g0m1",
+   "server": true,
+   "est_min": 320.0,
+   "commit": false,
+   "post": "stage"
+  },
+  {
+   "id": "g0m1.main.evidence",
+   "platform": "g0m1",
+   "kind": "evidence",
+   "title": "main checksums + A4 transport audit (all platform runs)",
+   "argv": null,
+   "token": null,
+   "server": false,
+   "est_min": 0.5,
+   "commit": true,
+   "post": null
+  },
+  {
+   "id": "campaign.close",
+   "platform": "g0m1",
+   "kind": "close",
+   "title": "stop the vLLM server; revert host hygiene",
+   "argv": null,
+   "token": null,
+   "server": false,
+   "est_min": 1.0,
+   "commit": true,
+   "post": null,
+   "stop_server": true,
+   "revert_hygiene": true
+  }
+ ],
+ "base_commit": "9a51324541ceb7ca74ceb22c6edb055296583420",
+ "amendment_manifest_sha256": "7e3f466264d3f3b445fb498e5f8600b0e1593ac36a03420c06122777d7db55eb",
+ "frozen_inputs_sha256": {
+  "experiments/v5/FROZEN_SHA256.json": "e8aa80835c2f99a5b9ccec028fef2dba44196c176c0794329612510f7c3ceca2",
+  "experiments/x2/FROZEN_SHA256.json": "b50334681adf26b6524d47bbea98ccb983ada6365ed3871473a1848c1df27787",
+  "experiments/x2_a2/AMENDMENT_A2_SHA256.json": "def1e467f9a7f8b708c1f05ce8153fbcf05ef9c8e9760ba749ec93551c2ed8ed",
+  "experiments/x2_a3/AMENDMENT_A3_SHA256.json": "28316c900f4eef5b6dfcdf8bc809c60ba1246e5b5cdb32abf8fc317a66bd847f",
+  "experiments/x1/FROZEN_SHA256.json": "39ae158cb36389fb6e1e9a0fa1b59d2990267be04800a031b504f86e7aa216f9",
+  "experiments/x1/AMENDMENT_A1_SHA256.json": "d99bdbae58b24a3ef53523d07021bcd50d847aec45de741d1ab68b5bdce2a032",
+  "experiments/x2_a4/AMENDMENT_A4_SHA256.json": "14f36cba78a9b28b1c940edb18b044e0d4099876cab2158943f159cb7982ebc8",
+  "experiments/x2_a5/AMENDMENT_A5_SHA256.json": "7e3f466264d3f3b445fb498e5f8600b0e1593ac36a03420c06122777d7db55eb",
+  "experiments/x2/g0m0/QUALIFICATION.json": "b7954a13dd74be51c7f3170f5a0a98bb4e17a9b71d5963faadb47d7f9198ec3a",
+  "experiments/x2/g0m0/PHASE_PINS.json": "4b596c537d865bcf9b257975dcd374d7cb0d7246594b68b3ba95c8a02b8a7be2",
+  "experiments/x2/g0m0/FROZEN_SCHEDULE_CALA.json": "ee1c6e6e37dd58dfb3a3f9af3a965b671ccbf11c5523dbaf3345ee4849cfa869",
+  "experiments/x2/g0m0/FROZEN_TRACES_CALA.json": "c3d7b305d009b69f3314ca270056fcb755c019ad04c627cfe4050d8c62c8735d",
+  "configs/targets/x2-g0-qwen.yaml": "e20f5e4d0c318aac253bea8f70b4aa58c67f23352b2df2b35df6b464b4cc4144",
+  "configs/targets/x2-g0-mistral.yaml": "0cbb88dc23b0455f02f290ea12546e9340111d5699ac65b41802449e90faee03",
+  "scripts/x1_g0_server.sh": "a828fb9b56c38d8109cbd58d5192b7e8eb8eb0e8bb1630a65967cde663f908d8"
+ },
+ "rules": {
+  "retry": "none: a failed, stopped or ambiguous step ends the campaign; --rerun is never passed",
+  "stop_if_low_in": [
+   5
+  ],
+  "stop_if_low_infeasible": true,
+  "interim_looks": "none: only gate outcomes are read (pass/fail, stage completed, low, low_feasible)",
+  "concurrency": "one campaign; no foreign X2 process; one vllm serve; no foreign port-8000 peer",
+  "parameters": "unchanged: every sample count, load shape, rate rule, threshold and stopping rule is the frozen driver's own"
+ },
+ "issued_utc": "2026-11-29T23:18:38.298689+00:00",
+ "expires_utc": "2026-12-01T23:18:38.298689+00:00",
+ "expiry_semantics": "checked before each step starts; a step already running is not interrupted",
+ "revocation": {
+  "files": [
+   "reports/x2_a5/a5-20261129-dfb9a977/REVOKE",
+   "/Users/h/.quotashift/X2_A5_REVOKE"
+  ],
+  "semantics": "checked before each step and every 5 s during a step; a running step is terminated (SIGTERM, then SIGKILL after 60 s) and recorded as ambiguous"
+ },
+ "audit": {
+  "log": "reports/x2_a5/a5-20261129-dfb9a977/AUDIT.jsonl",
+  "evidence": "reports/x2_a5/a5-20261129-dfb9a977/evidence/",
+  "raw_step_logs": "reports/x2/<platform>/a5/a5-20261129-dfb9a977/ (git-ignored)",
+  "consumed_marker": "reports/x2_a5/a5-20261129-dfb9a977/CONSUMED.json"
+ },
+ "seal": {
+  "token": "x2_a5_authorize_a5-20261129-dfb9a977",
+  "file": "experiments/x2_a5/authorizations/a5-20261129-dfb9a977.SEAL.json"
+ }
+}
