@@ -1,0 +1,55 @@
+PASS  [pins] pin_v5 --check
+PASS  [pins] pin_x2 --check
+PASS  [pins] pin_x2_a2 --check
+PASS  [pins] pin_x2_a3 --check
+PASS  [pins] pin_x1 --check
+PASS  [pins] A4 earlier chain + scope hashes == X2 Freeze 1 target pins
+PASS  [pins] x2-g0-qwen.yaml bytes == X2 Freeze 1 pin (unedited)
+PASS  [pins] x2-g0-mistral.yaml bytes == X2 Freeze 1 pin (unedited)
+PASS  [pins] A4 freeze status (informational; validation uses a temporary manifest only)
+PASS  [fail_closed] x2-g0-qwen: variable unset -> refused
+PASS  [fail_closed] x2-g0-qwen: wrong value -> refused
+PASS  [fail_closed] x2-g0-qwen: X2-A4 without the A4 freeze -> refused (hook runs in subprocesses)
+PASS  [fail_closed] x2-g0-mistral: variable unset -> refused
+PASS  [fail_closed] x2-g0-mistral: wrong value -> refused
+PASS  [fail_closed] x2-g0-mistral: X2-A4 without the A4 freeze -> refused (hook runs in subprocesses)
+PASS  [fail_closed] pinned CLI (block-subprocess entry) refuses G0 target without A4 (exit 2)
+PASS  [fail_closed] a typo in the variable is refused for every target
+PASS  [overlay] x2-g0-qwen: only backend_url differs, now http://10.10.10.2:8000
+PASS  [overlay] x2-g0-mistral: only backend_url differs, now http://10.10.10.2:8000
+PASS  [overlay] active_target() via QUOTASHIFT_TARGET resolves the overlay
+PASS  [invariance] 8 other targets load identically (unset and X2-A4)
+PASS  [paths] x2-g0-qwen: qualification Live.ttft (x2_qualify.py:291)
+PASS  [paths] x2-g0-qwen: health / target check (check_target)
+PASS  [paths] x2-g0-qwen: trace-freeze server identity (current_server_identity)
+PASS  [paths] x2-g0-qwen: stage server_start_fn /metrics (current_server_start)
+PASS  [paths] x2-g0-qwen: block pre-reset (reset_and_verify)
+PASS  [paths] x2-g0-qwen: trace-freeze + runtime counter (frozen VllmTokenizer)
+PASS  [paths] x2-g0-qwen: runtime BackendConfig.base_url (local.backend_for; recorded in manifests)
+PASS  [paths] x2-g0-mistral: qualification Live.ttft (x2_qualify.py:291)
+PASS  [paths] x2-g0-mistral: health / target check (check_target)
+PASS  [paths] x2-g0-mistral: trace-freeze server identity (current_server_identity)
+PASS  [paths] x2-g0-mistral: stage server_start_fn /metrics (current_server_start)
+PASS  [paths] x2-g0-mistral: block pre-reset (reset_and_verify)
+PASS  [paths] x2-g0-mistral: trace-freeze + runtime counter (frozen VllmTokenizer)
+PASS  [paths] x2-g0-mistral: Mistral A3 sequential counter (a3_counter)
+PASS  [paths] x2-g0-mistral: runtime BackendConfig.base_url (local.backend_for; recorded in manifests)
+PASS  [paths] no X2 execution file hardcodes an address or reads a G0 YAML directly
+PASS  [counters] Qwen: frozen VllmTokenizer, 16 workers, wired identity
+PASS  [counters] under A3: Qwen still the frozen class (bit-for-bit)
+PASS  [counters] under A3: Mistral sequential, 1 worker, A3 identity on the wired URL
+PASS  [counters] A4 does not touch the counter binding
+PASS  [ssh] QUOTASHIFT_X2_SSH_HOST -> wired: accepted
+PASS  [ssh] QUOTASHIFT_X2_SSH_HOST -> Wi-Fi: refused
+PASS  [ssh] QUOTASHIFT_X2_SSH_HOST -> unresolvable: refused
+FAIL  [ssh] environment: alias gpu-node-2 resolves to the wired address
+PASS  [ssh] environment: explicit wired destination resolves to 10.10.10.2
+PASS  [ordering] x2_qualify --live g0m0: approval+yes passed, override forgotten -> refused before any request
+PASS  [ordering] x2_stage --live g0m0 calA: approval+yes passed, override forgotten -> refused before any request
+PASS  [ordering] x2_a2_stage --live g0m1 main: approval+yes passed, override forgotten -> refused before any request
+PASS  [ordering] x2_qualify --live (no token, no TTY): frozen approval gate still refuses first
+PASS  [ordering] x2_stage --live calA (no token, no TTY): frozen approval gate still refuses first
+PASS  [ordering] x2_a3 stage --live calA g0m1 (no token, no TTY): frozen approval gate still refuses first
+PASS  [audit] wired manifests accepted
+PASS  [audit] Wi-Fi manifest rejected
+53/54 pass; hard failures: 0

@@ -1,8 +1,10 @@
 # Protocol X2: Amendment A4, G0 wired transport
 
-**Status:** DRAFT, not frozen. The A4 freeze (`pin_x2_a4.py --write`, owner token `x2_amend_a4`) has not been made.
-Until it is made, the G0 targets cannot be loaded at all (section 3), so no G0 qualification, freeze or stage can
-run.
+**Status:** FROZEN. Owner approval 2026-11-29: "CONDITIONAL GO", approving `x2_amend_a4` after review of the draft
+and its offline validation at `f50ef78` and `40ce750`. Pinned by `experiments/x2_a4/AMENDMENT_A4_SHA256.json`
+(`pin_x2_a4.py --write`, token `x2_amend_a4`).
+- The pinned text and code equal the reviewed draft. The only change is this status block and section 8.
+- No G0 qualification, freeze or stage has been run under A4 at freeze time.
 
 **Identifier:** `X2-A4`. Activation: `QUOTASHIFT_X2_TRANSPORT=X2-A4`.
 
@@ -137,8 +139,9 @@ For `x2-g0-qwen` and `x2-g0-mistral`, `load_target` raises `TransportRefused`, a
 
 ## 8. Procedure after review (each step needs its own owner approval)
 
-1. Owner review of this draft and `docs/X2_AMENDMENT_A4_REVIEW.md`.
-2. A4 freeze: `QUOTASHIFT_APPROVED=x2_amend_a4 uv run python scripts/pin_x2_a4.py --write`, then commit.
+1. Owner review of this draft and `docs/X2_AMENDMENT_A4_REVIEW.md`: **DONE** 2026-11-29 (conditional GO for g0m0).
+2. A4 freeze: `QUOTASHIFT_APPROVED=x2_amend_a4 uv run python scripts/pin_x2_a4.py --write`, then commit: **DONE**
+   with this status.
 3. Runbook `docs/X2_G0_RUNBOOK.md` with `QUOTASHIFT_X2_TRANSPORT=X2-A4` and
    `QUOTASHIFT_X2_SSH_HOST=<wired destination>` on every live command. Existing tokens are unchanged
    (`x2_qual_g0m0`, `x2_cal_g0m0`, …).
