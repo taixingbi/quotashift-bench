@@ -1,0 +1,1304 @@
+{
+ "generated_utc": "2026-11-30T22:57:44.116996+00:00",
+ "git_head": "e830ed05ebf90daab748c84b69c2280d75592123",
+ "pins": {
+  "pin_v5.py": {
+   "ok": true,
+   "last": "all frozen artifacts match their pins"
+  },
+  "pin_x2.py": {
+   "ok": true,
+   "last": "X2 frozen artifacts match their pins"
+  },
+  "pin_x2_a3.py": {
+   "ok": true,
+   "last": "X2 Amendment A3 artifacts match their pins"
+  },
+  "pin_x2_a4.py": {
+   "ok": true,
+   "last": "X2 Amendment A4 artifacts match their pins"
+  },
+  "pin_x2_a5.py": {
+   "ok": true,
+   "last": "X2 Amendment A5 artifacts match their pins"
+  },
+  "pin_x2_a6.py": {
+   "ok": true,
+   "last": "X2 Amendment A6 artifacts match their pins"
+  }
+ },
+ "platforms": {
+  "g0m0": {
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+   "qualification": {
+    "ok": true,
+    "problems": [],
+    "status": "pass",
+    "segments_present": true,
+    "qualified_server_start": 1795980370.21,
+    "sha256": "b7954a13dd74be51c7f3170f5a0a98bb4e17a9b71d5963faadb47d7f9198ec3a"
+   },
+   "calA": {
+    "ok": true,
+    "problems": [],
+    "status": "completed",
+    "blocks": 6,
+    "passed": 6,
+    "cache_reset_verified": 6,
+    "reruns": 0,
+    "wall_min": 82.5,
+    "block_server_starts": [
+     "['1795980370.21']"
+    ],
+    "stage_server_start": 1795980370.21,
+    "amendment": null,
+    "mode": "live",
+    "started_utc": "2026-11-29T23:19:08.591865+00:00",
+    "completed_utc": "2026-11-30T00:41:36.181821+00:00"
+   },
+   "rates": {
+    "ok": true,
+    "problems": [],
+    "low": 205,
+    "low_feasible": true,
+    "sha256": "b308455cbf23453a92c6e9ea90b4342b795c705cae3d2339870b70cb849be95a"
+   },
+   "phase_pins": {
+    "ok": true,
+    "problems": [],
+    "calA_pin": true,
+    "main_pin": true
+   },
+   "main": {
+    "ok": true,
+    "problems": [],
+    "status": "completed",
+    "blocks": 4,
+    "passed": 4,
+    "cache_reset_verified": 4,
+    "reruns": 0,
+    "wall_min": 312.7,
+    "block_server_starts": [
+     "['1795980370.21']"
+    ],
+    "stage_server_start": 1795980370.21,
+    "amendment": "X2-A2",
+    "mode": "live",
+    "started_utc": "2026-11-30T00:44:10.077198+00:00",
+    "completed_utc": "2026-11-30T05:56:52.905167+00:00"
+   },
+   "cells": {
+    "X2a": {
+     "ok": true,
+     "problems": [],
+     "cell": "x2_g0m0_X2a_decode_vs_short_low_C8",
+     "seeds": 24,
+     "expected_seeds": 24,
+     "pairs_complete": true,
+     "rows": 48,
+     "run_dirs": 48,
+     "gates": 14,
+     "gates_failed_any_severity": [],
+     "validity_passed": true,
+     "server_start": "1795980370.21",
+     "model": [
+      "Qwen/Qwen2.5-7B-Instruct"
+     ],
+     "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+     "vllm": [
+      "{\"version\": \"0.17.1\"}"
+     ],
+     "git_sha": [
+      "6bc281ac1aa3bf4f48caf725ff49fb6c64f65329"
+     ],
+     "snapshots": {
+      "available": 48,
+      "pass": 48,
+      "flag": 0,
+      "fail": 0
+     },
+     "engine_counters": "48/48",
+     "missing_inputs": {
+      "victim_user_ttft_mean_ms": 0,
+      "victim_backend_ttft_mean_ms": 0,
+      "victim_gateway_queue_mean_ms": 0,
+      "victim_slo_success_offered": 0,
+      "competitor_requests": 0,
+      "competitor_offered": 0,
+      "victim_censored_fraction": 0
+     },
+     "manifest_sha256": "25e40be3622b597a25f1b21ef29f6001965713aecf27455c3dada8e1f8827b34",
+     "summary_csv_sha256": "8f3d2400b379645785bcc94e7f5401875bdf92ecfe62b50d6258a508b51d74a4"
+    },
+    "X2b": {
+     "ok": true,
+     "problems": [],
+     "cell": "x2_g0m0_X2b_aa_ind_low_C8",
+     "seeds": 24,
+     "expected_seeds": 24,
+     "pairs_complete": true,
+     "rows": 48,
+     "run_dirs": 48,
+     "gates": 14,
+     "gates_failed_any_severity": [],
+     "validity_passed": true,
+     "server_start": "1795980370.21",
+     "model": [
+      "Qwen/Qwen2.5-7B-Instruct"
+     ],
+     "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+     "vllm": [
+      "{\"version\": \"0.17.1\"}"
+     ],
+     "git_sha": [
+      "6bc281ac1aa3bf4f48caf725ff49fb6c64f65329"
+     ],
+     "snapshots": {
+      "available": 48,
+      "pass": 48,
+      "flag": 0,
+      "fail": 0
+     },
+     "engine_counters": "48/48",
+     "missing_inputs": {
+      "victim_user_ttft_mean_ms": 0,
+      "victim_backend_ttft_mean_ms": 0,
+      "victim_gateway_queue_mean_ms": 0,
+      "victim_slo_success_offered": 0,
+      "competitor_requests": 0,
+      "competitor_offered": 0,
+      "victim_censored_fraction": 0
+     },
+     "manifest_sha256": "d6e11916bb15948d82be4610ec35ec2bc551655ed4afbd5150c99b8363d772d5",
+     "summary_csv_sha256": "b839db0fc3d2279d777c15c442f201fffdcf9640c4f4244aca0471610b91a1fc"
+    },
+    "X2c": {
+     "ok": true,
+     "problems": [],
+     "cell": "x2_g0m0_X2c_decode_vs_short_low_direct",
+     "seeds": 10,
+     "expected_seeds": 10,
+     "pairs_complete": true,
+     "rows": 20,
+     "run_dirs": 20,
+     "gates": 14,
+     "gates_failed_any_severity": [],
+     "validity_passed": true,
+     "server_start": "1795980370.21",
+     "model": [
+      "Qwen/Qwen2.5-7B-Instruct"
+     ],
+     "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+     "vllm": [
+      "{\"version\": \"0.17.1\"}"
+     ],
+     "git_sha": [
+      "6bc281ac1aa3bf4f48caf725ff49fb6c64f65329"
+     ],
+     "snapshots": {
+      "available": 20,
+      "pass": 20,
+      "flag": 0,
+      "fail": 0
+     },
+     "engine_counters": "20/20",
+     "missing_inputs": {
+      "victim_user_ttft_mean_ms": 0,
+      "victim_backend_ttft_mean_ms": 0,
+      "victim_gateway_queue_mean_ms": 0,
+      "victim_slo_success_offered": 0,
+      "competitor_requests": 0,
+      "competitor_offered": 0,
+      "victim_censored_fraction": 0
+     },
+     "manifest_sha256": "239a441b47235520f1f9fef46ebecc72cf937a8feb04d6c13f2a7310fd4c5385",
+     "summary_csv_sha256": "86a0c70adcdfde7edfc43542c9fed23a45115b65388e90192cedc5e51b0123aa"
+    },
+    "X2d": {
+     "ok": true,
+     "problems": [],
+     "cell": "x2_g0m0_X2d_decode_vs_short_low_C32",
+     "seeds": 10,
+     "expected_seeds": 10,
+     "pairs_complete": true,
+     "rows": 20,
+     "run_dirs": 20,
+     "gates": 14,
+     "gates_failed_any_severity": [],
+     "validity_passed": true,
+     "server_start": "1795980370.21",
+     "model": [
+      "Qwen/Qwen2.5-7B-Instruct"
+     ],
+     "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+     "vllm": [
+      "{\"version\": \"0.17.1\"}"
+     ],
+     "git_sha": [
+      "6bc281ac1aa3bf4f48caf725ff49fb6c64f65329"
+     ],
+     "snapshots": {
+      "available": 20,
+      "pass": 20,
+      "flag": 0,
+      "fail": 0
+     },
+     "engine_counters": "20/20",
+     "missing_inputs": {
+      "victim_user_ttft_mean_ms": 0,
+      "victim_backend_ttft_mean_ms": 0,
+      "victim_gateway_queue_mean_ms": 0,
+      "victim_slo_success_offered": 0,
+      "competitor_requests": 0,
+      "competitor_offered": 0,
+      "victim_censored_fraction": 0
+     },
+     "manifest_sha256": "a6428b5efd3e64b1149f1eeda9eae5829f76e11a8df325d24dfb63ca195cd4fd",
+     "summary_csv_sha256": "643e01368ffd34a762d849bc98c10e3ba23c8244590d370e4c9852c265c6c607"
+    }
+   },
+   "a2_validation": {
+    "ok": true,
+    "problems": [],
+    "sha256": "b01282f45db5a98c44416933b64415a686143d24e54922195544f991cbf8ff67"
+   },
+   "counter": {
+    "ok": true,
+    "problems": [],
+    "expected_counter": "frozen",
+    "calA": {
+     "rc": 0,
+     "last": "g0m0/calA: counter identity OK (frozen counter)"
+    },
+    "main": {
+     "rc": 0,
+     "last": "g0m0/main: counter identity OK (frozen counter)"
+    }
+   },
+   "a4_transport": {
+    "ok": true,
+    "applicable": true,
+    "run_dirs": 20,
+    "problems": []
+   },
+   "checksums": {
+    "ok": true,
+    "problems": [],
+    "lists": [
+     {
+      "list": "reports/x2_a5/a5-20261129-dfb9a977/evidence/g0m0_calA_RUNS_SHA256SUMS",
+      "files": 288,
+      "mismatch": 0,
+      "missing": 0
+     },
+     {
+      "list": "reports/x2_a5/a5-20261129-dfb9a977/evidence/g0m0_calA_SHA256SUMS",
+      "files": 73,
+      "mismatch": 0,
+      "missing": 0
+     },
+     {
+      "list": "reports/x2_a5/a5-20261129-dfb9a977/evidence/g0m0_main_RUNS_SHA256SUMS",
+      "files": 1088,
+      "mismatch": 0,
+      "missing": 0
+     },
+     {
+      "list": "reports/x2_a5/a5-20261129-dfb9a977/evidence/g0m0_main_SHA256SUMS",
+      "files": 49,
+      "mismatch": 0,
+      "missing": 0
+     }
+    ],
+    "files_verified": 1498,
+    "s3_mirror_results_aws": {
+     "checked": 0,
+     "equal": 0
+    }
+   },
+   "main_server_identity": {
+    "ok": true,
+    "server_starts": [
+     "1795980370.21"
+    ],
+    "problems": []
+   },
+   "ok": true
+  },
+  "g0m1": {
+   "model": "mistralai/Mistral-7B-Instruct-v0.3",
+   "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+   "qualification": {
+    "ok": true,
+    "problems": [],
+    "status": "pass",
+    "segments_present": true,
+    "qualified_server_start": 1796039122.27,
+    "sha256": "9d75429c1f2264fc18839995403d3960017a3d83a793bbf151edb739427604bb"
+   },
+   "calA": {
+    "ok": true,
+    "problems": [],
+    "status": "completed",
+    "blocks": 6,
+    "passed": 6,
+    "cache_reset_verified": 6,
+    "reruns": 0,
+    "wall_min": 84.2,
+    "block_server_starts": [
+     "['1796039122.27']"
+    ],
+    "stage_server_start": 1796039122.27,
+    "amendment": null,
+    "mode": "live",
+    "started_utc": "2026-11-30T12:45:16.606778+00:00",
+    "completed_utc": "2026-11-30T14:09:26.475930+00:00"
+   },
+   "rates": {
+    "ok": true,
+    "problems": [],
+    "low": 215,
+    "low_feasible": true,
+    "sha256": "74403707b06a7cf3fc8ff0a392fb71c86a2c7b210aafb394c0c142abc7f7d9f6"
+   },
+   "phase_pins": {
+    "ok": true,
+    "problems": [],
+    "calA_pin": true,
+    "main_pin": true
+   },
+   "main": {
+    "ok": true,
+    "problems": [],
+    "status": "completed",
+    "blocks": 4,
+    "passed": 4,
+    "cache_reset_verified": 4,
+    "reruns": 0,
+    "wall_min": 316.5,
+    "block_server_starts": [
+     "['1796039122.27']"
+    ],
+    "stage_server_start": 1796039122.27,
+    "amendment": "X2-A2",
+    "mode": "live",
+    "started_utc": "2026-11-30T14:19:50.863285+00:00",
+    "completed_utc": "2026-11-30T19:36:24.007173+00:00"
+   },
+   "cells": {
+    "X2a": {
+     "ok": true,
+     "problems": [],
+     "cell": "x2_g0m1_X2a_decode_vs_short_low_C8",
+     "seeds": 24,
+     "expected_seeds": 24,
+     "pairs_complete": true,
+     "rows": 48,
+     "run_dirs": 48,
+     "gates": 14,
+     "gates_failed_any_severity": [],
+     "validity_passed": true,
+     "server_start": "1796039122.27",
+     "model": [
+      "mistralai/Mistral-7B-Instruct-v0.3"
+     ],
+     "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+     "vllm": [
+      "{\"version\": \"0.17.1\"}"
+     ],
+     "git_sha": [
+      "7337039d977897451cf3459265f1d790fd76b789"
+     ],
+     "snapshots": {
+      "available": 48,
+      "pass": 46,
+      "flag": 2,
+      "fail": 0
+     },
+     "engine_counters": "48/48",
+     "missing_inputs": {
+      "victim_user_ttft_mean_ms": 0,
+      "victim_backend_ttft_mean_ms": 0,
+      "victim_gateway_queue_mean_ms": 0,
+      "victim_slo_success_offered": 0,
+      "competitor_requests": 0,
+      "competitor_offered": 0,
+      "victim_censored_fraction": 0
+     },
+     "manifest_sha256": "f837f7014f62456420c48d171cda24ea83d1b33fe8daea2c498b15d109a05048",
+     "summary_csv_sha256": "09a6cbfee46bcf153e19dde6fbdd0dd3a0af0549d38cfe8884e1ca32d26d93c4"
+    },
+    "X2b": {
+     "ok": true,
+     "problems": [],
+     "cell": "x2_g0m1_X2b_aa_ind_low_C8",
+     "seeds": 24,
+     "expected_seeds": 24,
+     "pairs_complete": true,
+     "rows": 48,
+     "run_dirs": 48,
+     "gates": 14,
+     "gates_failed_any_severity": [],
+     "validity_passed": true,
+     "server_start": "1796039122.27",
+     "model": [
+      "mistralai/Mistral-7B-Instruct-v0.3"
+     ],
+     "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+     "vllm": [
+      "{\"version\": \"0.17.1\"}"
+     ],
+     "git_sha": [
+      "7337039d977897451cf3459265f1d790fd76b789"
+     ],
+     "snapshots": {
+      "available": 48,
+      "pass": 48,
+      "flag": 0,
+      "fail": 0
+     },
+     "engine_counters": "48/48",
+     "missing_inputs": {
+      "victim_user_ttft_mean_ms": 0,
+      "victim_backend_ttft_mean_ms": 0,
+      "victim_gateway_queue_mean_ms": 0,
+      "victim_slo_success_offered": 0,
+      "competitor_requests": 0,
+      "competitor_offered": 0,
+      "victim_censored_fraction": 0
+     },
+     "manifest_sha256": "4eaf66b4049783c31ed103a5866ee30907163c3ddeb044e0303ce905df4abdd8",
+     "summary_csv_sha256": "ba2616c88e48135ba44f2ff21c7d2f1d76bcb614bb2e5364bda43f774148cef6"
+    },
+    "X2c": {
+     "ok": true,
+     "problems": [],
+     "cell": "x2_g0m1_X2c_decode_vs_short_low_direct",
+     "seeds": 10,
+     "expected_seeds": 10,
+     "pairs_complete": true,
+     "rows": 20,
+     "run_dirs": 20,
+     "gates": 14,
+     "gates_failed_any_severity": [],
+     "validity_passed": true,
+     "server_start": "1796039122.27",
+     "model": [
+      "mistralai/Mistral-7B-Instruct-v0.3"
+     ],
+     "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+     "vllm": [
+      "{\"version\": \"0.17.1\"}"
+     ],
+     "git_sha": [
+      "7337039d977897451cf3459265f1d790fd76b789"
+     ],
+     "snapshots": {
+      "available": 20,
+      "pass": 20,
+      "flag": 0,
+      "fail": 0
+     },
+     "engine_counters": "20/20",
+     "missing_inputs": {
+      "victim_user_ttft_mean_ms": 0,
+      "victim_backend_ttft_mean_ms": 0,
+      "victim_gateway_queue_mean_ms": 0,
+      "victim_slo_success_offered": 0,
+      "competitor_requests": 0,
+      "competitor_offered": 0,
+      "victim_censored_fraction": 0
+     },
+     "manifest_sha256": "1591125a4c16581c463e95d907e3d2f101b1e054284c4022d5d3357d7cf6bfff",
+     "summary_csv_sha256": "fc6a55b467f41ebc5cec4848e65e048d8c95e0c06340b63dd4ea0560b8eeb6dd"
+    },
+    "X2d": {
+     "ok": true,
+     "problems": [],
+     "cell": "x2_g0m1_X2d_decode_vs_short_low_C32",
+     "seeds": 10,
+     "expected_seeds": 10,
+     "pairs_complete": true,
+     "rows": 20,
+     "run_dirs": 20,
+     "gates": 14,
+     "gates_failed_any_severity": [],
+     "validity_passed": true,
+     "server_start": "1796039122.27",
+     "model": [
+      "mistralai/Mistral-7B-Instruct-v0.3"
+     ],
+     "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+     "vllm": [
+      "{\"version\": \"0.17.1\"}"
+     ],
+     "git_sha": [
+      "7337039d977897451cf3459265f1d790fd76b789"
+     ],
+     "snapshots": {
+      "available": 20,
+      "pass": 20,
+      "flag": 0,
+      "fail": 0
+     },
+     "engine_counters": "20/20",
+     "missing_inputs": {
+      "victim_user_ttft_mean_ms": 0,
+      "victim_backend_ttft_mean_ms": 0,
+      "victim_gateway_queue_mean_ms": 0,
+      "victim_slo_success_offered": 0,
+      "competitor_requests": 0,
+      "competitor_offered": 0,
+      "victim_censored_fraction": 0
+     },
+     "manifest_sha256": "3c5f8d53ed4d6abdb84cff449e6feff43ebf8aeacd1f364cced2f6b6bfbc1dbe",
+     "summary_csv_sha256": "9f823148b90ff3a69fe74f18efa38c8801d184a55248b05e559405a3205b02b7"
+    }
+   },
+   "a2_validation": {
+    "ok": true,
+    "problems": [],
+    "sha256": "d7cf0ce43f8874cc12810cac7c1fe77942dc546cf083568c69609b735b02d0be"
+   },
+   "counter": {
+    "ok": true,
+    "problems": [],
+    "expected_counter": "X2-A3",
+    "calA": {
+     "rc": 0,
+     "last": "g0m1/calA: counter identity OK (X2-A3)"
+    },
+    "main": {
+     "rc": 0,
+     "last": "g0m1/main: counter identity OK (X2-A3)"
+    }
+   },
+   "a4_transport": {
+    "ok": true,
+    "applicable": true,
+    "run_dirs": 20,
+    "problems": []
+   },
+   "checksums": {
+    "ok": true,
+    "problems": [],
+    "lists": [
+     {
+      "list": "reports/x2_a6/a6-20261130-3ab624a5/evidence/g0m1_calA_RUNS_SHA256SUMS",
+      "files": 288,
+      "mismatch": 0,
+      "missing": 0
+     },
+     {
+      "list": "reports/x2_a6/a6-20261130-3ab624a5/evidence/g0m1_calA_SHA256SUMS",
+      "files": 73,
+      "mismatch": 0,
+      "missing": 0
+     },
+     {
+      "list": "reports/x2_a6/a6-20261130-3ab624a5/evidence/g0m1_main_RUNS_SHA256SUMS",
+      "files": 1088,
+      "mismatch": 0,
+      "missing": 0
+     },
+     {
+      "list": "reports/x2_a6/a6-20261130-3ab624a5/evidence/g0m1_main_SHA256SUMS",
+      "files": 49,
+      "mismatch": 0,
+      "missing": 0
+     },
+     {
+      "list": "reports/x2_a6/a6-20261130-3ab624a5/evidence/g0m1_qualification_SHA256SUMS",
+      "files": 2,
+      "mismatch": 0,
+      "missing": 0
+     }
+    ],
+    "files_verified": 1500,
+    "s3_mirror_results_aws": {
+     "checked": 0,
+     "equal": 0
+    }
+   },
+   "main_server_identity": {
+    "ok": true,
+    "server_starts": [
+     "1796039122.27"
+    ],
+    "problems": []
+   },
+   "ok": true
+  },
+  "g1m0": {
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+   "qualification": {
+    "ok": true,
+    "problems": [],
+    "status": "pass",
+    "segments_present": true,
+    "qualified_server_start": 1795644609.38,
+    "sha256": "f8a4a062ca9c08977573c7e69bb51c1ddf37f6d6a120a6d917b5085c883477e0"
+   },
+   "calA": {
+    "ok": true,
+    "problems": [],
+    "status": "completed",
+    "blocks": 6,
+    "passed": 6,
+    "cache_reset_verified": 6,
+    "reruns": 0,
+    "wall_min": 83.3,
+    "block_server_starts": [
+     "['1795652727.87']"
+    ],
+    "stage_server_start": 1795652727.87,
+    "amendment": null,
+    "mode": "live",
+    "started_utc": "2026-11-26T00:34:55.862574+00:00",
+    "completed_utc": "2026-11-26T01:58:17.404620+00:00"
+   },
+   "rates": {
+    "ok": true,
+    "problems": [],
+    "low": 10,
+    "low_feasible": true,
+    "sha256": "6496a4c862b6f03868c1e38bdbf70b3b9ec8adee909748d87960c6a0e0f6805d"
+   },
+   "phase_pins": {
+    "ok": true,
+    "problems": [],
+    "calA_pin": true,
+    "main_pin": true
+   },
+   "main": {
+    "ok": true,
+    "problems": [],
+    "status": "completed",
+    "blocks": 4,
+    "passed": 4,
+    "cache_reset_verified": 4,
+    "reruns": 0,
+    "wall_min": 315.0,
+    "block_server_starts": [
+     "['1795699350.33']"
+    ],
+    "stage_server_start": 1795699350.33,
+    "amendment": "X2-A2",
+    "mode": "live",
+    "started_utc": "2026-11-26T13:32:02.966346+00:00",
+    "completed_utc": "2026-11-26T18:47:02.685547+00:00"
+   },
+   "cells": {
+    "X2a": {
+     "ok": true,
+     "problems": [],
+     "cell": "x2_g1m0_X2a_decode_vs_short_low_C8",
+     "seeds": 24,
+     "expected_seeds": 24,
+     "pairs_complete": true,
+     "rows": 48,
+     "run_dirs": 48,
+     "gates": 14,
+     "gates_failed_any_severity": [],
+     "validity_passed": true,
+     "server_start": "1795699350.33",
+     "model": [
+      "Qwen/Qwen2.5-7B-Instruct"
+     ],
+     "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+     "vllm": [
+      "{\"version\": \"0.17.1\"}"
+     ],
+     "git_sha": [
+      "0148ad9ca5be0944ed1187ea78e257d6e0e59b30"
+     ],
+     "snapshots": {
+      "available": 48,
+      "pass": 48,
+      "flag": 0,
+      "fail": 0
+     },
+     "engine_counters": "48/48",
+     "missing_inputs": {
+      "victim_user_ttft_mean_ms": 0,
+      "victim_backend_ttft_mean_ms": 0,
+      "victim_gateway_queue_mean_ms": 0,
+      "victim_slo_success_offered": 0,
+      "competitor_requests": 0,
+      "competitor_offered": 0,
+      "victim_censored_fraction": 0
+     },
+     "manifest_sha256": "6e80d6684fd372f9e6fab501729f601c2d3a596b2d40084cedf4e0820adeeb54",
+     "summary_csv_sha256": "36a3073713f2b2147db3a7617803ba08580e85a962156f4130f2ce106824fb65"
+    },
+    "X2b": {
+     "ok": true,
+     "problems": [],
+     "cell": "x2_g1m0_X2b_aa_ind_low_C8",
+     "seeds": 24,
+     "expected_seeds": 24,
+     "pairs_complete": true,
+     "rows": 48,
+     "run_dirs": 48,
+     "gates": 14,
+     "gates_failed_any_severity": [],
+     "validity_passed": true,
+     "server_start": "1795699350.33",
+     "model": [
+      "Qwen/Qwen2.5-7B-Instruct"
+     ],
+     "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+     "vllm": [
+      "{\"version\": \"0.17.1\"}"
+     ],
+     "git_sha": [
+      "0148ad9ca5be0944ed1187ea78e257d6e0e59b30"
+     ],
+     "snapshots": {
+      "available": 48,
+      "pass": 48,
+      "flag": 0,
+      "fail": 0
+     },
+     "engine_counters": "48/48",
+     "missing_inputs": {
+      "victim_user_ttft_mean_ms": 0,
+      "victim_backend_ttft_mean_ms": 0,
+      "victim_gateway_queue_mean_ms": 0,
+      "victim_slo_success_offered": 0,
+      "competitor_requests": 0,
+      "competitor_offered": 0,
+      "victim_censored_fraction": 0
+     },
+     "manifest_sha256": "8694b2229865573a2daa85b9c190bd52122b0137b72bf22d0c63a22758b2a049",
+     "summary_csv_sha256": "8191843b92e3a272495a29fb9ac5695e99b67f63c2f816a3b55f9253ce5ea1c0"
+    },
+    "X2c": {
+     "ok": true,
+     "problems": [],
+     "cell": "x2_g1m0_X2c_decode_vs_short_low_direct",
+     "seeds": 10,
+     "expected_seeds": 10,
+     "pairs_complete": true,
+     "rows": 20,
+     "run_dirs": 20,
+     "gates": 14,
+     "gates_failed_any_severity": [],
+     "validity_passed": true,
+     "server_start": "1795699350.33",
+     "model": [
+      "Qwen/Qwen2.5-7B-Instruct"
+     ],
+     "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+     "vllm": [
+      "{\"version\": \"0.17.1\"}"
+     ],
+     "git_sha": [
+      "0148ad9ca5be0944ed1187ea78e257d6e0e59b30"
+     ],
+     "snapshots": {
+      "available": 20,
+      "pass": 20,
+      "flag": 0,
+      "fail": 0
+     },
+     "engine_counters": "20/20",
+     "missing_inputs": {
+      "victim_user_ttft_mean_ms": 0,
+      "victim_backend_ttft_mean_ms": 0,
+      "victim_gateway_queue_mean_ms": 0,
+      "victim_slo_success_offered": 0,
+      "competitor_requests": 0,
+      "competitor_offered": 0,
+      "victim_censored_fraction": 0
+     },
+     "manifest_sha256": "03cb12a48d9f610d5c3a33256180dd1c770a00093589b32be9e561f72f682fd7",
+     "summary_csv_sha256": "1de595beef7d39aecabcf7008fd3df29632287a837b46eef9b38c69079985aa6"
+    },
+    "X2d": {
+     "ok": true,
+     "problems": [],
+     "cell": "x2_g1m0_X2d_decode_vs_short_low_C32",
+     "seeds": 10,
+     "expected_seeds": 10,
+     "pairs_complete": true,
+     "rows": 20,
+     "run_dirs": 20,
+     "gates": 14,
+     "gates_failed_any_severity": [],
+     "validity_passed": true,
+     "server_start": "1795699350.33",
+     "model": [
+      "Qwen/Qwen2.5-7B-Instruct"
+     ],
+     "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+     "vllm": [
+      "{\"version\": \"0.17.1\"}"
+     ],
+     "git_sha": [
+      "0148ad9ca5be0944ed1187ea78e257d6e0e59b30"
+     ],
+     "snapshots": {
+      "available": 20,
+      "pass": 20,
+      "flag": 0,
+      "fail": 0
+     },
+     "engine_counters": "20/20",
+     "missing_inputs": {
+      "victim_user_ttft_mean_ms": 0,
+      "victim_backend_ttft_mean_ms": 0,
+      "victim_gateway_queue_mean_ms": 0,
+      "victim_slo_success_offered": 0,
+      "competitor_requests": 0,
+      "competitor_offered": 0,
+      "victim_censored_fraction": 0
+     },
+     "manifest_sha256": "59e011896a19951c2a7258bb9253b8698793c705b29e85a7a70c50f07c243ef1",
+     "summary_csv_sha256": "97d82f6788abec70ff26f78a74fb9af6d7a4c83ac2febc35ba5be66f4515e246"
+    }
+   },
+   "a2_validation": {
+    "ok": true,
+    "problems": [],
+    "sha256": "65f3c7ffc90abb020d805c344697dd77cf1b548822b78b02e0d0c3435492cc3c"
+   },
+   "counter": {
+    "ok": true,
+    "problems": [],
+    "expected_counter": "frozen",
+    "calA": {
+     "rc": 0,
+     "last": "g1m0/calA: counter identity OK (frozen counter)"
+    },
+    "main": {
+     "rc": 0,
+     "last": "g1m0/main: counter identity OK (frozen counter)"
+    }
+   },
+   "a4_transport": {
+    "ok": true,
+    "applicable": false,
+    "problems": []
+   },
+   "checksums": {
+    "ok": true,
+    "problems": [],
+    "lists": [
+     {
+      "list": "reports/x2/g1m0/SHA256SUMS",
+      "files": 4,
+      "mismatch": 0,
+      "missing": 0
+     },
+     {
+      "list": "reports/x2/g1m0/calA/RUNS_SHA256SUMS.retroactive-2026-11-27",
+      "files": 288,
+      "mismatch": 0,
+      "missing": 0
+     },
+     {
+      "list": "reports/x2/g1m0/calA/SHA256SUMS",
+      "files": 73,
+      "mismatch": 0,
+      "missing": 0
+     },
+     {
+      "list": "reports/x2/g1m0/main/RUNS_SHA256SUMS",
+      "files": 1088,
+      "mismatch": 0,
+      "missing": 0
+     },
+     {
+      "list": "reports/x2/g1m0/main/SHA256SUMS",
+      "files": 49,
+      "mismatch": 0,
+      "missing": 0
+     }
+    ],
+    "files_verified": 1502,
+    "s3_mirror_results_aws": {
+     "checked": 1376,
+     "equal": 1376
+    }
+   },
+   "main_server_identity": {
+    "ok": true,
+    "server_starts": [
+     "1795699350.33"
+    ],
+    "problems": []
+   },
+   "ok": true
+  },
+  "g1m1": {
+   "model": "mistralai/Mistral-7B-Instruct-v0.3",
+   "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+   "qualification": {
+    "ok": true,
+    "problems": [],
+    "status": "pass",
+    "segments_present": true,
+    "qualified_server_start": 1795731635.55,
+    "sha256": "83881526028e245dc04def38d8235f1bf502d41a8cd664e34e735549ee404ef9"
+   },
+   "calA": {
+    "ok": true,
+    "problems": [],
+    "status": "completed",
+    "blocks": 6,
+    "passed": 6,
+    "cache_reset_verified": 6,
+    "reruns": 0,
+    "wall_min": 83.9,
+    "block_server_starts": [
+     "['1795790528.64']"
+    ],
+    "stage_server_start": 1795790528.64,
+    "amendment": null,
+    "mode": "live",
+    "started_utc": "2026-11-27T14:52:24.436566+00:00",
+    "completed_utc": "2026-11-27T16:16:21.913725+00:00"
+   },
+   "rates": {
+    "ok": true,
+    "problems": [],
+    "low": 10,
+    "low_feasible": true,
+    "sha256": "f59c4b7b6412be6e0062c9e349180e31f0def269d134daa8d555e1bef88a55af"
+   },
+   "phase_pins": {
+    "ok": true,
+    "problems": [],
+    "calA_pin": true,
+    "main_pin": true
+   },
+   "main": {
+    "ok": true,
+    "problems": [],
+    "status": "completed",
+    "blocks": 4,
+    "passed": 4,
+    "cache_reset_verified": 4,
+    "reruns": 0,
+    "wall_min": 316.8,
+    "block_server_starts": [
+     "['1795797654.47']"
+    ],
+    "stage_server_start": 1795797654.47,
+    "amendment": "X2-A2",
+    "mode": "live",
+    "started_utc": "2026-11-27T16:55:38.452241+00:00",
+    "completed_utc": "2026-11-27T22:12:26.897627+00:00"
+   },
+   "cells": {
+    "X2a": {
+     "ok": true,
+     "problems": [],
+     "cell": "x2_g1m1_X2a_decode_vs_short_low_C8",
+     "seeds": 24,
+     "expected_seeds": 24,
+     "pairs_complete": true,
+     "rows": 48,
+     "run_dirs": 48,
+     "gates": 14,
+     "gates_failed_any_severity": [],
+     "validity_passed": true,
+     "server_start": "1795797654.47",
+     "model": [
+      "mistralai/Mistral-7B-Instruct-v0.3"
+     ],
+     "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+     "vllm": [
+      "{\"version\": \"0.17.1\"}"
+     ],
+     "git_sha": [
+      "2defa846408d5db805106e294f91ee862c59dcbb"
+     ],
+     "snapshots": {
+      "available": 48,
+      "pass": 48,
+      "flag": 0,
+      "fail": 0
+     },
+     "engine_counters": "48/48",
+     "missing_inputs": {
+      "victim_user_ttft_mean_ms": 0,
+      "victim_backend_ttft_mean_ms": 0,
+      "victim_gateway_queue_mean_ms": 0,
+      "victim_slo_success_offered": 0,
+      "competitor_requests": 0,
+      "competitor_offered": 0,
+      "victim_censored_fraction": 0
+     },
+     "manifest_sha256": "4fd7776c6ba89b51f5ccdbe3bdcc2cec114b72a3fd30e0722bc227726326a9e7",
+     "summary_csv_sha256": "de2dcdf0126965b6deea55a3fcab1b850680477cc0b35ca14ccb294434f9bcdf"
+    },
+    "X2b": {
+     "ok": true,
+     "problems": [],
+     "cell": "x2_g1m1_X2b_aa_ind_low_C8",
+     "seeds": 24,
+     "expected_seeds": 24,
+     "pairs_complete": true,
+     "rows": 48,
+     "run_dirs": 48,
+     "gates": 14,
+     "gates_failed_any_severity": [],
+     "validity_passed": true,
+     "server_start": "1795797654.47",
+     "model": [
+      "mistralai/Mistral-7B-Instruct-v0.3"
+     ],
+     "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+     "vllm": [
+      "{\"version\": \"0.17.1\"}"
+     ],
+     "git_sha": [
+      "2defa846408d5db805106e294f91ee862c59dcbb"
+     ],
+     "snapshots": {
+      "available": 48,
+      "pass": 48,
+      "flag": 0,
+      "fail": 0
+     },
+     "engine_counters": "48/48",
+     "missing_inputs": {
+      "victim_user_ttft_mean_ms": 0,
+      "victim_backend_ttft_mean_ms": 0,
+      "victim_gateway_queue_mean_ms": 0,
+      "victim_slo_success_offered": 0,
+      "competitor_requests": 0,
+      "competitor_offered": 0,
+      "victim_censored_fraction": 0
+     },
+     "manifest_sha256": "7565edfae571843680c1f5520606b8fc4776936f580b19fd56d8a877b7f8cf3b",
+     "summary_csv_sha256": "2012c52e74e56d875430e0645cc58dc532df3aadb09def48a8535116fd3ba649"
+    },
+    "X2c": {
+     "ok": true,
+     "problems": [],
+     "cell": "x2_g1m1_X2c_decode_vs_short_low_direct",
+     "seeds": 10,
+     "expected_seeds": 10,
+     "pairs_complete": true,
+     "rows": 20,
+     "run_dirs": 20,
+     "gates": 14,
+     "gates_failed_any_severity": [],
+     "validity_passed": true,
+     "server_start": "1795797654.47",
+     "model": [
+      "mistralai/Mistral-7B-Instruct-v0.3"
+     ],
+     "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+     "vllm": [
+      "{\"version\": \"0.17.1\"}"
+     ],
+     "git_sha": [
+      "2defa846408d5db805106e294f91ee862c59dcbb"
+     ],
+     "snapshots": {
+      "available": 20,
+      "pass": 20,
+      "flag": 0,
+      "fail": 0
+     },
+     "engine_counters": "20/20",
+     "missing_inputs": {
+      "victim_user_ttft_mean_ms": 0,
+      "victim_backend_ttft_mean_ms": 0,
+      "victim_gateway_queue_mean_ms": 0,
+      "victim_slo_success_offered": 0,
+      "competitor_requests": 0,
+      "competitor_offered": 0,
+      "victim_censored_fraction": 0
+     },
+     "manifest_sha256": "0959b6b3a478f167b2f6afcda2ddd4f575e44b9ed8043859af3d2a5722669ee6",
+     "summary_csv_sha256": "c425d3bfbd900aa31ce5257151e0525da0370772934172eef2c83f37987240f4"
+    },
+    "X2d": {
+     "ok": true,
+     "problems": [],
+     "cell": "x2_g1m1_X2d_decode_vs_short_low_C32",
+     "seeds": 10,
+     "expected_seeds": 10,
+     "pairs_complete": true,
+     "rows": 20,
+     "run_dirs": 20,
+     "gates": 14,
+     "gates_failed_any_severity": [],
+     "validity_passed": true,
+     "server_start": "1795797654.47",
+     "model": [
+      "mistralai/Mistral-7B-Instruct-v0.3"
+     ],
+     "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+     "vllm": [
+      "{\"version\": \"0.17.1\"}"
+     ],
+     "git_sha": [
+      "2defa846408d5db805106e294f91ee862c59dcbb"
+     ],
+     "snapshots": {
+      "available": 20,
+      "pass": 20,
+      "flag": 0,
+      "fail": 0
+     },
+     "engine_counters": "20/20",
+     "missing_inputs": {
+      "victim_user_ttft_mean_ms": 0,
+      "victim_backend_ttft_mean_ms": 0,
+      "victim_gateway_queue_mean_ms": 0,
+      "victim_slo_success_offered": 0,
+      "competitor_requests": 0,
+      "competitor_offered": 0,
+      "victim_censored_fraction": 0
+     },
+     "manifest_sha256": "3bf02eeeaf26fc27ff9d1d6f4f717045069b8f0cb546c563587d67f42d27ff4d",
+     "summary_csv_sha256": "ef125e35fa7d3f7f93a72e6e7e50073e9ea51a0898b28c3f956ceb7000aeb320"
+    }
+   },
+   "a2_validation": {
+    "ok": true,
+    "problems": [],
+    "sha256": "5735c53c201151aaae59c5338e56f04d71c9198e605b7a385e0feef4d5d9e359"
+   },
+   "counter": {
+    "ok": true,
+    "problems": [],
+    "expected_counter": "X2-A3",
+    "calA": {
+     "rc": 0,
+     "last": "g1m1/calA: counter identity OK (X2-A3)"
+    },
+    "main": {
+     "rc": 0,
+     "last": "g1m1/main: counter identity OK (X2-A3)"
+    }
+   },
+   "a4_transport": {
+    "ok": true,
+    "applicable": false,
+    "problems": []
+   },
+   "checksums": {
+    "ok": true,
+    "problems": [],
+    "lists": [
+     {
+      "list": "reports/x2/g1m1/SHA256SUMS",
+      "files": 20,
+      "mismatch": 0,
+      "missing": 0
+     },
+     {
+      "list": "reports/x2/g1m1/calA/RUNS_SHA256SUMS",
+      "files": 288,
+      "mismatch": 0,
+      "missing": 0
+     },
+     {
+      "list": "reports/x2/g1m1/calA/SHA256SUMS",
+      "files": 73,
+      "mismatch": 0,
+      "missing": 0
+     },
+     {
+      "list": "reports/x2/g1m1/main/RUNS_SHA256SUMS",
+      "files": 1088,
+      "mismatch": 0,
+      "missing": 0
+     },
+     {
+      "list": "reports/x2/g1m1/main/SHA256SUMS",
+      "files": 49,
+      "mismatch": 0,
+      "missing": 0
+     }
+    ],
+    "files_verified": 1518,
+    "s3_mirror_results_aws": {
+     "checked": 1376,
+     "equal": 1376
+    }
+   },
+   "main_server_identity": {
+    "ok": true,
+    "server_starts": [
+     "1795797654.47"
+    ],
+    "problems": []
+   },
+   "ok": true
+  }
+ },
+ "authorizations": {
+  "a5-20261129-fb90c407": {
+   "ok": true,
+   "problems": [],
+   "amendment": "X2-A5",
+   "auth_id": "a5-20261129-fb90c407",
+   "scope": [
+    "g0m0",
+    "g0m1"
+   ],
+   "steps": 32,
+   "steps_passed": 0,
+   "steps_failed": [],
+   "stopped": [
+    [
+     "1 other X2 driver process(es) running on the runner (concurrent campaign?)"
+    ]
+   ],
+   "completed": false,
+   "auth_sha256": "ea99f5ed49f3e6d804eadd8a8f94bd8565be3b2d12adae7e57b2f15e72bcc7f8",
+   "live_audit_identical": true
+  },
+  "a5-20261129-dfb9a977": {
+   "ok": true,
+   "problems": [],
+   "amendment": "X2-A5",
+   "auth_id": "a5-20261129-dfb9a977",
+   "scope": [
+    "g0m0",
+    "g0m1"
+   ],
+   "steps": 32,
+   "steps_passed": 12,
+   "steps_failed": [
+    [
+     "g0m1.changeover",
+     [
+      "exit 1"
+     ]
+    ]
+   ],
+   "stopped": [],
+   "completed": false,
+   "auth_sha256": "c95ac6e14d1679e28bf7c1f5b2bda5a9001216a974bbf72ad9769f860d436c6f",
+   "live_audit_identical": true
+  },
+  "a6-20261130-3ab624a5": {
+   "ok": true,
+   "problems": [],
+   "amendment": "X2-A6",
+   "auth_id": "a6-20261130-3ab624a5",
+   "scope": [
+    "g0m1"
+   ],
+   "steps": 20,
+   "steps_passed": 20,
+   "steps_failed": [],
+   "stopped": [],
+   "completed": true,
+   "auth_sha256": "8daef223198e4ecdde64370bf1381aea4e17a274f11f32577947441034b1ebac",
+   "live_audit_identical": true
+  }
+ },
+ "ok": true
+}
