@@ -23,3 +23,5 @@
 {"utc": "2026-11-30T14:09:44.869255+00:00", "event": "step_passed", "step": "g0m1.main.build", "wall_s": 5.0, "raw_log_sha256": "0c68d59e653a8fe626df7d9371476728aa124fa15a9c0bada73a76c178d53b8e"}
 {"utc": "2026-11-30T14:09:46.539924+00:00", "event": "step_started", "step": "g0m1.a2.build", "est_min": 0.5}
 {"utc": "2026-11-30T14:09:51.553464+00:00", "event": "step_passed", "step": "g0m1.a2.build", "wall_s": 5.0, "raw_log_sha256": "fc9e3a26a7e75abf5f92277547ff580a925e409632e5cf9d1120f5386cc9f303"}
+{"utc": "2026-11-30T14:09:53.396261+00:00", "event": "step_started", "step": "g0m1.a2.check", "est_min": 0.5}
+{"utc": "2026-11-30T14:09:58.409805+00:00", "event": "step_passed", "step": "g0m1.a2.check", "wall_s": 5.0, "raw_log_sha256": "31d557fa749d1e1f8e803fff343e4548c5a74b51f4eccc28a8dc709ab439f626"}
