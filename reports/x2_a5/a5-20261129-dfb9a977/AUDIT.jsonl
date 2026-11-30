@@ -1,1 +1,3 @@
 {"utc": "2026-11-29T23:19:06.430508+00:00", "event": "run_started", "step": null, "steps": 32, "head": "32ec83c74439bb4d01fba0ed101f55f36b569566"}
+{"utc": "2026-11-29T23:19:08.397224+00:00", "event": "step_started", "step": "g0m0.calA.stage", "est_min": 85.0}
+{"utc": "2026-11-30T00:41:37.687843+00:00", "event": "step_passed", "step": "g0m0.calA.stage", "wall_s": 4949.3, "stage_status": "completed", "blocks": 6, "raw_log_sha256": "700d23e18f14e60e09ea17f5eda3f03f72cc517fff1de44da976d48b621726b4"}
