@@ -9,3 +9,5 @@
 {"utc": "2026-11-30T00:41:53.297679+00:00", "event": "step_passed", "step": "g0m0.main.build", "wall_s": 5.0, "raw_log_sha256": "f6d4cc6793c4949c454921f7cfc8c28f18e750e59ec006664bbbc2e8589821ce"}
 {"utc": "2026-11-30T00:41:54.786126+00:00", "event": "step_started", "step": "g0m0.a2.build", "est_min": 0.5}
 {"utc": "2026-11-30T00:41:59.799280+00:00", "event": "step_passed", "step": "g0m0.a2.build", "wall_s": 5.0, "raw_log_sha256": "6d5835142048e6750026a15562d4adbf6cdf0ec41c9237ea084222e924453491"}
+{"utc": "2026-11-30T00:42:01.288285+00:00", "event": "step_started", "step": "g0m0.a2.check", "est_min": 0.5}
+{"utc": "2026-11-30T00:42:06.301594+00:00", "event": "step_passed", "step": "g0m0.a2.check", "wall_s": 5.0, "raw_log_sha256": "c98f094284ba6eecd5f59fd5412ee0284c28fa971add987b1cbbfe9ca7338795"}
