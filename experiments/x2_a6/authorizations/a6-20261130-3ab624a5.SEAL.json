@@ -1,0 +1,8 @@
+{
+ "amendment": "X2-A6",
+ "auth_id": "a6-20261130-3ab624a5",
+ "auth_sha256": "8daef223198e4ecdde64370bf1381aea4e17a274f11f32577947441034b1ebac",
+ "auth_commit": "2bebe6223ce11d68e299540516942d4dadf5c002",
+ "token": "x2_a6_authorize_a6-20261130-3ab624a5",
+ "sealed_utc": "2026-11-30T11:45:07.440302+00:00"
+}
