@@ -344,4 +344,14 @@
     this entry is the correction.
   - While a campaign runs, do not run any command whose line contains both a python interpreter and an X2 driver path,
     except `x2_a5.py status|check|plan`.
+- **X2-A5 could not pass a g0m1 changeover (2026-11-30); corrected by X2-A6.**
+  - The A5 changeover check required an exact match with the preflight's shared template flags. The frozen template
+    adds the Mistral-only `--tokenizer-mode/--config-format/--load-format mistral` for g0m1, so a correct g0m1 server
+    always failed.
+  - Campaign `a5-20261129-dfb9a977` stopped there (00:57 EST, `8ceb5b1`) after completing g0m0. No g0m1 request was
+    sent. The Mistral server stayed up, idle, until the A6 changeover restarted it.
+  - Cause: the A5 offline tests faked the changeover's inputs and never used the real g0m1 flag set. A6 tests the
+    check against the exact record that stopped A5.
+  - Consequence: g0m1 starts several hours after g0m0 ended rather than minutes. The protocol fixes no inter-platform
+    gap; each platform qualifies on its own freshly started server.
 

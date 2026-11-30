@@ -660,3 +660,22 @@ Written **before** the re-run, from the read-only forensic review of attempt 1 (
   - The inter-stage idle time becomes shorter. This is a recorded limitation, not a parameter.
   - A5 is prospective. g0m0 qualification and all G1 stages keep their interactive provenance.
 
+## ADR-X2-A6 — X2 Amendment A6: A5 changeover-check correction and g0m1-only scope (operational) (2026-11-30)
+- **Context:**
+  - Campaign `a5-20261129-dfb9a977` completed g0m0 (calA 6/6, main 4/4, evidence and A4 audit OK; `811e25e`).
+  - It then stopped at `g0m1.changeover` (`8ceb5b1`, 2026-11-30 00:57 EST) before any g0m1 traffic. The Mistral
+    server had started correctly from the frozen template, but A5 compared its flags against the template's shared
+    flags only. The g0m1 `EXTRA` flags (`--tokenizer-mode/--config-format/--load-format mistral`) made a correct
+    server fail. My A5 tests never ran this check with the real g0m1 flags.
+  - Owner decision (2026-11-30): "go with option 1, fix A5 and authorize g0m1".
+- **Decision:** `scripts/x2_a6.py` is a copy of the frozen A5 driver with three changes, and A5 stays byte-identical:
+  - the changeover compares against the shared flags plus the platform's `EXTRA` from `x1_g0_server.sh`;
+  - scope `g0m1` alone is allowed once g0m0 is complete, with the completed g0m0 records as frozen inputs;
+  - A6 identity (paths, tokens, lock, revocation), with A5 kept in the pin chain and in the concurrency checks.
+- **Rejected:**
+  - Editing `x2_a5.py`, which would break the A5 pin and rewrite a frozen artifact.
+  - Editing the preflight script, which other records depend on, and whose output is a record not a gate.
+  - Running g0m1 manually per stage, which the owner did not choose.
+  - Monkey-patching A5 at import, which is harder to audit than a diffable copy.
+- **Not changed:** any measured quantity, sample count, load shape, rate rule, threshold, seed, stopping rule or
+  analysis; the g0m1 steps are byte-identical to the g0m1 slice of the owner-approved A5 authorizations.
