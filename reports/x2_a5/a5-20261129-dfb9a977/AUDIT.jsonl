@@ -19,3 +19,5 @@
 {"utc": "2026-11-30T00:44:01.501092+00:00", "event": "step_passed", "step": "g0m0.main.counter", "wall_s": 5.0, "raw_log_sha256": "7b94156175f10db37e2368c9ee8e09635162a53e1b1a8a323671e99589ab0609"}
 {"utc": "2026-11-30T00:44:02.937868+00:00", "event": "step_started", "step": "g0m0.main.pin", "est_min": 0.5}
 {"utc": "2026-11-30T00:44:07.950662+00:00", "event": "step_passed", "step": "g0m0.main.pin", "wall_s": 5.0, "raw_log_sha256": "9067c29f4ae08b9d3c8894eb64109cfb5e0f5060bc3a092d0eb4b712ae2cf2b6"}
+{"utc": "2026-11-30T00:44:09.877839+00:00", "event": "step_started", "step": "g0m0.main.stage", "est_min": 320.0}
+{"utc": "2026-11-30T05:56:57.539613+00:00", "event": "step_passed", "step": "g0m0.main.stage", "wall_s": 18767.6, "stage_status": "completed", "blocks": 4, "raw_log_sha256": "1dd1bbdb5381cd10655fd6337a10cd7e68745c75d61dd4eae700ddf56d818e37"}
