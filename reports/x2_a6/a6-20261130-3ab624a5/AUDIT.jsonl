@@ -1,1 +1,3 @@
 {"utc": "2026-11-30T11:45:18.487191+00:00", "event": "run_started", "step": null, "steps": 20, "head": "99a28485e49ccd1ca6accb0b8df27ffc6e32f341"}
+{"utc": "2026-11-30T11:45:20.678379+00:00", "event": "step_started", "step": "g0m1.changeover", "est_min": 4.0}
+{"utc": "2026-11-30T11:45:52.610559+00:00", "event": "step_passed", "step": "g0m1.changeover", "wall_s": 31.9, "server_identity": {"process_start_time_seconds": 1796039122.27}, "preflight_record": "reports/x2/readiness/2026-11-30T114549_host-preflight-gpu-node-2.json", "template_match": true}
