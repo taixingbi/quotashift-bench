@@ -1,0 +1,22 @@
+{
+ "calA": {
+  "created_utc": "2026-11-30T12:45:09.278731+00:00",
+  "files": {
+   "calA/x2_g0m1_calA_aa_ind_L135_C8.yaml": "fd9f2db01b88eb151836b5301e39cc0e807e16eb85487e2bfe1b8fc20ea18997",
+   "calA/x2_g0m1_calA_aa_ind_L215_C8.yaml": "d06e6dd61bbead3014a2f8256063bc7e92f8f37fbbab341dcc027adf5e984dfb",
+   "calA/x2_g0m1_calA_aa_ind_L300_C8.yaml": "1c9ec8b909586f518830f5971aa3deb92a53dc8799ca86166b8f9d83dc5ecfde",
+   "calA/x2_g0m1_calA_aa_ind_L380_C8.yaml": "81af968b4d4d885db57c0a84936f90c6da97bde1d966192914cada01d0160a55",
+   "calA/x2_g0m1_calA_aa_ind_L505_C8.yaml": "8367570ba1f51fba09c3167f54c3e46bdc9b6236fa3fa9ea33f4e4b21c103376",
+   "calA/x2_g0m1_calA_aa_ind_L630_C8.yaml": "713673aa0956b923bf382514a4af573817dd1b1b33a6ebbf5ebcf73b828083ec",
+   "calA/reruns/x2_g0m1_calA_aa_ind_L135_C8__r2.yaml": "069b0efdd1d764b30724e489517ab3dbf131004b88c53f29fc5cf7c9d3e65768",
+   "calA/reruns/x2_g0m1_calA_aa_ind_L215_C8__r2.yaml": "e0f1b052ef348d9c052482621eb4afe36d168bc3a37d952be5b5916a4c767253",
+   "calA/reruns/x2_g0m1_calA_aa_ind_L300_C8__r2.yaml": "91818bb6a5a0d76f5cdfc7917170896e4c6388ed17768f8327b8565d285e131a",
+   "calA/reruns/x2_g0m1_calA_aa_ind_L380_C8__r2.yaml": "874b2d31298122fd08c94d8c6609bcd178fe213b56e0ccf4906c58f3f51a1c05",
+   "calA/reruns/x2_g0m1_calA_aa_ind_L505_C8__r2.yaml": "a24f971f849fa1096d44a758609ae7b0fe3b307a620691a28b0601dfda5947c4",
+   "calA/reruns/x2_g0m1_calA_aa_ind_L630_C8__r2.yaml": "dc7b2d69edc194d421f839e5d03df34799f0e142ac7e412b874a9eff5a3a8171"
+  },
+  "schedule": "9e7f450fcc6ddae030be389d690c8a7b058113b14e1d259a0d285ad8abdd45d2",
+  "traces": "47acc1355f5f36deef3268510bbb114631f76a99dfca14042a7473bbe97ff6e4",
+  "qualification": "9d75429c1f2264fc18839995403d3960017a3d83a793bbf151edb739427604bb"
+ }
+}
