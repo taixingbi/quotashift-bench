@@ -354,4 +354,11 @@
     check against the exact record that stopped A5.
   - Consequence: g0m1 starts several hours after g0m0 ended rather than minutes. The protocol fixes no inter-platform
     gap; each platform qualifies on its own freshly started server.
-
+- **X2 final analysis (2026-11-30): limits of interpretation.**
+  - Each platform has a single operating point (ρ_ctl ≈ 0.41–0.43), so the about 1.08× effect is specific to that load
+    and there is no dose-response.
+  - The G0 vs G1 difference confounds GPU with host, network path and runner; only the model is cleanly crossed.
+  - The G0 operator was not blind to the G1 descriptive summaries, though no analysis quantity changed after them.
+  - Victim SLO success is at its ceiling (≥ 0.997).
+  - The two G1 platforms show identical SLO-miss patterns, from the shared seeded traces (verified as distinct runs).
+  - Raw G0 evidence is local-only (git-ignored) until an off-machine backup is made; the backup manifest predates G0.

@@ -1,0 +1,9 @@
+platform,model_gpu,arm,user_ttft_mean_ms,backend_ttft_mean_ms,gateway_queue_mean_ms,victim_slo_success
+g0m0,Qwen · RTX 3090,control,66.56,65.54,1.02,1.0000
+g0m0,Qwen · RTX 3090,attack,72.12,65.93,6.19,1.0000
+g0m1,Mistral · RTX 3090,control,68.49,67.57,0.92,1.0000
+g0m1,Mistral · RTX 3090,attack,73.94,68.50,5.44,1.0000
+g1m0,Qwen · L4,control,185.16,158.72,26.43,0.9984
+g1m0,Qwen · L4,attack,200.64,159.91,40.73,0.9973
+g1m1,Mistral · L4,control,186.04,158.65,27.40,0.9984
+g1m1,Mistral · L4,attack,202.40,160.26,42.15,0.9973

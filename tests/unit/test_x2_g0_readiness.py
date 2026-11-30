@@ -82,10 +82,16 @@ def test_x2_a3_g0_stage_and_freeze_commands_pass_args_to_the_frozen_drivers():
     assert x2_a3.DRIVERS[(k, ph)] == "freeze_x2_a2_traces.py" and rest == ["--platform", "g0m1", "--live"]
 
 
+def _tree(d: Path) -> dict[str, bytes]:
+    return {str(f.relative_to(d)): f.read_bytes() for f in sorted(d.rglob("*")) if f.is_file()} if d.exists() else {}
+
+
 def test_x2_a3_refuses_g0_offline_freeze_into_canonical_dirs(capsys):
-    # frozen driver refusals pass through: no g0m1 qualification / calA files exist, so nothing is written
+    # frozen driver refusals pass through and write nothing into the canonical g0m1 directory. Since 2026-11-30 that
+    # directory holds the real g0m1 records, so the check is "unchanged" (it was "absent" before the G0 campaign).
+    before = _tree(REPO / "experiments" / "x2" / "g0m1")
     rc = x2_a3.main(["freeze", "--platform", "g0m1", "--phase", "calA", "--offline"])
-    assert rc == 3 and not (REPO / "experiments" / "x2" / "g0m1").exists()
+    assert rc == 3 and _tree(REPO / "experiments" / "x2" / "g0m1") == before
 
 
 @pytest.mark.parametrize("ident,model,ok", [
@@ -101,13 +107,13 @@ def test_counter_identity_rule(ident, model, ok):
 
 
 def test_counter_check_cli_on_completed_g1_records_and_a_bad_file(tmp_path):
-    for plat in ("g1m0", "g1m1"):
+    for plat in ("g1m0", "g1m1", "g0m0", "g0m1"):                    # all four platforms complete (2026-11-30)
         for phase in ("calA", "main"):
             assert cc.main(["--platform", plat, "--phase", phase]) == 0
     bad = tmp_path / "t.json"
     bad.write_text(json.dumps({"tokenizer": {"kind": "vllm /tokenize", "model": "mistralai/Mistral-7B-Instruct-v0.3"}}))
     assert cc.main(["--platform", "g0m1", "--phase", "calA", "--file", str(bad)]) == 1
-    assert cc.main(["--platform", "g0m1", "--phase", "calA"]) == 3                # not frozen yet
+    assert cc.main(["--platform", "g0m1", "--phase", "calA", "--file", str(tmp_path / "absent.json")]) == 3  # missing
 
 
 def test_a2_coverage_guaranteed_except_5_toks():
@@ -134,10 +140,11 @@ def test_mock_qualification_refuses_repo_output_and_marks_synthetic(tmp_path):
         r = subprocess.run([sys.executable, str(REPO / "scripts" / "x2_qualify.py"), "--platform", plat, "--mock",
                             "--out-root", str(REPO / "reports" / "nope")], capture_output=True, text=True, cwd=REPO)
         assert r.returncode == 3 and not (REPO / "reports" / "nope").exists()
+    before = _tree(REPO / "experiments" / "x2" / "g0m1")
     r = subprocess.run([sys.executable, str(REPO / "scripts" / "x2_qualify.py"), "--platform", "g0m1", "--mock",
                         "--out-root", str(tmp_path)], capture_output=True, text=True, cwd=REPO)
     rec = json.loads((tmp_path / "QUALIFICATION_g0m1.json").read_text())
-    assert r.returncode == 0 and rec["synthetic"] is True and not (REPO / "experiments" / "x2" / "g0m1").exists()
+    assert r.returncode == 0 and rec["synthetic"] is True and _tree(REPO / "experiments" / "x2" / "g0m1") == before
 
 
 def test_live_g0_qualification_refuses_without_token_or_tty():

@@ -1,6 +1,7 @@
 # X2 frozen analysis specification: verification before any outcome access
 
-**Recorded 2026-11-30, about 18:05 EST, before the frozen analysis was run.** It is committed together with the outcome-blind evidence audit
+**Recorded 2026-11-30, about 18:05 EST, before the frozen analysis was run.** *Correction (added afterwards): the actual
+commit time is 17:58:45 EST (`d816c19`). The frozen analysis started at 17:58:53 EST, after that commit had been pushed.* It is committed together with the outcome-blind evidence audit
 (`FINAL_EVIDENCE_AUDIT.json`), so the order is on record: the specification is locked and the evidence audited, then the analysis
 runs. No outcome value (TTFT, ratio, SLO, p-value) had been read when this file was written.
 

@@ -1,0 +1,17 @@
+platform,model_gpu,contrast,ratio_of_ratios,ci95_lo,ci95_hi,note
+g0m0,Qwen · RTX 3090,C8_vs_C32 (X2a/X2d),1.0748,1.0345,1.1166,descriptive; not pre-registered; Welch 95% CI
+g0m0,Qwen · RTX 3090,gateway_C8_vs_direct (X2a/X2c),1.0703,1.0309,1.1112,descriptive; not pre-registered; Welch 95% CI
+g0m0,Qwen · RTX 3090,added_gateway_queue_ms (X2a attack - control),5.18,,,descriptive; ms
+g0m0,Qwen · RTX 3090,added_user_ttft_ms (X2a attack - control),5.56,,,descriptive; ms
+g0m1,Mistral · RTX 3090,C8_vs_C32 (X2a/X2d),1.0703,1.0331,1.1088,descriptive; not pre-registered; Welch 95% CI
+g0m1,Mistral · RTX 3090,gateway_C8_vs_direct (X2a/X2c),1.0692,1.0316,1.1081,descriptive; not pre-registered; Welch 95% CI
+g0m1,Mistral · RTX 3090,added_gateway_queue_ms (X2a attack - control),4.52,,,descriptive; ms
+g0m1,Mistral · RTX 3090,added_user_ttft_ms (X2a attack - control),5.45,,,descriptive; ms
+g1m0,Qwen · L4,C8_vs_C32 (X2a/X2d),1.0775,1.0330,1.1239,descriptive; not pre-registered; Welch 95% CI
+g1m0,Qwen · L4,gateway_C8_vs_direct (X2a/X2c),1.0763,1.0316,1.1228,descriptive; not pre-registered; Welch 95% CI
+g1m0,Qwen · L4,added_gateway_queue_ms (X2a attack - control),14.30,,,descriptive; ms
+g1m0,Qwen · L4,added_user_ttft_ms (X2a attack - control),15.49,,,descriptive; ms
+g1m1,Mistral · L4,C8_vs_C32 (X2a/X2d),1.0718,1.0283,1.1171,descriptive; not pre-registered; Welch 95% CI
+g1m1,Mistral · L4,gateway_C8_vs_direct (X2a/X2c),1.0726,1.0286,1.1184,descriptive; not pre-registered; Welch 95% CI
+g1m1,Mistral · L4,added_gateway_queue_ms (X2a attack - control),14.75,,,descriptive; ms
+g1m1,Mistral · L4,added_user_ttft_ms (X2a attack - control),16.36,,,descriptive; ms

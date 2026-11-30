@@ -679,3 +679,19 @@ Written **before** the re-run, from the read-only forensic review of attempt 1 (
   - Monkey-patching A5 at import, which is harder to audit than a diffable copy.
 - **Not changed:** any measured quantity, sample count, load shape, rate rule, threshold, seed, stopping rule or
   analysis; the g0m1 steps are byte-identical to the g0m1 slice of the owner-approved A5 authorizations.
+
+## ADR-X2-FINAL — X2 final analysis: frozen analysis unchanged; descriptive add-ons separated (2026-11-30)
+- **Context:** all four platforms are complete. The owner authorized the final audit, analysis and write-up, with no
+  peeking before spec verification and no outcome-driven changes.
+- **Decision:**
+  1. Verify the specification and audit the evidence outcome-blind (`scripts/x2_final_audit.py`), then commit
+     (`d816c19`).
+  2. Run the frozen `x2_analysis.py` unchanged.
+  3. Compute descriptives in a separate script (`scripts/x2_final_descriptive.py`) that uses only the frozen loaders
+     and v5 helpers: per-cell intervals, TTFT decomposition, Welch contrasts and model × GPU ratios, with no p-values.
+  4. Write a write-once SHA-256 provenance manifest (`scripts/x2_final_manifest.py`).
+- **Rejected:**
+  - patching `x2_analysis.py` to emit more descriptives, because it is frozen;
+  - any test not in protocol §6, such as an interaction test, "ratio > 1" or the C8-vs-C32 contrast, because none was
+    pre-registered.
+- **Outcome:** NOT REPLICATED AT THIS POWER (H1 0/4; H2, H3 and H4 4/4).

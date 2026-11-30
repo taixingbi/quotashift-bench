@@ -1,0 +1,483 @@
+{
+ "platforms": {
+  "g0m0": {
+   "admissible": true,
+   "H1": {
+    "evaluable": true,
+    "p": 0.9999999903223727,
+    "holm_reject": false,
+    "supported": false,
+    "primary": {
+     "classification": "equivalent",
+     "ratio": 1.0772279400410087,
+     "ci95": [
+      1.0383681424158058,
+      1.1175420232993964
+     ],
+     "ci90": [
+      1.0449317854223705,
+      1.1105222857547046
+     ],
+     "n": 24
+    },
+    "threshold_above_noise": true
+   },
+   "H2": {
+    "evaluable": true,
+    "p_tost": 5.984780478330832e-13,
+    "holm_reject": true,
+    "equivalent": true,
+    "primary": {
+     "classification": "equivalent",
+     "ratio": 1.0064942833230621,
+     "ci95": [
+      0.9974734656217299,
+      1.0155966822942781
+     ],
+     "ci90": [
+      0.9991781327569013,
+      1.0138640039758293
+     ],
+     "n": 10
+    }
+   },
+   "H3": {
+    "evaluable": true,
+    "p_tost": 8.183617655731249e-12,
+    "holm_reject": true,
+    "equivalent": true,
+    "primary": {
+     "classification": "equivalent",
+     "ratio": 1.002252476804366,
+     "ci95": [
+      0.9900128748229354,
+      1.014643397885248
+     ],
+     "ci90": [
+      0.99232271457097,
+      1.0122816020540102
+     ],
+     "n": 10
+    }
+   },
+   "H4": {
+    "evaluable": true,
+    "p_tost": 3.6577148126523736e-20,
+    "ratio": 1.0059388503306963,
+    "n": 24,
+    "engine": {
+     "evaluable": true,
+     "all_negligible": true
+    },
+    "holds": true
+   },
+   "replicates": false,
+   "host": {
+    "X2a": {
+     "arms": 48,
+     "available": 48,
+     "flagged": 0,
+     "failed": 0
+    },
+    "X2b": {
+     "arms": 48,
+     "available": 48,
+     "flagged": 0,
+     "failed": 0
+    },
+    "X2c": {
+     "arms": 20,
+     "available": 20,
+     "flagged": 0,
+     "failed": 0
+    },
+    "X2d": {
+     "arms": 20,
+     "available": 20,
+     "flagged": 0,
+     "failed": 0
+    }
+   },
+   "platform_identity": {
+    "passed": true,
+    "applicable": true,
+    "problems": []
+   },
+   "server_identity": {
+    "passed": true,
+    "applicable": true,
+    "server_starts": [
+     "1795980370.21"
+    ]
+   }
+  },
+  "g0m1": {
+   "admissible": true,
+   "H1": {
+    "evaluable": true,
+    "p": 0.999999997682024,
+    "holm_reject": false,
+    "supported": false,
+    "primary": {
+     "classification": "equivalent",
+     "ratio": 1.074672258662452,
+     "ci95": [
+      1.0382726591661,
+      1.112347949589892
+     ],
+     "ci90": [
+      1.0444266190263087,
+      1.105793784359267
+     ],
+     "n": 24
+    },
+    "threshold_above_noise": true
+   },
+   "H2": {
+    "evaluable": true,
+    "p_tost": 4.809742609519612e-12,
+    "holm_reject": true,
+    "equivalent": true,
+    "primary": {
+     "classification": "equivalent",
+     "ratio": 1.0051417768672197,
+     "ci95": [
+      0.9937198321290842,
+      1.0166950069207763
+     ],
+     "ci90": [
+      0.9958761166458069,
+      1.0144936450595878
+     ],
+     "n": 10
+    }
+   },
+   "H3": {
+    "evaluable": true,
+    "p_tost": 7.495139254668816e-13,
+    "holm_reject": true,
+    "equivalent": true,
+    "primary": {
+     "classification": "equivalent",
+     "ratio": 1.004107746940421,
+     "ci95": [
+      0.9947802378020665,
+      1.0135227150203785
+     ],
+     "ci90": [
+      0.9965426246219788,
+      1.0117302988903498
+     ],
+     "n": 10
+    }
+   },
+   "H4": {
+    "evaluable": true,
+    "p_tost": 3.770775804988215e-17,
+    "ratio": 1.0136722731356766,
+    "n": 24,
+    "engine": {
+     "evaluable": true,
+     "all_negligible": true
+    },
+    "holds": true
+   },
+   "replicates": false,
+   "host": {
+    "X2a": {
+     "arms": 48,
+     "available": 48,
+     "flagged": 2,
+     "failed": 0
+    },
+    "X2b": {
+     "arms": 48,
+     "available": 48,
+     "flagged": 0,
+     "failed": 0
+    },
+    "X2c": {
+     "arms": 20,
+     "available": 20,
+     "flagged": 0,
+     "failed": 0
+    },
+    "X2d": {
+     "arms": 20,
+     "available": 20,
+     "flagged": 0,
+     "failed": 0
+    }
+   },
+   "platform_identity": {
+    "passed": true,
+    "applicable": true,
+    "problems": []
+   },
+   "server_identity": {
+    "passed": true,
+    "applicable": true,
+    "server_starts": [
+     "1796039122.27"
+    ]
+   }
+  },
+  "g1m0": {
+   "admissible": true,
+   "H1": {
+    "evaluable": true,
+    "p": 0.9999999633917469,
+    "holm_reject": false,
+    "supported": false,
+    "primary": {
+     "classification": "equivalent",
+     "ratio": 1.0753653188203947,
+     "ci95": [
+      1.0330403437052986,
+      1.119424401929829
+     ],
+     "ci90": [
+      1.0401790974589045,
+      1.1117417873006015
+     ],
+     "n": 24
+    },
+    "threshold_above_noise": true
+   },
+   "H2": {
+    "evaluable": true,
+    "p_tost": 8.54180060017029e-11,
+    "holm_reject": true,
+    "equivalent": true,
+    "primary": {
+     "classification": "equivalent",
+     "ratio": 0.9991616838427869,
+     "ci95": [
+      0.9832291348585748,
+      1.0153524087781938
+     ],
+     "ci90": [
+      0.9862312790492354,
+      1.0122616182098543
+     ],
+     "n": 10
+    }
+   },
+   "H3": {
+    "evaluable": true,
+    "p_tost": 5.751665810294071e-11,
+    "holm_reject": true,
+    "equivalent": true,
+    "primary": {
+     "classification": "equivalent",
+     "ratio": 0.9980035806540909,
+     "ci95": [
+      0.9828525673075661,
+      1.0133881521283168
+     ],
+     "ci90": [
+      0.9857083493474927,
+      1.010452176506077
+     ],
+     "n": 10
+    }
+   },
+   "H4": {
+    "evaluable": true,
+    "p_tost": 7.480284041692816e-21,
+    "ratio": 1.0075088018577356,
+    "n": 24,
+    "engine": {
+     "evaluable": true,
+     "all_negligible": true
+    },
+    "holds": true
+   },
+   "replicates": false,
+   "host": {
+    "X2a": {
+     "arms": 48,
+     "available": 48,
+     "flagged": 0,
+     "failed": 0
+    },
+    "X2b": {
+     "arms": 48,
+     "available": 48,
+     "flagged": 0,
+     "failed": 0
+    },
+    "X2c": {
+     "arms": 20,
+     "available": 20,
+     "flagged": 0,
+     "failed": 0
+    },
+    "X2d": {
+     "arms": 20,
+     "available": 20,
+     "flagged": 0,
+     "failed": 0
+    }
+   },
+   "platform_identity": {
+    "passed": true,
+    "applicable": true,
+    "problems": []
+   },
+   "server_identity": {
+    "passed": true,
+    "applicable": true,
+    "server_starts": [
+     "1795699350.33"
+    ]
+   }
+  },
+  "g1m1": {
+   "admissible": true,
+   "H1": {
+    "evaluable": true,
+    "p": 0.9999999314105038,
+    "holm_reject": false,
+    "supported": false,
+    "primary": {
+     "classification": "equivalent",
+     "ratio": 1.07914599069616,
+     "ci95": [
+      1.036086907966483,
+      1.1239945802628264
+     ],
+     "ci90": [
+      1.0433477678938763,
+      1.1161724834916682
+     ],
+     "n": 24
+    },
+    "threshold_above_noise": true
+   },
+   "H2": {
+    "evaluable": true,
+    "p_tost": 4.82465520165606e-12,
+    "holm_reject": true,
+    "equivalent": true,
+    "primary": {
+     "classification": "equivalent",
+     "ratio": 1.006109939560808,
+     "ci95": [
+      0.9947232830787802,
+      1.017626939775656
+     ],
+     "ci90": [
+      0.9968729463483168,
+      1.0154325224604506
+     ],
+     "n": 10
+    }
+   },
+   "H3": {
+    "evaluable": true,
+    "p_tost": 5.033674684940313e-13,
+    "holm_reject": true,
+    "equivalent": true,
+    "primary": {
+     "classification": "equivalent",
+     "ratio": 1.0068553803275981,
+     "ci95": [
+      0.9980174923061977,
+      1.0157715317715146
+     ],
+     "ci90": [
+      0.9996877176178592,
+      1.014074434474698
+     ],
+     "n": 10
+    }
+   },
+   "H4": {
+    "evaluable": true,
+    "p_tost": 6.003393664728012e-20,
+    "ratio": 1.0101976031097688,
+    "n": 24,
+    "engine": {
+     "evaluable": true,
+     "all_negligible": true
+    },
+    "holds": true
+   },
+   "replicates": false,
+   "host": {
+    "X2a": {
+     "arms": 48,
+     "available": 48,
+     "flagged": 0,
+     "failed": 0
+    },
+    "X2b": {
+     "arms": 48,
+     "available": 48,
+     "flagged": 0,
+     "failed": 0
+    },
+    "X2c": {
+     "arms": 20,
+     "available": 20,
+     "flagged": 0,
+     "failed": 0
+    },
+    "X2d": {
+     "arms": 20,
+     "available": 20,
+     "flagged": 0,
+     "failed": 0
+    }
+   },
+   "platform_identity": {
+    "passed": true,
+    "applicable": true,
+    "problems": []
+   },
+   "server_identity": {
+    "passed": true,
+    "applicable": true,
+    "server_starts": [
+     "1795797654.47"
+    ]
+   }
+  }
+ },
+ "families": {
+  "F-H1": {
+   "g0m0": 0.9999999903223727,
+   "g0m1": 0.999999997682024,
+   "g1m0": 0.9999999633917469,
+   "g1m1": 0.9999999314105038
+  },
+  "F-H23": {
+   "H2_g0m0": 5.984780478330832e-13,
+   "H3_g0m0": 8.183617655731249e-12,
+   "H2_g0m1": 4.809742609519612e-12,
+   "H3_g0m1": 7.495139254668816e-13,
+   "H2_g1m0": 8.54180060017029e-11,
+   "H3_g1m0": 5.751665810294071e-11,
+   "H2_g1m1": 4.82465520165606e-12,
+   "H3_g1m1": 5.033674684940313e-13
+  }
+ },
+ "replicating_platforms": 0,
+ "verdict": "NOT REPLICATED AT THIS POWER",
+ "counts": {
+  "H1": 0,
+  "H2": 4,
+  "H3": 4,
+  "H4": 4
+ },
+ "synthetic_backend": false,
+ "missing_cells": [],
+ "seed_sets_match_protocol": true,
+ "admissible": {
+  "g0m0": true,
+  "g0m1": true,
+  "g1m0": true,
+  "g1m1": true
+ }
+}

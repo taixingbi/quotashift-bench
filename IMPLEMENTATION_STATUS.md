@@ -187,8 +187,8 @@ Design: `docs/PROTOCOL_V5.md` (FROZEN 2026-11-24). ADR-Q19 accepted. No v5 stage
 | X2-A4 (G0 wired transport) | ✅ FROZEN 2026-11-29 (`babfd44`, token `x2_amend_a4`): loader overlay `backend_url` → `http://10.10.10.2:8000` for x2-g0-* only, fail-closed |
 | X2-A5 (owner stage pre-authorization) | ✅ FROZEN 2026-11-29 (token `x2_amend_a5`; draft `8ea81b7`): operational amendment (`docs/PROTOCOL_X2_AMENDMENT_A5.md`, `scripts/x2_a5.py`): a sealed one-time authorization manifest replaces the per-stage TTY "yes"; frozen drivers unchanged (equivalence tests); no retries, no interim looks; 33 offline tests. Live use needs an owner-sealed campaign manifest |
 | X2-A6 (A5 changeover-check correction) | ✅ FROZEN 2026-11-30 (token `x2_amend_a6`): `docs/PROTOCOL_X2_AMENDMENT_A6.md`, `scripts/x2_a6.py` = A5 + (1) changeover flags = template shared flags + platform EXTRA, (2) scope g0m1 alone once g0m0 complete, (3) A6 identity; A5 unchanged; 41 offline tests |
-| X2 cross-platform analysis | 🟡 owner approval 2026-11-30 ("Final Analysis Authorization"): evidence audit, then the frozen analysis after its specification is verified |
+| X2 cross-platform analysis | ✅ 2026-11-30 (owner "Final Analysis Authorization"): spec verified + outcome-blind evidence audit PASS (`d816c19`, before any outcome access); frozen `x2_analysis.py` run unchanged → **NOT REPLICATED AT THIS POWER** (H1 0/4: X2a ratios 1.075–1.079, 95 % CIs exclude 1.25; H2 4/4, H3 4/4, H4 4/4). Descriptive: gateway queue carries 83–93 % of the added TTFT; effect homogeneous across model × GPU. `reports/x2/final/` (FINAL_EVIDENCE_AUDIT, FINAL_STATISTICAL_ANALYSIS, PAPER_RESULTS_DISCUSSION, tables, figures, PROVENANCE_SHA256) |
 
-## Verification (last pass, 2026-11-27)
-`uv run pytest -q` → 664 passed, 1 skipped (opt-in real-GPU); `ruff` + `mypy` clean;
-`terraform fmt/validate/test` green. Pins v5/X2/A2/A3/X1/A1 match.
+## Verification (last pass, 2026-11-30)
+`uv run pytest -q` → 767 passed, 1 skipped (opt-in real-GPU, 2026-11-30); `ruff` + `mypy` clean;
+`terraform fmt/validate/test` green (2026-11-27). Pins v5/X2/A2/A3/X1/A1/A4/A5/A6 match (2026-11-30).
