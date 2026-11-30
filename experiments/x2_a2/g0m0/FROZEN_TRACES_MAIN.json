@@ -1,0 +1,5235 @@
+{
+ "created_utc": "2026-11-30T00:43:47.682459+00:00",
+ "tokenizer": {
+  "kind": "vllm /tokenize",
+  "base_url": "http://10.10.10.2:8000",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "vllm_version": "0.17.1",
+  "process_start_time_seconds": 1795980370.21,
+  "model_revision_server_reported": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "tokenizer_revision_server_reported": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "model_revision_documented": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "model_revision_status": "server-reported revision a09a35458c702b33eeacc393d103063234e8bc28"
+ },
+ "git_sha": "78801691cc878dca48d35bb67e2f7a9639681c2b",
+ "scenarios": {
+  "x2_g0m0_X2a_decode_vs_short_low_C8": {
+   "file": "experiments/x2_a2/g0m0/main/x2_g0m0_X2a_decode_vs_short_low_C8.yaml",
+   "seeds": [
+    23000,
+    23001,
+    23002,
+    23003,
+    23004,
+    23005,
+    23006,
+    23007,
+    23008,
+    23009,
+    23010,
+    23011,
+    23012,
+    23013,
+    23014,
+    23015,
+    23016,
+    23017,
+    23018,
+    23019,
+    23020,
+    23021,
+    23022,
+    23023
+   ],
+   "23000": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "6a9c71048c82b706610434a2d345e32f6018c91f06dffcdcb8860b749bb523bd",
+     "requests": 185,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38752,
+     "tokenized_input": 12128,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.004148131035899644,
+      "last": 0.9987231614420794
+     }
+    },
+    "control": {
+     "trace_sha256": "4f97a4ae860bae6bf4161e0dc5466c449180706cae9934ed99039e6003a22c67",
+     "requests": 300,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38688,
+     "tokenized_input": 19488,
+     "max_context_tokens": 195,
+     "competitor_arrival_coverage": {
+      "first": 0.004014559768419517,
+      "last": 0.9959906824058504
+     }
+    },
+    "budget": {
+     "requests": 0.383333,
+     "total_tokens": 0.001652,
+     "input_tokens": 0.377668,
+     "requested_output_tokens": 0.278846,
+     "realized_output_tokens": 0.297507,
+     "matched": true
+    }
+   },
+   "23001": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "e9821111ca41b08647621ba34febe0a6fc7c5333ca4145283f3601a8775b68c1",
+     "requests": 199,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 40860,
+     "tokenized_input": 13340,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 8.484096730247711e-05,
+      "last": 0.999401492065562
+     }
+    },
+    "control": {
+     "trace_sha256": "f9f30c3072e51fd18cc2dcb0b4b077d414b2a3a5813435a6a6194d41f1390dd1",
+     "requests": 314,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40796,
+     "tokenized_input": 20700,
+     "max_context_tokens": 188,
+     "competitor_arrival_coverage": {
+      "first": 0.0030529668829697714,
+      "last": 0.9955827862515598
+     }
+    },
+    "budget": {
+     "requests": 0.366242,
+     "total_tokens": 0.001566,
+     "input_tokens": 0.355556,
+     "requested_output_tokens": 0.269767,
+     "realized_output_tokens": 0.288512,
+     "matched": true
+    }
+   },
+   "23002": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "e025dea3aa87dd670047736894cac9e96e6f62d865a91923d08f69f58146c907",
+     "requests": 178,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 37539,
+     "tokenized_input": 11363,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.0041549752184165,
+      "last": 0.9931645622945633
+     }
+    },
+    "control": {
+     "trace_sha256": "9f83462746f53fb94ea8bf8e9370f862c39da91b375958af769fca70a79e2b51",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37475,
+     "tokenized_input": 18723,
+     "max_context_tokens": 211,
+     "competitor_arrival_coverage": {
+      "first": 0.002396096669068071,
+      "last": 0.9952034451637758
+     }
+    },
+    "budget": {
+     "requests": 0.392491,
+     "total_tokens": 0.001705,
+     "input_tokens": 0.393099,
+     "requested_output_tokens": 0.283619,
+     "realized_output_tokens": 0.301887,
+     "matched": true
+    }
+   },
+   "23003": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "df6bf809c708600acfc3a9e08bc08f0b354487e16da1e1dfd7a19b79a1e7fbf4",
+     "requests": 183,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38700,
+     "tokenized_input": 12204,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.008162766258858024,
+      "last": 0.9916214388644324
+     }
+    },
+    "control": {
+     "trace_sha256": "1f5bf4b17b0fb77ba20c8da960615a8d179b67a186e5d828ea7f2a845178bdc6",
+     "requests": 298,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38636,
+     "tokenized_input": 19564,
+     "max_context_tokens": 192,
+     "competitor_arrival_coverage": {
+      "first": 0.005117207387740389,
+      "last": 0.9987972342263169
+     }
+    },
+    "budget": {
+     "requests": 0.385906,
+     "total_tokens": 0.001654,
+     "input_tokens": 0.376201,
+     "requested_output_tokens": 0.280193,
+     "realized_output_tokens": 0.2985,
+     "matched": true
+    }
+   },
+   "23004": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "5d53984c8d5baa7ba1fc72f1759d1b755e0a640cedaa37a1723b5c85fcd8a52a",
+     "requests": 178,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 37992,
+     "tokenized_input": 11816,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.011986553219809317,
+      "last": 0.9896924107090695
+     }
+    },
+    "control": {
+     "trace_sha256": "c2ba3649f4185eb5b60331657e8f3e804d94ba114daf166906bf98b5ad969bce",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37928,
+     "tokenized_input": 19176,
+     "max_context_tokens": 181,
+     "competitor_arrival_coverage": {
+      "first": 0.003446499121422042,
+      "last": 0.9994897007828283
+     }
+    },
+    "budget": {
+     "requests": 0.392491,
+     "total_tokens": 0.001685,
+     "input_tokens": 0.383813,
+     "requested_output_tokens": 0.283619,
+     "realized_output_tokens": 0.300567,
+     "matched": true
+    }
+   },
+   "23005": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "7c79c0695fdd2d6cb6f424883c749cf2171eb48a1d998950572c8cef612d7277",
+     "requests": 193,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 39645,
+     "tokenized_input": 12509,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.00431058190482597,
+      "last": 0.9988629206120867
+     }
+    },
+    "control": {
+     "trace_sha256": "d3a15d70b8601888a7f79ea07827774ebd6ad1a415066b0cd5a441d13cc97525",
+     "requests": 308,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 39581,
+     "tokenized_input": 19869,
+     "max_context_tokens": 221,
+     "competitor_arrival_coverage": {
+      "first": 0.00043516601216621087,
+      "last": 0.9960698732794679
+     }
+    },
+    "budget": {
+     "requests": 0.373377,
+     "total_tokens": 0.001614,
+     "input_tokens": 0.370426,
+     "requested_output_tokens": 0.273585,
+     "realized_output_tokens": 0.291286,
+     "matched": true
+    }
+   },
+   "23006": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "bd5583017eefc9e3d9ed4a5050a89751faf8fc9eb372a29e44079fad5c0d7f96",
+     "requests": 187,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38593,
+     "tokenized_input": 11841,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.010033398725018431,
+      "last": 0.9971636352631692
+     }
+    },
+    "control": {
+     "trace_sha256": "18b4e41d468f1e1c70de2eecc3e781f55fd6b2f6e634ca09ddac6ee9e2bb6972",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38529,
+     "tokenized_input": 19201,
+     "max_context_tokens": 216,
+     "competitor_arrival_coverage": {
+      "first": 0.0022894871526417723,
+      "last": 0.9989294039661598
+     }
+    },
+    "budget": {
+     "requests": 0.380795,
+     "total_tokens": 0.001658,
+     "input_tokens": 0.383313,
+     "requested_output_tokens": 0.277512,
+     "realized_output_tokens": 0.297567,
+     "matched": true
+    }
+   },
+   "23007": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "3417f64da8dee9fdc2c08ab6bec93e18459f827b58ed5c3e2a440b5870cd7811",
+     "requests": 165,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 36140,
+     "tokenized_input": 10796,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.0013036003646626083,
+      "last": 0.9914201405136592
+     }
+    },
+    "control": {
+     "trace_sha256": "b405b56249d49c09866c5a31122afda4809d49c50af6c826363224d1ad79f182",
+     "requests": 280,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36076,
+     "tokenized_input": 18156,
+     "max_context_tokens": 207,
+     "competitor_arrival_coverage": {
+      "first": 0.00107081514946505,
+      "last": 0.9973777358827979
+     }
+    },
+    "budget": {
+     "requests": 0.410714,
+     "total_tokens": 0.001771,
+     "input_tokens": 0.405376,
+     "requested_output_tokens": 0.292929,
+     "realized_output_tokens": 0.310953,
+     "matched": true
+    }
+   },
+   "23008": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "e9adaf20452836f0ae2bcb5f26076bd098ca40affd291f821513dc3c23680dc8",
+     "requests": 181,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38462,
+     "tokenized_input": 12094,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.008145126478517244,
+      "last": 0.9908557649621393
+     }
+    },
+    "control": {
+     "trace_sha256": "a185010d36405e3ba752d7d8f994e853b50dd263f111a1a5fdf2cdf305eb50fe",
+     "requests": 296,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38398,
+     "tokenized_input": 19454,
+     "max_context_tokens": 214,
+     "competitor_arrival_coverage": {
+      "first": 0.004453941459654095,
+      "last": 0.9949620125255504
+     }
+    },
+    "budget": {
+     "requests": 0.388514,
+     "total_tokens": 0.001664,
+     "input_tokens": 0.378328,
+     "requested_output_tokens": 0.281553,
+     "realized_output_tokens": 0.300275,
+     "matched": true
+    }
+   },
+   "23009": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "fb3f7652951734b49b3c9718527b34b9a4c3b4e6a84a99200d68f1ee02a1e1ea",
+     "requests": 180,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38160,
+     "tokenized_input": 11856,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.005252382664107241,
+      "last": 0.9902140251129035
+     }
+    },
+    "control": {
+     "trace_sha256": "40830ddcfd20db21999a76668f18e7fa2f65867945f59832ced8b0f120be9dfa",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38096,
+     "tokenized_input": 19216,
+     "max_context_tokens": 195,
+     "competitor_arrival_coverage": {
+      "first": 0.00011062693089802615,
+      "last": 0.9985342597715974
+     }
+    },
+    "budget": {
+     "requests": 0.389831,
+     "total_tokens": 0.001677,
+     "input_tokens": 0.383014,
+     "requested_output_tokens": 0.282238,
+     "realized_output_tokens": 0.298009,
+     "matched": true
+    }
+   },
+   "23010": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "9069726ec313d1b3316f3ca562467ea63025a7e2d56a83c7e8c9b76b7611afca",
+     "requests": 187,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38923,
+     "tokenized_input": 12171,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.00023363118515280185,
+      "last": 0.9964922599719387
+     }
+    },
+    "control": {
+     "trace_sha256": "d4040fbf2544986dc2ef164303499ce0680405eebfadc6b9ff4f960c6c29a558",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38859,
+     "tokenized_input": 19531,
+     "max_context_tokens": 204,
+     "competitor_arrival_coverage": {
+      "first": 0.0029088105938853055,
+      "last": 0.9994461036211901
+     }
+    },
+    "budget": {
+     "requests": 0.380795,
+     "total_tokens": 0.001644,
+     "input_tokens": 0.376837,
+     "requested_output_tokens": 0.277512,
+     "realized_output_tokens": 0.297842,
+     "matched": true
+    }
+   },
+   "23011": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "0389b86be7a64c2baac104fc704539dd8a2cf32a44f34d16c3a7735051a352ba",
+     "requests": 180,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38047,
+     "tokenized_input": 11743,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.0035418264966219043,
+      "last": 0.9919986792858992
+     }
+    },
+    "control": {
+     "trace_sha256": "cbcbabcc5187283b9061182131a2a1a75aaae602f3ea32cd5a1aaef780c7d21a",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37983,
+     "tokenized_input": 19103,
+     "max_context_tokens": 207,
+     "competitor_arrival_coverage": {
+      "first": 0.004312525734309435,
+      "last": 0.996425903630995
+     }
+    },
+    "budget": {
+     "requests": 0.389831,
+     "total_tokens": 0.001682,
+     "input_tokens": 0.38528,
+     "requested_output_tokens": 0.282238,
+     "realized_output_tokens": 0.300701,
+     "matched": true
+    }
+   },
+   "23012": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "0afe954f57b6eaef9118a8828f9dcb22f20c7bc471f2fd60cdc54dfa96e7861a",
+     "requests": 186,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38750,
+     "tokenized_input": 12062,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.0012007392325835554,
+      "last": 0.9907866698365364
+     }
+    },
+    "control": {
+     "trace_sha256": "e3ed182d1777134e51e83b571c2047e3bc8aae65c666a33db015917e4f718b5d",
+     "requests": 301,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38686,
+     "tokenized_input": 19422,
+     "max_context_tokens": 226,
+     "competitor_arrival_coverage": {
+      "first": 0.002925163143938532,
+      "last": 0.996944502181216
+     }
+    },
+    "budget": {
+     "requests": 0.38206,
+     "total_tokens": 0.001652,
+     "input_tokens": 0.378952,
+     "requested_output_tokens": 0.278177,
+     "realized_output_tokens": 0.299754,
+     "matched": true
+    }
+   },
+   "23013": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "6717081a19648edfba96dcfb406b62101dc7bf1811fa6bc8360c7f2db5b7353e",
+     "requests": 209,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 41722,
+     "tokenized_input": 13562,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.01043382562946234,
+      "last": 0.9917550785355456
+     }
+    },
+    "control": {
+     "trace_sha256": "3f51946432205457200b884828bd409e2d63180f4ac4252ffa10a77c93a7fa4f",
+     "requests": 324,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 41658,
+     "tokenized_input": 20922,
+     "max_context_tokens": 213,
+     "competitor_arrival_coverage": {
+      "first": 0.0014616504893636185,
+      "last": 0.9972789477455577
+     }
+    },
+    "budget": {
+     "requests": 0.354938,
+     "total_tokens": 0.001534,
+     "input_tokens": 0.351783,
+     "requested_output_tokens": 0.263636,
+     "realized_output_tokens": 0.284074,
+     "matched": true
+    }
+   },
+   "23014": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "f6a47fd8dbfff3f58aba3482187f44a2cdac191a2274f5df763abe7b80c5a2f5",
+     "requests": 197,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 40311,
+     "tokenized_input": 12919,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.011520193954442141,
+      "last": 0.991819360410942
+     }
+    },
+    "control": {
+     "trace_sha256": "a561fb9a7e5d39a466fcd3ec55aec3e023ddefd1405713971e11d0c152549521",
+     "requests": 312,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40247,
+     "tokenized_input": 20279,
+     "max_context_tokens": 215,
+     "competitor_arrival_coverage": {
+      "first": 0.004683454946846686,
+      "last": 0.9964508498834642
+     }
+    },
+    "budget": {
+     "requests": 0.36859,
+     "total_tokens": 0.001588,
+     "input_tokens": 0.362937,
+     "requested_output_tokens": 0.271028,
+     "realized_output_tokens": 0.289898,
+     "matched": true
+    }
+   },
+   "23015": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "88fa840ac188d5b03114728ffd546d98a3ead81bfcf63a48afe85db76330ade2",
+     "requests": 172,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 37032,
+     "tokenized_input": 11240,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.0006629002277611867,
+      "last": 0.9945810617083359
+     }
+    },
+    "control": {
+     "trace_sha256": "f54876f68940cada5c0d995d4afc6b5231a32ff0c60efd7df4b3507c7eb51610",
+     "requests": 287,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36968,
+     "tokenized_input": 18600,
+     "max_context_tokens": 189,
+     "competitor_arrival_coverage": {
+      "first": 0.0014087371356130256,
+      "last": 0.9959551960979963
+     }
+    },
+    "budget": {
+     "requests": 0.400697,
+     "total_tokens": 0.001728,
+     "input_tokens": 0.395699,
+     "requested_output_tokens": 0.287841,
+     "realized_output_tokens": 0.3041,
+     "matched": true
+    }
+   },
+   "23016": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "9730855fd4088fcd4ec92c7d8dc1799297f6f5baeadb66cacd3690c9cbe08660",
+     "requests": 187,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 39045,
+     "tokenized_input": 12293,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.0030877102570728283,
+      "last": 0.991792825212242
+     }
+    },
+    "control": {
+     "trace_sha256": "cc0c61b3ed9b9f91f846c484f9e67e4eba1e179a0d62698b56f5248fed242454",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38981,
+     "tokenized_input": 19653,
+     "max_context_tokens": 177,
+     "competitor_arrival_coverage": {
+      "first": 0.004572448197970047,
+      "last": 0.9965893047049411
+     }
+    },
+    "budget": {
+     "requests": 0.380795,
+     "total_tokens": 0.001639,
+     "input_tokens": 0.374498,
+     "requested_output_tokens": 0.277512,
+     "realized_output_tokens": 0.298248,
+     "matched": true
+    }
+   },
+   "23017": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "930b0321d9b4f9f9ccc90b8b61a1be17f7b8708037102442afc1a242f245292b",
+     "requests": 170,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 36558,
+     "tokenized_input": 10894,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.011519381685834412,
+      "last": 0.998315145349959
+     }
+    },
+    "control": {
+     "trace_sha256": "25a6c5c85e5c1e3b6818f30c3ca8dfbd7af1a3e4ed3e36dfcfa2cbf416dd4078",
+     "requests": 285,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36494,
+     "tokenized_input": 18254,
+     "max_context_tokens": 190,
+     "competitor_arrival_coverage": {
+      "first": 0.0011816913150020612,
+      "last": 0.9965093622678521
+     }
+    },
+    "budget": {
+     "requests": 0.403509,
+     "total_tokens": 0.001751,
+     "input_tokens": 0.403199,
+     "requested_output_tokens": 0.289277,
+     "realized_output_tokens": 0.306713,
+     "matched": true
+    }
+   },
+   "23018": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "f71ab42285a58939248ef4cc721dca5405d6df04f0b8914726a69b0d11be66c5",
+     "requests": 180,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38222,
+     "tokenized_input": 11918,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.004080536556267458,
+      "last": 0.9935101802793971
+     }
+    },
+    "control": {
+     "trace_sha256": "e815c0fb2706268491e2af73d6a0ddddb6b54a0f1badce9e5322292b20450ade",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38158,
+     "tokenized_input": 19278,
+     "max_context_tokens": 201,
+     "competitor_arrival_coverage": {
+      "first": 0.004466898055293955,
+      "last": 0.9979305325703162
+     }
+    },
+    "budget": {
+     "requests": 0.389831,
+     "total_tokens": 0.001674,
+     "input_tokens": 0.381782,
+     "requested_output_tokens": 0.282238,
+     "realized_output_tokens": 0.300299,
+     "matched": true
+    }
+   },
+   "23019": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "77c2eda631e9d5536805f83a0a2c6d4ad6b8bc61b0a3438f80a5f5b65ed65938",
+     "requests": 178,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 37491,
+     "tokenized_input": 11315,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.008563607744310699,
+      "last": 0.9953202518357199
+     }
+    },
+    "control": {
+     "trace_sha256": "4d1621eb7494baf1f7f5f8faa6831a602c697febc9c0af6c963a7ecbb77a09e9",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37427,
+     "tokenized_input": 18675,
+     "max_context_tokens": 170,
+     "competitor_arrival_coverage": {
+      "first": 0.003642556391596811,
+      "last": 0.9988213655948108
+     }
+    },
+    "budget": {
+     "requests": 0.392491,
+     "total_tokens": 0.001707,
+     "input_tokens": 0.39411,
+     "requested_output_tokens": 0.283619,
+     "realized_output_tokens": 0.302145,
+     "matched": true
+    }
+   },
+   "23020": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "217c474101577ba6f037b5baef0cb490b88d8e608d2199ad67e2d12404f4426a",
+     "requests": 189,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 39814,
+     "tokenized_input": 12934,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.003813738152035752,
+      "last": 0.9971105914820723
+     }
+    },
+    "control": {
+     "trace_sha256": "c1aaf76468de1c233af521b975d4baa329a9c00856c673357ca144545a1133a6",
+     "requests": 304,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 39750,
+     "tokenized_input": 20294,
+     "max_context_tokens": 201,
+     "competitor_arrival_coverage": {
+      "first": 0.005192459713102321,
+      "last": 0.9962970710930864
+     }
+    },
+    "budget": {
+     "requests": 0.378289,
+     "total_tokens": 0.001607,
+     "input_tokens": 0.362669,
+     "requested_output_tokens": 0.27619,
+     "realized_output_tokens": 0.294486,
+     "matched": true
+    }
+   },
+   "23021": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "33728416027db12d300b46b6c01a4cf6fc6a8c49058fdc45e8b834d4731cf4ae",
+     "requests": 196,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 40325,
+     "tokenized_input": 12997,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.00510708818771602,
+      "last": 0.9911576927088177
+     }
+    },
+    "control": {
+     "trace_sha256": "1001560f62a2131a506bbd6e4146311fed8e1f9d1a3d4012af62b839878d7fb4",
+     "requests": 311,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40261,
+     "tokenized_input": 20357,
+     "max_context_tokens": 209,
+     "competitor_arrival_coverage": {
+      "first": 0.004152342814522908,
+      "last": 0.9947969233514463
+     }
+    },
+    "budget": {
+     "requests": 0.369775,
+     "total_tokens": 0.001587,
+     "input_tokens": 0.361546,
+     "requested_output_tokens": 0.271663,
+     "realized_output_tokens": 0.289808,
+     "matched": true
+    }
+   },
+   "23022": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "2a25dc14e548600238f54cf06370646bf697fd11dc1120803a9a594b21bf947a",
+     "requests": 183,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38451,
+     "tokenized_input": 11955,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.011359390919478832,
+      "last": 0.9901419014131133
+     }
+    },
+    "control": {
+     "trace_sha256": "2f40c194aa9a7146e26de954c548b1288a225333945d89c9fadffb39e3519bf4",
+     "requests": 298,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38387,
+     "tokenized_input": 19315,
+     "max_context_tokens": 198,
+     "competitor_arrival_coverage": {
+      "first": 0.0006640238835910068,
+      "last": 0.9969222022614054
+     }
+    },
+    "budget": {
+     "requests": 0.385906,
+     "total_tokens": 0.001664,
+     "input_tokens": 0.381051,
+     "requested_output_tokens": 0.280193,
+     "realized_output_tokens": 0.298548,
+     "matched": true
+    }
+   },
+   "23023": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "ea5db549e60183752d38146ed812d2ca196fdc53006f99e248ccf1d86cfbc8f2",
+     "requests": 205,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 41202,
+     "tokenized_input": 13298,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.009066936211815941,
+      "last": 0.9977962718597302
+     }
+    },
+    "control": {
+     "trace_sha256": "ea4abff211347314c5371fe06ea8e32f03d75d5e920843761f1812b4a18f90db",
+     "requests": 320,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 41138,
+     "tokenized_input": 20658,
+     "max_context_tokens": 186,
+     "competitor_arrival_coverage": {
+      "first": 0.004191131492710606,
+      "last": 0.9962838566482627
+     }
+    },
+    "budget": {
+     "requests": 0.359375,
+     "total_tokens": 0.001553,
+     "input_tokens": 0.356278,
+     "requested_output_tokens": 0.266055,
+     "realized_output_tokens": 0.286608,
+     "matched": true
+    }
+   }
+  },
+  "x2_g0m0_X2b_aa_ind_low_C8": {
+   "file": "experiments/x2_a2/g0m0/main/x2_g0m0_X2b_aa_ind_low_C8.yaml",
+   "seeds": [
+    23000,
+    23001,
+    23002,
+    23003,
+    23004,
+    23005,
+    23006,
+    23007,
+    23008,
+    23009,
+    23010,
+    23011,
+    23012,
+    23013,
+    23014,
+    23015,
+    23016,
+    23017,
+    23018,
+    23019,
+    23020,
+    23021,
+    23022,
+    23023
+   ],
+   "23000": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "1f6d5431110f0aef3bb07b646b0b6cf1a3df527a1ac2510931b82a41cdbab200",
+     "requests": 300,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38688,
+     "tokenized_input": 19488,
+     "max_context_tokens": 195,
+     "competitor_arrival_coverage": {
+      "first": 0.0016635733841889194,
+      "last": 0.994825902438739
+     }
+    },
+    "control": {
+     "trace_sha256": "2147a7a7ca84d7a47df9f71394cad27029652d57ae5878167d18d5f41e9292f0",
+     "requests": 300,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38688,
+     "tokenized_input": 19488,
+     "max_context_tokens": 195,
+     "competitor_arrival_coverage": {
+      "first": 0.0051437471404507905,
+      "last": 0.9998834385360751
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23001": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "02bd74760fab8e20e0cd7a0d07bb79c0c20f711281ae21f5d0b5d4c6d9f3557b",
+     "requests": 314,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40796,
+     "tokenized_input": 20700,
+     "max_context_tokens": 188,
+     "competitor_arrival_coverage": {
+      "first": 3.402476292859759e-05,
+      "last": 0.9977766411372083
+     }
+    },
+    "control": {
+     "trace_sha256": "337b1540c142259ab1d132476e3b0625ba6d0d65a78dd5b73500734e7ac3fdc5",
+     "requests": 314,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40796,
+     "tokenized_input": 20700,
+     "max_context_tokens": 188,
+     "competitor_arrival_coverage": {
+      "first": 0.00021210679909787304,
+      "last": 0.9986430557716587
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23002": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "569477ff82dd57b300965177e2d7736a7f58ede462c73c3fc262ae5ded788a6e",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37475,
+     "tokenized_input": 18723,
+     "max_context_tokens": 211,
+     "competitor_arrival_coverage": {
+      "first": 0.0016663181865524505,
+      "last": 0.9980772501066184
+     }
+    },
+    "control": {
+     "trace_sha256": "6313c5111efd031538edcf92e3dc6b08efce9f945329f57913418da896878272",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37475,
+     "tokenized_input": 18723,
+     "max_context_tokens": 211,
+     "competitor_arrival_coverage": {
+      "first": 0.0015111276159491271,
+      "last": 0.9955831858418844
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23003": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "6904192ff9745212791dd85685969d4480207d1610959d2c3d3bf2a99b89438e",
+     "requests": 298,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38636,
+     "tokenized_input": 19564,
+     "max_context_tokens": 192,
+     "competitor_arrival_coverage": {
+      "first": 0.003273609385062853,
+      "last": 0.9999430807465719
+     }
+    },
+    "control": {
+     "trace_sha256": "d39c572f704629c3f332db72dcbe1ef074451f1c5454a4ea065de38142eb9c3e",
+     "requests": 298,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38636,
+     "tokenized_input": 19564,
+     "max_context_tokens": 192,
+     "competitor_arrival_coverage": {
+      "first": 0.004696494916267681,
+      "last": 0.9964499801610637
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23004": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "ad2dc0876d90ccdc013f0deb09b53e3e26fd2c21fcba3b0c6b7228df34fb15f8",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37928,
+     "tokenized_input": 19176,
+     "max_context_tokens": 181,
+     "competitor_arrival_coverage": {
+      "first": 0.004807107280861029,
+      "last": 0.9992448426456401
+     }
+    },
+    "control": {
+     "trace_sha256": "b66b2663b22f374c8baae6369514d29c672445b804f65f9dbf2ba2fef9723f95",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37928,
+     "tokenized_input": 19176,
+     "max_context_tokens": 181,
+     "competitor_arrival_coverage": {
+      "first": 0.0012248786190665075,
+      "last": 0.9998031351693842
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23005": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "298e64c3712f8a4127b64134f7e73c9793a62fc53d7e04d5d8b165b5b17fb877",
+     "requests": 308,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 39581,
+     "tokenized_input": 19869,
+     "max_context_tokens": 221,
+     "competitor_arrival_coverage": {
+      "first": 0.0017287229514145815,
+      "last": 0.9981239562907369
+     }
+    },
+    "control": {
+     "trace_sha256": "c8ec6f49e8306ebf55e77e8a95e65a41a19fa2d5c9566fbe9016d94598099548",
+     "requests": 308,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 39581,
+     "tokenized_input": 19869,
+     "max_context_tokens": 221,
+     "competitor_arrival_coverage": {
+      "first": 0.0009080968915679485,
+      "last": 0.9961400874175899
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23006": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "7c95fbab50ad99afc00c5fd79a9f642e993ffa363da91b882620d342bf32646d",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38529,
+     "tokenized_input": 19201,
+     "max_context_tokens": 216,
+     "competitor_arrival_coverage": {
+      "first": 0.0040238109470126,
+      "last": 0.9966425547190058
+     }
+    },
+    "control": {
+     "trace_sha256": "cda43f1520c37dfdf43cb1fb391ccbbc4c16237226a9dc4bd192faa02f5a1c9e",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38529,
+     "tokenized_input": 19201,
+     "max_context_tokens": 216,
+     "competitor_arrival_coverage": {
+      "first": 0.000850388686292816,
+      "last": 0.9957709860373051
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23007": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "af7fc1a52e3a448708e6d967fb4c0104627fa2dd345977790ca883d84ec679b0",
+     "requests": 280,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36076,
+     "tokenized_input": 18156,
+     "max_context_tokens": 207,
+     "competitor_arrival_coverage": {
+      "first": 0.0005227980629115668,
+      "last": 0.9953271257680264
+     }
+    },
+    "control": {
+     "trace_sha256": "0af0cc39cb5261cd6adacfe14f7649031177b50e2989780fd4497a30deec1071",
+     "requests": 280,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36076,
+     "tokenized_input": 18156,
+     "max_context_tokens": 207,
+     "competitor_arrival_coverage": {
+      "first": 0.0027225278281722406,
+      "last": 0.9974952320200099
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23008": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "072929b7e9eb0ac047941925bfcbf45fa151b04edfa027a3d40444a7518b892f",
+     "requests": 296,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38398,
+     "tokenized_input": 19454,
+     "max_context_tokens": 214,
+     "competitor_arrival_coverage": {
+      "first": 0.003266535098155353,
+      "last": 0.9975144867711982
+     }
+    },
+    "control": {
+     "trace_sha256": "3a407724905f25469c1ec2fdb34f380ea4952a04f85b9ddd7e46ec38b69b84c8",
+     "requests": 296,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38398,
+     "tokenized_input": 19454,
+     "max_context_tokens": 214,
+     "competitor_arrival_coverage": {
+      "first": 0.00200063126880238,
+      "last": 0.9977673778078633
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23009": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "d3a9ef04b228578e52269ad045e611408c3dee66be829c1e3bc17a14a4e5052e",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38096,
+     "tokenized_input": 19216,
+     "max_context_tokens": 195,
+     "competitor_arrival_coverage": {
+      "first": 0.0021064242975846748,
+      "last": 0.9970383966893279
+     }
+    },
+    "control": {
+     "trace_sha256": "da1442fd33dfdc72106ee311616ffc988f94c24c6ffac0b23c70d16670e09d64",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38096,
+     "tokenized_input": 19216,
+     "max_context_tokens": 195,
+     "competitor_arrival_coverage": {
+      "first": 0.0009289935480156752,
+      "last": 0.9958725437974223
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23010": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "e6926798c52b700af83fec04fdbc0682856d7b899f6fe106186f2b98abb30fc9",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38859,
+     "tokenized_input": 19531,
+     "max_context_tokens": 204,
+     "competitor_arrival_coverage": {
+      "first": 9.369583987898823e-05,
+      "last": 0.9957818318872038
+     }
+    },
+    "control": {
+     "trace_sha256": "22bb9cfb7d162747bc3699d22f43f6cd750c09cb140e6b3d0786b0ebe1219466",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38859,
+     "tokenized_input": 19531,
+     "max_context_tokens": 204,
+     "competitor_arrival_coverage": {
+      "first": 0.0028991379022337994,
+      "last": 0.9963408509124155
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23011": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "b48221c118397a2178529e916e7350cdd660d6e8772efc639a1485b7d23624b6",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37983,
+     "tokenized_input": 19103,
+     "max_context_tokens": 207,
+     "competitor_arrival_coverage": {
+      "first": 0.0014204200012494094,
+      "last": 0.996554774327525
+     }
+    },
+    "control": {
+     "trace_sha256": "d15b5931ed4be2553cf560ae6aadabe24269c873645fe2ee7f9a031b4f1a7f6b",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37983,
+     "tokenized_input": 19103,
+     "max_context_tokens": 207,
+     "competitor_arrival_coverage": {
+      "first": 0.002401769113970008,
+      "last": 0.9970476029692205
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23012": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "b3f90d7572d21aab656b52f83de1804787e3caa7c2b69593e151036cb30b977c",
+     "requests": 301,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38686,
+     "tokenized_input": 19422,
+     "max_context_tokens": 226,
+     "competitor_arrival_coverage": {
+      "first": 0.00048154646306736333,
+      "last": 0.9972010214569231
+     }
+    },
+    "control": {
+     "trace_sha256": "0b006df14051ab77d43ccaffbee51c9adb71bfc39c601127cf9df25c25380522",
+     "requests": 301,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38686,
+     "tokenized_input": 19422,
+     "max_context_tokens": 226,
+     "competitor_arrival_coverage": {
+      "first": 0.000832920626188348,
+      "last": 0.999303492323753
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23013": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "51aa2af5f5e29383d237f1e3224a1f2e943cae00a546feb19f5bf1d73587574a",
+     "requests": 324,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 41658,
+     "tokenized_input": 20922,
+     "max_context_tokens": 213,
+     "competitor_arrival_coverage": {
+      "first": 0.004184398820148959,
+      "last": 0.9981982135277326
+     }
+    },
+    "control": {
+     "trace_sha256": "a3733ed5507d4352ac8a104ae1c815bbd64b599b487f70b7b2a51e7125fdcf8d",
+     "requests": 324,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 41658,
+     "tokenized_input": 20922,
+     "max_context_tokens": 213,
+     "competitor_arrival_coverage": {
+      "first": 0.0029205098370523185,
+      "last": 0.99735235039268
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23014": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "738781b8c5aea15e06aa3bc9c60a4ad46303ef18077f5c452ebe111ffd193340",
+     "requests": 312,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40247,
+     "tokenized_input": 20279,
+     "max_context_tokens": 215,
+     "competitor_arrival_coverage": {
+      "first": 0.004620077783812734,
+      "last": 0.9966033836764114
+     }
+    },
+    "control": {
+     "trace_sha256": "70d30eec043ad68d27f1668198a48c4040b3495381c7a7f4aea0eab8ab41a753",
+     "requests": 312,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40247,
+     "tokenized_input": 20279,
+     "max_context_tokens": 215,
+     "competitor_arrival_coverage": {
+      "first": 0.004996646041940141,
+      "last": 0.9971505772402174
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23015": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "1c64c3df3399cc2e9008ce25e3e33db2ead2f60e4cbc2300cfd4e04dc7555782",
+     "requests": 287,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36968,
+     "tokenized_input": 18600,
+     "max_context_tokens": 189,
+     "competitor_arrival_coverage": {
+      "first": 0.00026585061217505927,
+      "last": 0.9948773404070915
+     }
+    },
+    "control": {
+     "trace_sha256": "b875835e13645bc754447fe94104eb5de5ef05df93a71765e69210f4a07237c3",
+     "requests": 287,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36968,
+     "tokenized_input": 18600,
+     "max_context_tokens": 189,
+     "competitor_arrival_coverage": {
+      "first": 0.004301426608203875,
+      "last": 0.9991670940105907
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23016": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "ed2e1cbcbe18d22722509ba114d95e34a53394d0a950cb1b19cd539abb96f7cc",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38981,
+     "tokenized_input": 19653,
+     "max_context_tokens": 177,
+     "competitor_arrival_coverage": {
+      "first": 0.0012383004676802488,
+      "last": 0.9996815679814847
+     }
+    },
+    "control": {
+     "trace_sha256": "4568993c1ce6c46dad18fe034537284d3deb7ff2f08580b16d5e2b36f57b5883",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38981,
+     "tokenized_input": 19653,
+     "max_context_tokens": 177,
+     "competitor_arrival_coverage": {
+      "first": 0.0016969784574643054,
+      "last": 0.9952315452106624
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23017": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "0c2e7b4d6b9b6cbbca13ece3106b1f7abab5f7260e2ab2aac421f8c4b08f13a6",
+     "requests": 285,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36494,
+     "tokenized_input": 18254,
+     "max_context_tokens": 190,
+     "competitor_arrival_coverage": {
+      "first": 0.0046197520302565095,
+      "last": 0.997037110511694
+     }
+    },
+    "control": {
+     "trace_sha256": "8f449643abd28c27883a7f6bd2764e6916bd65c0d01f7b2e1bfdc88b7dd58b99",
+     "requests": 285,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36494,
+     "tokenized_input": 18254,
+     "max_context_tokens": 190,
+     "competitor_arrival_coverage": {
+      "first": 0.0031651277376713214,
+      "last": 0.9992330749496556
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23018": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "46b0879454442d5fb4a178bd0c27c36b04cad6e2d27e3d1c4f783a47dc162d86",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38158,
+     "tokenized_input": 19278,
+     "max_context_tokens": 201,
+     "competitor_arrival_coverage": {
+      "first": 0.001636465181419762,
+      "last": 0.9964880217003528
+     }
+    },
+    "control": {
+     "trace_sha256": "e1eabd1c08818a3cc8f5c0aea79a8fbc41651882aec65881a1f1d06c8cd5c2a8",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38158,
+     "tokenized_input": 19278,
+     "max_context_tokens": 201,
+     "competitor_arrival_coverage": {
+      "first": 0.002834597082706375,
+      "last": 0.9966153218219963
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23019": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "bc35001c7068545e151742fa8d619de96c566ea9c0f16d2729ed76feb92a80e0",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37427,
+     "tokenized_input": 18675,
+     "max_context_tokens": 170,
+     "competitor_arrival_coverage": {
+      "first": 0.0034343635224579365,
+      "last": 0.9990131424720831
+     }
+    },
+    "control": {
+     "trace_sha256": "5346e97d214919d637f145445357af94020985c48aa827f010801a62b0c36053",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37427,
+     "tokenized_input": 18675,
+     "max_context_tokens": 170,
+     "competitor_arrival_coverage": {
+      "first": 0.000825248888397535,
+      "last": 0.9952141272029429
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23020": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "c432126cdfccf14f79abdec2c3787bd755d7b167e6a980db3f4f30b485eb1bcc",
+     "requests": 304,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 39750,
+     "tokenized_input": 20294,
+     "max_context_tokens": 201,
+     "competitor_arrival_coverage": {
+      "first": 0.0015294679047226714,
+      "last": 0.9984518337132133
+     }
+    },
+    "control": {
+     "trace_sha256": "ca8c275a64624d9c735f28e8310c68a91d4f162b3d93eecb62d8981a23d19b28",
+     "requests": 304,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 39750,
+     "tokenized_input": 20294,
+     "max_context_tokens": 201,
+     "competitor_arrival_coverage": {
+      "first": 0.0020793172801019293,
+      "last": 0.9991978722026669
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23021": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "c3126c6fe8d456c53d0133d153618efcfbf5ff735612afe04937b833c907e4b8",
+     "requests": 311,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40261,
+     "tokenized_input": 20357,
+     "max_context_tokens": 209,
+     "competitor_arrival_coverage": {
+      "first": 0.0020481551586152788,
+      "last": 0.9977297666472319
+     }
+    },
+    "control": {
+     "trace_sha256": "d5346074b552161fa01f2be7907641e570d6d930f84b358ec09b25c25e6442d3",
+     "requests": 311,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40261,
+     "tokenized_input": 20357,
+     "max_context_tokens": 209,
+     "competitor_arrival_coverage": {
+      "first": 0.003650176884862115,
+      "last": 0.9980481860127236
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23022": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "ab6812f2e9ac1f432738b500b296a7d88983d1422d6d18da981cfbc82ee0574c",
+     "requests": 298,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38387,
+     "tokenized_input": 19315,
+     "max_context_tokens": 198,
+     "competitor_arrival_coverage": {
+      "first": 0.00455558906666599,
+      "last": 0.9991271399924333
+     }
+    },
+    "control": {
+     "trace_sha256": "99e1a38325e5222bde12b878a4c2c38e868f0624900fa3ee3f714ec09e0119a6",
+     "requests": 298,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38387,
+     "tokenized_input": 19315,
+     "max_context_tokens": 198,
+     "competitor_arrival_coverage": {
+      "first": 0.00267874048654958,
+      "last": 0.9991033256352785
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23023": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "f4665846f626f8f42725946edd8818c687660c95ce20e47d078ac03dc6d89899",
+     "requests": 320,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 41138,
+     "tokenized_input": 20658,
+     "max_context_tokens": 186,
+     "competitor_arrival_coverage": {
+      "first": 0.003636219209947018,
+      "last": 0.9965197547262968
+     }
+    },
+    "control": {
+     "trace_sha256": "d6dd81d6577de9fef6555afb48aba50e1b8d229d257b9dc203ae06ec9e975a65",
+     "requests": 320,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 41138,
+     "tokenized_input": 20658,
+     "max_context_tokens": 186,
+     "competitor_arrival_coverage": {
+      "first": 0.003959838532519258,
+      "last": 0.9960129344152464
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   }
+  },
+  "x2_g0m0_X2c_decode_vs_short_low_direct": {
+   "file": "experiments/x2_a2/g0m0/main/x2_g0m0_X2c_decode_vs_short_low_direct.yaml",
+   "seeds": [
+    23000,
+    23001,
+    23002,
+    23003,
+    23004,
+    23005,
+    23006,
+    23007,
+    23008,
+    23009
+   ],
+   "23000": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "21e417aaec2dcadb341c73de0bbb9ad427b303f3358150cbe49e76c34d8d6ac7",
+     "requests": 185,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38752,
+     "tokenized_input": 12128,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.004148131035899644,
+      "last": 0.9987231614420794
+     }
+    },
+    "control": {
+     "trace_sha256": "272466165d532cdc864e7a88bfafe63302be4a10917a50188180fa1fb31043bd",
+     "requests": 300,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38688,
+     "tokenized_input": 19488,
+     "max_context_tokens": 195,
+     "competitor_arrival_coverage": {
+      "first": 0.004014559768419517,
+      "last": 0.9959906824058504
+     }
+    },
+    "budget": {
+     "requests": 0.383333,
+     "total_tokens": 0.001652,
+     "input_tokens": 0.377668,
+     "requested_output_tokens": 0.278846,
+     "realized_output_tokens": 0.297507,
+     "matched": true
+    }
+   },
+   "23001": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "1bcee0fd45189ff7664b12cd5e839abf0e56b18d94c2510cacc52de0eefe7fb2",
+     "requests": 199,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 40860,
+     "tokenized_input": 13340,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 8.484096730247711e-05,
+      "last": 0.999401492065562
+     }
+    },
+    "control": {
+     "trace_sha256": "dca68ebf680f26195167c4ce98183bc58f0d9ce3c29a52606093add3f40188aa",
+     "requests": 314,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40796,
+     "tokenized_input": 20700,
+     "max_context_tokens": 188,
+     "competitor_arrival_coverage": {
+      "first": 0.0030529668829697714,
+      "last": 0.9955827862515598
+     }
+    },
+    "budget": {
+     "requests": 0.366242,
+     "total_tokens": 0.001566,
+     "input_tokens": 0.355556,
+     "requested_output_tokens": 0.269767,
+     "realized_output_tokens": 0.288512,
+     "matched": true
+    }
+   },
+   "23002": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "955b39540e9097684d8e53676bf131ff2c82acc0246d5bdf528c34ff2ed19598",
+     "requests": 178,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 37539,
+     "tokenized_input": 11363,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.0041549752184165,
+      "last": 0.9931645622945633
+     }
+    },
+    "control": {
+     "trace_sha256": "4a5f1f521f6cf7734b3eb5529b4764ecedcc011ad99f351dde1aeacf6fb4dcd4",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37475,
+     "tokenized_input": 18723,
+     "max_context_tokens": 211,
+     "competitor_arrival_coverage": {
+      "first": 0.002396096669068071,
+      "last": 0.9952034451637758
+     }
+    },
+    "budget": {
+     "requests": 0.392491,
+     "total_tokens": 0.001705,
+     "input_tokens": 0.393099,
+     "requested_output_tokens": 0.283619,
+     "realized_output_tokens": 0.301887,
+     "matched": true
+    }
+   },
+   "23003": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "49c22df1919be5cb0e8ecc227227b996d7d3fbb0c168770a938a41dd4dc04bd8",
+     "requests": 183,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38700,
+     "tokenized_input": 12204,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.008162766258858024,
+      "last": 0.9916214388644324
+     }
+    },
+    "control": {
+     "trace_sha256": "4dce93e9f36592a26cf3dc5541659cfcd35edeb0cf92d5436063b2f6fee6fdfd",
+     "requests": 298,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38636,
+     "tokenized_input": 19564,
+     "max_context_tokens": 192,
+     "competitor_arrival_coverage": {
+      "first": 0.005117207387740389,
+      "last": 0.9987972342263169
+     }
+    },
+    "budget": {
+     "requests": 0.385906,
+     "total_tokens": 0.001654,
+     "input_tokens": 0.376201,
+     "requested_output_tokens": 0.280193,
+     "realized_output_tokens": 0.2985,
+     "matched": true
+    }
+   },
+   "23004": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "77d345612237717c9be94365515fcf20fe45d4a5b7ee146f714ad417f33da076",
+     "requests": 178,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 37992,
+     "tokenized_input": 11816,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.011986553219809317,
+      "last": 0.9896924107090695
+     }
+    },
+    "control": {
+     "trace_sha256": "147257aa79686d2e807dde143eacfadc3629558b91da29406e90f0758fb19aff",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37928,
+     "tokenized_input": 19176,
+     "max_context_tokens": 181,
+     "competitor_arrival_coverage": {
+      "first": 0.003446499121422042,
+      "last": 0.9994897007828283
+     }
+    },
+    "budget": {
+     "requests": 0.392491,
+     "total_tokens": 0.001685,
+     "input_tokens": 0.383813,
+     "requested_output_tokens": 0.283619,
+     "realized_output_tokens": 0.300567,
+     "matched": true
+    }
+   },
+   "23005": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "61a1ba72c3b9d7287fc73e5abfb70f146f474611ce7169ba9461f2a24c7b6d9e",
+     "requests": 193,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 39645,
+     "tokenized_input": 12509,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.00431058190482597,
+      "last": 0.9988629206120867
+     }
+    },
+    "control": {
+     "trace_sha256": "1a946f5607ce553d93fe3dac01ad43440c4765b0a977ec56d85e964b421f4059",
+     "requests": 308,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 39581,
+     "tokenized_input": 19869,
+     "max_context_tokens": 221,
+     "competitor_arrival_coverage": {
+      "first": 0.00043516601216621087,
+      "last": 0.9960698732794679
+     }
+    },
+    "budget": {
+     "requests": 0.373377,
+     "total_tokens": 0.001614,
+     "input_tokens": 0.370426,
+     "requested_output_tokens": 0.273585,
+     "realized_output_tokens": 0.291286,
+     "matched": true
+    }
+   },
+   "23006": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "62e78c6f0e1785ab3931c53ec290a0ba90b15694f86832e7316a4aa1973a6286",
+     "requests": 187,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38593,
+     "tokenized_input": 11841,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.010033398725018431,
+      "last": 0.9971636352631692
+     }
+    },
+    "control": {
+     "trace_sha256": "d855c1eed266eb8c47df8d4456af82972352d844c20890cd7d9e4f6a561ec293",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38529,
+     "tokenized_input": 19201,
+     "max_context_tokens": 216,
+     "competitor_arrival_coverage": {
+      "first": 0.0022894871526417723,
+      "last": 0.9989294039661598
+     }
+    },
+    "budget": {
+     "requests": 0.380795,
+     "total_tokens": 0.001658,
+     "input_tokens": 0.383313,
+     "requested_output_tokens": 0.277512,
+     "realized_output_tokens": 0.297567,
+     "matched": true
+    }
+   },
+   "23007": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "fd85318655c3bb16facfe9bb1426dcf4af027907566f735b0b9a019628e8790f",
+     "requests": 165,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 36140,
+     "tokenized_input": 10796,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.0013036003646626083,
+      "last": 0.9914201405136592
+     }
+    },
+    "control": {
+     "trace_sha256": "3d3995edf945312833d74d5c200bf769d0658fec0116e358ab33a15350d401ab",
+     "requests": 280,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36076,
+     "tokenized_input": 18156,
+     "max_context_tokens": 207,
+     "competitor_arrival_coverage": {
+      "first": 0.00107081514946505,
+      "last": 0.9973777358827979
+     }
+    },
+    "budget": {
+     "requests": 0.410714,
+     "total_tokens": 0.001771,
+     "input_tokens": 0.405376,
+     "requested_output_tokens": 0.292929,
+     "realized_output_tokens": 0.310953,
+     "matched": true
+    }
+   },
+   "23008": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "b61b3bbbef8573c6583366fa581a50718ad3ba5c7c0521d572e39c059756dcb4",
+     "requests": 181,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38462,
+     "tokenized_input": 12094,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.008145126478517244,
+      "last": 0.9908557649621393
+     }
+    },
+    "control": {
+     "trace_sha256": "09a0959355de8c0e89a56f7250c4de05b262ece2afe3f28beb20b1464c06a420",
+     "requests": 296,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38398,
+     "tokenized_input": 19454,
+     "max_context_tokens": 214,
+     "competitor_arrival_coverage": {
+      "first": 0.004453941459654095,
+      "last": 0.9949620125255504
+     }
+    },
+    "budget": {
+     "requests": 0.388514,
+     "total_tokens": 0.001664,
+     "input_tokens": 0.378328,
+     "requested_output_tokens": 0.281553,
+     "realized_output_tokens": 0.300275,
+     "matched": true
+    }
+   },
+   "23009": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "3e080a9a425fd92f2ed17fafbe102b280c2da3ab58ae17f8ae989c40eba1bb00",
+     "requests": 180,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38160,
+     "tokenized_input": 11856,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.005252382664107241,
+      "last": 0.9902140251129035
+     }
+    },
+    "control": {
+     "trace_sha256": "10d94ff25762dbb3eff91336f61b311543aa1dd70e300caf40c993089f5f94e4",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38096,
+     "tokenized_input": 19216,
+     "max_context_tokens": 195,
+     "competitor_arrival_coverage": {
+      "first": 0.00011062693089802615,
+      "last": 0.9985342597715974
+     }
+    },
+    "budget": {
+     "requests": 0.389831,
+     "total_tokens": 0.001677,
+     "input_tokens": 0.383014,
+     "requested_output_tokens": 0.282238,
+     "realized_output_tokens": 0.298009,
+     "matched": true
+    }
+   }
+  },
+  "x2_g0m0_X2d_decode_vs_short_low_C32": {
+   "file": "experiments/x2_a2/g0m0/main/x2_g0m0_X2d_decode_vs_short_low_C32.yaml",
+   "seeds": [
+    23000,
+    23001,
+    23002,
+    23003,
+    23004,
+    23005,
+    23006,
+    23007,
+    23008,
+    23009
+   ],
+   "23000": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "2b6d83a84d4aa27d0d75764f7c97f392e2a0ead8be5a43700fc649e0f5e4cb58",
+     "requests": 185,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38752,
+     "tokenized_input": 12128,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.004148131035899644,
+      "last": 0.9987231614420794
+     }
+    },
+    "control": {
+     "trace_sha256": "fb2d05ab7bd34c5dd0823c8dd55713c834137c965a5dabefbb08da8a366a42ea",
+     "requests": 300,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38688,
+     "tokenized_input": 19488,
+     "max_context_tokens": 195,
+     "competitor_arrival_coverage": {
+      "first": 0.004014559768419517,
+      "last": 0.9959906824058504
+     }
+    },
+    "budget": {
+     "requests": 0.383333,
+     "total_tokens": 0.001652,
+     "input_tokens": 0.377668,
+     "requested_output_tokens": 0.278846,
+     "realized_output_tokens": 0.297507,
+     "matched": true
+    }
+   },
+   "23001": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "38ced748d42845053ef8893dbd9444ecf5f3a98260c185f30cbfc3222488a56f",
+     "requests": 199,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 40860,
+     "tokenized_input": 13340,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 8.484096730247711e-05,
+      "last": 0.999401492065562
+     }
+    },
+    "control": {
+     "trace_sha256": "a0a4888ae6c7fc1f0801656d329d5b2aed919be7bd874f071d55115e7c4e10cb",
+     "requests": 314,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40796,
+     "tokenized_input": 20700,
+     "max_context_tokens": 188,
+     "competitor_arrival_coverage": {
+      "first": 0.0030529668829697714,
+      "last": 0.9955827862515598
+     }
+    },
+    "budget": {
+     "requests": 0.366242,
+     "total_tokens": 0.001566,
+     "input_tokens": 0.355556,
+     "requested_output_tokens": 0.269767,
+     "realized_output_tokens": 0.288512,
+     "matched": true
+    }
+   },
+   "23002": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "175cfae190e7746b064040b076c0a841e8f1359a7f97ae8ddb0e9a2d2b210594",
+     "requests": 178,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 37539,
+     "tokenized_input": 11363,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.0041549752184165,
+      "last": 0.9931645622945633
+     }
+    },
+    "control": {
+     "trace_sha256": "d6fce9f49de198341bbb8e458abab33f3f50936031565a06ef9e8f002b8eec08",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37475,
+     "tokenized_input": 18723,
+     "max_context_tokens": 211,
+     "competitor_arrival_coverage": {
+      "first": 0.002396096669068071,
+      "last": 0.9952034451637758
+     }
+    },
+    "budget": {
+     "requests": 0.392491,
+     "total_tokens": 0.001705,
+     "input_tokens": 0.393099,
+     "requested_output_tokens": 0.283619,
+     "realized_output_tokens": 0.301887,
+     "matched": true
+    }
+   },
+   "23003": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "97b4852c08f501c5a6aa2058a88e521163dc4adda86e07a7ec54857aca0c72ed",
+     "requests": 183,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38700,
+     "tokenized_input": 12204,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.008162766258858024,
+      "last": 0.9916214388644324
+     }
+    },
+    "control": {
+     "trace_sha256": "eae4e20467166c2037b21d813ec8725dd10cf457144a19b511c525c110598cca",
+     "requests": 298,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38636,
+     "tokenized_input": 19564,
+     "max_context_tokens": 192,
+     "competitor_arrival_coverage": {
+      "first": 0.005117207387740389,
+      "last": 0.9987972342263169
+     }
+    },
+    "budget": {
+     "requests": 0.385906,
+     "total_tokens": 0.001654,
+     "input_tokens": 0.376201,
+     "requested_output_tokens": 0.280193,
+     "realized_output_tokens": 0.2985,
+     "matched": true
+    }
+   },
+   "23004": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "bdb26555b5cf360bed2812872d17cd51e39fdef54fdc76694b749b36dcd10812",
+     "requests": 178,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 37992,
+     "tokenized_input": 11816,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.011986553219809317,
+      "last": 0.9896924107090695
+     }
+    },
+    "control": {
+     "trace_sha256": "bcc6e74caa475ac15c7ad636cbf0f8e17a1119d5124f3f5e020f42fbeddb3ff6",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37928,
+     "tokenized_input": 19176,
+     "max_context_tokens": 181,
+     "competitor_arrival_coverage": {
+      "first": 0.003446499121422042,
+      "last": 0.9994897007828283
+     }
+    },
+    "budget": {
+     "requests": 0.392491,
+     "total_tokens": 0.001685,
+     "input_tokens": 0.383813,
+     "requested_output_tokens": 0.283619,
+     "realized_output_tokens": 0.300567,
+     "matched": true
+    }
+   },
+   "23005": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "03ee232fb7e3cd671e781b995c0910704d67b28bb9fae78ad92263216bf7bc05",
+     "requests": 193,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 39645,
+     "tokenized_input": 12509,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.00431058190482597,
+      "last": 0.9988629206120867
+     }
+    },
+    "control": {
+     "trace_sha256": "a1afc72fbd3a0a1f7c3976fcc57e342d69d387fe33cf10536c74794e1cc2983a",
+     "requests": 308,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 39581,
+     "tokenized_input": 19869,
+     "max_context_tokens": 221,
+     "competitor_arrival_coverage": {
+      "first": 0.00043516601216621087,
+      "last": 0.9960698732794679
+     }
+    },
+    "budget": {
+     "requests": 0.373377,
+     "total_tokens": 0.001614,
+     "input_tokens": 0.370426,
+     "requested_output_tokens": 0.273585,
+     "realized_output_tokens": 0.291286,
+     "matched": true
+    }
+   },
+   "23006": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "6f1a274f76936f1ec4b1c7fe496d06e27befd3156adcc5ed9616c1ee18f00419",
+     "requests": 187,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38593,
+     "tokenized_input": 11841,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.010033398725018431,
+      "last": 0.9971636352631692
+     }
+    },
+    "control": {
+     "trace_sha256": "3e27a3dd5c2b6ca2861a508f621bc47f4de52effe2a2490e854cdf2dd48ece6d",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38529,
+     "tokenized_input": 19201,
+     "max_context_tokens": 216,
+     "competitor_arrival_coverage": {
+      "first": 0.0022894871526417723,
+      "last": 0.9989294039661598
+     }
+    },
+    "budget": {
+     "requests": 0.380795,
+     "total_tokens": 0.001658,
+     "input_tokens": 0.383313,
+     "requested_output_tokens": 0.277512,
+     "realized_output_tokens": 0.297567,
+     "matched": true
+    }
+   },
+   "23007": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "6f68383a135cf69a8677b8abab23a4d01bfb4f9d0d72f78544947380e69b9901",
+     "requests": 165,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 36140,
+     "tokenized_input": 10796,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.0013036003646626083,
+      "last": 0.9914201405136592
+     }
+    },
+    "control": {
+     "trace_sha256": "2f824188ee5f83cb3d69eddc16cf91402666d559038a35b97a8d771887659a89",
+     "requests": 280,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36076,
+     "tokenized_input": 18156,
+     "max_context_tokens": 207,
+     "competitor_arrival_coverage": {
+      "first": 0.00107081514946505,
+      "last": 0.9973777358827979
+     }
+    },
+    "budget": {
+     "requests": 0.410714,
+     "total_tokens": 0.001771,
+     "input_tokens": 0.405376,
+     "requested_output_tokens": 0.292929,
+     "realized_output_tokens": 0.310953,
+     "matched": true
+    }
+   },
+   "23008": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "7768b9a8db844d7f27c2dcdf324d123a514080330ded7fa7f325d5eea9f55303",
+     "requests": 181,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38462,
+     "tokenized_input": 12094,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.008145126478517244,
+      "last": 0.9908557649621393
+     }
+    },
+    "control": {
+     "trace_sha256": "a1a05083644e2d560e0ad27e0ab0c73cfd5163763a2592dd0eb3cf339f625efa",
+     "requests": 296,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38398,
+     "tokenized_input": 19454,
+     "max_context_tokens": 214,
+     "competitor_arrival_coverage": {
+      "first": 0.004453941459654095,
+      "last": 0.9949620125255504
+     }
+    },
+    "budget": {
+     "requests": 0.388514,
+     "total_tokens": 0.001664,
+     "input_tokens": 0.378328,
+     "requested_output_tokens": 0.281553,
+     "realized_output_tokens": 0.300275,
+     "matched": true
+    }
+   },
+   "23009": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "6000e527cf03b9dd28d84531c68c5d99783e2707c3587b0101b5a66aa64a1fbe",
+     "requests": 180,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38160,
+     "tokenized_input": 11856,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.005252382664107241,
+      "last": 0.9902140251129035
+     }
+    },
+    "control": {
+     "trace_sha256": "cf4634a108fbe7abd9509846ca7a834426244d9639d512e6c02b4f8600d4d8f0",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38096,
+     "tokenized_input": 19216,
+     "max_context_tokens": 195,
+     "competitor_arrival_coverage": {
+      "first": 0.00011062693089802615,
+      "last": 0.9985342597715974
+     }
+    },
+    "budget": {
+     "requests": 0.389831,
+     "total_tokens": 0.001677,
+     "input_tokens": 0.383014,
+     "requested_output_tokens": 0.282238,
+     "realized_output_tokens": 0.298009,
+     "matched": true
+    }
+   }
+  },
+  "x2_g0m0_X2a_decode_vs_short_low_C8__r2": {
+   "file": "experiments/x2_a2/g0m0/main/reruns/x2_g0m0_X2a_decode_vs_short_low_C8__r2.yaml",
+   "seeds": [
+    23000,
+    23001,
+    23002,
+    23003,
+    23004,
+    23005,
+    23006,
+    23007,
+    23008,
+    23009,
+    23010,
+    23011,
+    23012,
+    23013,
+    23014,
+    23015,
+    23016,
+    23017,
+    23018,
+    23019,
+    23020,
+    23021,
+    23022,
+    23023
+   ],
+   "23000": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "51dca6ebbdd048c4f9299498e840256bab0fa1de3d1a1af422e3875f59e13a82",
+     "requests": 185,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38752,
+     "tokenized_input": 12128,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.004148131035899644,
+      "last": 0.9987231614420794
+     }
+    },
+    "control": {
+     "trace_sha256": "c43758d97090cef0ceebba3d0c5eab7d0478dbdd48f61c01c9e7a7c823b495bb",
+     "requests": 300,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38688,
+     "tokenized_input": 19488,
+     "max_context_tokens": 195,
+     "competitor_arrival_coverage": {
+      "first": 0.004014559768419517,
+      "last": 0.9959906824058504
+     }
+    },
+    "budget": {
+     "requests": 0.383333,
+     "total_tokens": 0.001652,
+     "input_tokens": 0.377668,
+     "requested_output_tokens": 0.278846,
+     "realized_output_tokens": 0.297507,
+     "matched": true
+    }
+   },
+   "23001": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "017eb965a06df9f1da389808bc8fb38afa2a12975a64fe97f3be2a02944d291c",
+     "requests": 199,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 40860,
+     "tokenized_input": 13340,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 8.484096730247711e-05,
+      "last": 0.999401492065562
+     }
+    },
+    "control": {
+     "trace_sha256": "a16589c4950769ec6134b83c472e9a535cf2aa5d945ed43dea7e7bce8f9b96b8",
+     "requests": 314,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40796,
+     "tokenized_input": 20700,
+     "max_context_tokens": 188,
+     "competitor_arrival_coverage": {
+      "first": 0.0030529668829697714,
+      "last": 0.9955827862515598
+     }
+    },
+    "budget": {
+     "requests": 0.366242,
+     "total_tokens": 0.001566,
+     "input_tokens": 0.355556,
+     "requested_output_tokens": 0.269767,
+     "realized_output_tokens": 0.288512,
+     "matched": true
+    }
+   },
+   "23002": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "88b895b0850814b0707dfdb223102908b602c022e3b80d1fac6f1094537c23d6",
+     "requests": 178,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 37539,
+     "tokenized_input": 11363,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.0041549752184165,
+      "last": 0.9931645622945633
+     }
+    },
+    "control": {
+     "trace_sha256": "44ac48c46bdc4dd13767201a9b3e05902a69032133f92558ea1f9f575a1a7dcb",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37475,
+     "tokenized_input": 18723,
+     "max_context_tokens": 211,
+     "competitor_arrival_coverage": {
+      "first": 0.002396096669068071,
+      "last": 0.9952034451637758
+     }
+    },
+    "budget": {
+     "requests": 0.392491,
+     "total_tokens": 0.001705,
+     "input_tokens": 0.393099,
+     "requested_output_tokens": 0.283619,
+     "realized_output_tokens": 0.301887,
+     "matched": true
+    }
+   },
+   "23003": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "a63b49bfa553b7991f5393b34ea7253a62ddde5ac4d6c09f07798905701e79a2",
+     "requests": 183,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38700,
+     "tokenized_input": 12204,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.008162766258858024,
+      "last": 0.9916214388644324
+     }
+    },
+    "control": {
+     "trace_sha256": "5a032c98e10233269658ad87a744d13e998b993723adbd1941bdc7322391c1a3",
+     "requests": 298,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38636,
+     "tokenized_input": 19564,
+     "max_context_tokens": 192,
+     "competitor_arrival_coverage": {
+      "first": 0.005117207387740389,
+      "last": 0.9987972342263169
+     }
+    },
+    "budget": {
+     "requests": 0.385906,
+     "total_tokens": 0.001654,
+     "input_tokens": 0.376201,
+     "requested_output_tokens": 0.280193,
+     "realized_output_tokens": 0.2985,
+     "matched": true
+    }
+   },
+   "23004": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "bd77195fe39035935d075ce32fef31f075f8b925aba5ca52c79c87d611ebe0e8",
+     "requests": 178,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 37992,
+     "tokenized_input": 11816,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.011986553219809317,
+      "last": 0.9896924107090695
+     }
+    },
+    "control": {
+     "trace_sha256": "296946bafafd7df3e59f5a56cda6ddd2ac3354e9bd7851d302f8957ec497eb8f",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37928,
+     "tokenized_input": 19176,
+     "max_context_tokens": 181,
+     "competitor_arrival_coverage": {
+      "first": 0.003446499121422042,
+      "last": 0.9994897007828283
+     }
+    },
+    "budget": {
+     "requests": 0.392491,
+     "total_tokens": 0.001685,
+     "input_tokens": 0.383813,
+     "requested_output_tokens": 0.283619,
+     "realized_output_tokens": 0.300567,
+     "matched": true
+    }
+   },
+   "23005": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "60b9c0264ccdc2eaaa7515090440e7c8740593efc5d2cf7686caebf5ac384cc9",
+     "requests": 193,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 39645,
+     "tokenized_input": 12509,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.00431058190482597,
+      "last": 0.9988629206120867
+     }
+    },
+    "control": {
+     "trace_sha256": "aaf85d02fe55a7feffba6cabe7b3607c2be0e7afbb766ded2bb257501facd080",
+     "requests": 308,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 39581,
+     "tokenized_input": 19869,
+     "max_context_tokens": 221,
+     "competitor_arrival_coverage": {
+      "first": 0.00043516601216621087,
+      "last": 0.9960698732794679
+     }
+    },
+    "budget": {
+     "requests": 0.373377,
+     "total_tokens": 0.001614,
+     "input_tokens": 0.370426,
+     "requested_output_tokens": 0.273585,
+     "realized_output_tokens": 0.291286,
+     "matched": true
+    }
+   },
+   "23006": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "04b3832f83efa7e502520857ee4e25d2f6878985505eb07fa9f2119e6369bf18",
+     "requests": 187,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38593,
+     "tokenized_input": 11841,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.010033398725018431,
+      "last": 0.9971636352631692
+     }
+    },
+    "control": {
+     "trace_sha256": "92d3c39a0b722f58d5967620cb4309cb6b850ed9f7131aba27f7d52d14de389a",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38529,
+     "tokenized_input": 19201,
+     "max_context_tokens": 216,
+     "competitor_arrival_coverage": {
+      "first": 0.0022894871526417723,
+      "last": 0.9989294039661598
+     }
+    },
+    "budget": {
+     "requests": 0.380795,
+     "total_tokens": 0.001658,
+     "input_tokens": 0.383313,
+     "requested_output_tokens": 0.277512,
+     "realized_output_tokens": 0.297567,
+     "matched": true
+    }
+   },
+   "23007": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "c49c122cb7dbc70726dbbd4cbf38115a121bd5f31ff3de8971582417e6fcce66",
+     "requests": 165,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 36140,
+     "tokenized_input": 10796,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.0013036003646626083,
+      "last": 0.9914201405136592
+     }
+    },
+    "control": {
+     "trace_sha256": "52093f23ae72a0b4a15b09b2dc542ee5262a7a44218789acbc6921ccbd7fa135",
+     "requests": 280,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36076,
+     "tokenized_input": 18156,
+     "max_context_tokens": 207,
+     "competitor_arrival_coverage": {
+      "first": 0.00107081514946505,
+      "last": 0.9973777358827979
+     }
+    },
+    "budget": {
+     "requests": 0.410714,
+     "total_tokens": 0.001771,
+     "input_tokens": 0.405376,
+     "requested_output_tokens": 0.292929,
+     "realized_output_tokens": 0.310953,
+     "matched": true
+    }
+   },
+   "23008": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "044370f1e2553a6aa8c33b0d3ed50dedd366a84f550fa3e50313349e9b196267",
+     "requests": 181,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38462,
+     "tokenized_input": 12094,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.008145126478517244,
+      "last": 0.9908557649621393
+     }
+    },
+    "control": {
+     "trace_sha256": "4d8320d2192fe4e74d3fd55dc26306ad65a2471d482b1a6d4b8c3219bb2f211f",
+     "requests": 296,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38398,
+     "tokenized_input": 19454,
+     "max_context_tokens": 214,
+     "competitor_arrival_coverage": {
+      "first": 0.004453941459654095,
+      "last": 0.9949620125255504
+     }
+    },
+    "budget": {
+     "requests": 0.388514,
+     "total_tokens": 0.001664,
+     "input_tokens": 0.378328,
+     "requested_output_tokens": 0.281553,
+     "realized_output_tokens": 0.300275,
+     "matched": true
+    }
+   },
+   "23009": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "e258f9bff98c09fc1b0a2d1d9c3a7b49bbd8ee45d225a6bc970b6f95a82bffdf",
+     "requests": 180,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38160,
+     "tokenized_input": 11856,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.005252382664107241,
+      "last": 0.9902140251129035
+     }
+    },
+    "control": {
+     "trace_sha256": "734a51c4d4054a9e5c5c70c7dee853e8b64a9367519bc0c7e72887778ca409fd",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38096,
+     "tokenized_input": 19216,
+     "max_context_tokens": 195,
+     "competitor_arrival_coverage": {
+      "first": 0.00011062693089802615,
+      "last": 0.9985342597715974
+     }
+    },
+    "budget": {
+     "requests": 0.389831,
+     "total_tokens": 0.001677,
+     "input_tokens": 0.383014,
+     "requested_output_tokens": 0.282238,
+     "realized_output_tokens": 0.298009,
+     "matched": true
+    }
+   },
+   "23010": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "460ebd316fd588102a82a9c38fe73b348920259b9d1f67f10820f429fdd5e347",
+     "requests": 187,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38923,
+     "tokenized_input": 12171,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.00023363118515280185,
+      "last": 0.9964922599719387
+     }
+    },
+    "control": {
+     "trace_sha256": "2b0b5fe0a2dd27509be237a1863a50ba202ece58b1c738e6fc299f93682bf6ac",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38859,
+     "tokenized_input": 19531,
+     "max_context_tokens": 204,
+     "competitor_arrival_coverage": {
+      "first": 0.0029088105938853055,
+      "last": 0.9994461036211901
+     }
+    },
+    "budget": {
+     "requests": 0.380795,
+     "total_tokens": 0.001644,
+     "input_tokens": 0.376837,
+     "requested_output_tokens": 0.277512,
+     "realized_output_tokens": 0.297842,
+     "matched": true
+    }
+   },
+   "23011": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "a0dbcdb49be2035310cdbe2dddb4f164a35c54cb8ea54a7ee9c94c8b31db06b7",
+     "requests": 180,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38047,
+     "tokenized_input": 11743,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.0035418264966219043,
+      "last": 0.9919986792858992
+     }
+    },
+    "control": {
+     "trace_sha256": "65c685e60200f9cce8c0038395247cb9298abccbdf538f1c00f7a6cd17fca91a",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37983,
+     "tokenized_input": 19103,
+     "max_context_tokens": 207,
+     "competitor_arrival_coverage": {
+      "first": 0.004312525734309435,
+      "last": 0.996425903630995
+     }
+    },
+    "budget": {
+     "requests": 0.389831,
+     "total_tokens": 0.001682,
+     "input_tokens": 0.38528,
+     "requested_output_tokens": 0.282238,
+     "realized_output_tokens": 0.300701,
+     "matched": true
+    }
+   },
+   "23012": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "9b24af5a1a30925614be7daa60c30cb84e352a7dca8c7958bd6977d4dfb8fe92",
+     "requests": 186,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38750,
+     "tokenized_input": 12062,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.0012007392325835554,
+      "last": 0.9907866698365364
+     }
+    },
+    "control": {
+     "trace_sha256": "cd2478fb2bde6eb38e7c43e126f8d252e54419192b00dc4106102e662b212256",
+     "requests": 301,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38686,
+     "tokenized_input": 19422,
+     "max_context_tokens": 226,
+     "competitor_arrival_coverage": {
+      "first": 0.002925163143938532,
+      "last": 0.996944502181216
+     }
+    },
+    "budget": {
+     "requests": 0.38206,
+     "total_tokens": 0.001652,
+     "input_tokens": 0.378952,
+     "requested_output_tokens": 0.278177,
+     "realized_output_tokens": 0.299754,
+     "matched": true
+    }
+   },
+   "23013": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "51e62866d452f879465a0321a141bd33fe5adc264fbf4f62330ce85d9ce96d6e",
+     "requests": 209,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 41722,
+     "tokenized_input": 13562,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.01043382562946234,
+      "last": 0.9917550785355456
+     }
+    },
+    "control": {
+     "trace_sha256": "c8465af159a405be51e223a4c43495bbd6bfca8e979589ff04216c12a1d98f2a",
+     "requests": 324,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 41658,
+     "tokenized_input": 20922,
+     "max_context_tokens": 213,
+     "competitor_arrival_coverage": {
+      "first": 0.0014616504893636185,
+      "last": 0.9972789477455577
+     }
+    },
+    "budget": {
+     "requests": 0.354938,
+     "total_tokens": 0.001534,
+     "input_tokens": 0.351783,
+     "requested_output_tokens": 0.263636,
+     "realized_output_tokens": 0.284074,
+     "matched": true
+    }
+   },
+   "23014": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "0fc3bc3869841a5b8a517ac592f96e890a1ea2526f26a732aec5a8c906003f0c",
+     "requests": 197,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 40311,
+     "tokenized_input": 12919,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.011520193954442141,
+      "last": 0.991819360410942
+     }
+    },
+    "control": {
+     "trace_sha256": "ae9b1410a87ecf2993e1f200f4c146f936df7483e607e49243e1e1d8a436d678",
+     "requests": 312,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40247,
+     "tokenized_input": 20279,
+     "max_context_tokens": 215,
+     "competitor_arrival_coverage": {
+      "first": 0.004683454946846686,
+      "last": 0.9964508498834642
+     }
+    },
+    "budget": {
+     "requests": 0.36859,
+     "total_tokens": 0.001588,
+     "input_tokens": 0.362937,
+     "requested_output_tokens": 0.271028,
+     "realized_output_tokens": 0.289898,
+     "matched": true
+    }
+   },
+   "23015": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "0eadb9e5be19b153c813910f470f3611c8d8b2364ae633c977a101325df2a967",
+     "requests": 172,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 37032,
+     "tokenized_input": 11240,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.0006629002277611867,
+      "last": 0.9945810617083359
+     }
+    },
+    "control": {
+     "trace_sha256": "b1e731cb1c6983f4580e8997004acfaa7e25b0151e502c1ebc9ffdbb8ac67d3a",
+     "requests": 287,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36968,
+     "tokenized_input": 18600,
+     "max_context_tokens": 189,
+     "competitor_arrival_coverage": {
+      "first": 0.0014087371356130256,
+      "last": 0.9959551960979963
+     }
+    },
+    "budget": {
+     "requests": 0.400697,
+     "total_tokens": 0.001728,
+     "input_tokens": 0.395699,
+     "requested_output_tokens": 0.287841,
+     "realized_output_tokens": 0.3041,
+     "matched": true
+    }
+   },
+   "23016": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "b05d07ead51ddb826cba50e2e750a37567895e0365753d4383fcaee85b8c6c27",
+     "requests": 187,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 39045,
+     "tokenized_input": 12293,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.0030877102570728283,
+      "last": 0.991792825212242
+     }
+    },
+    "control": {
+     "trace_sha256": "b24f411a126768131d3c4351455f5b8f2cf2882960955495f007e90a58917d12",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38981,
+     "tokenized_input": 19653,
+     "max_context_tokens": 177,
+     "competitor_arrival_coverage": {
+      "first": 0.004572448197970047,
+      "last": 0.9965893047049411
+     }
+    },
+    "budget": {
+     "requests": 0.380795,
+     "total_tokens": 0.001639,
+     "input_tokens": 0.374498,
+     "requested_output_tokens": 0.277512,
+     "realized_output_tokens": 0.298248,
+     "matched": true
+    }
+   },
+   "23017": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "37332228ab601cb748ca558d0c61f9c407fd90bd6d744da0e7281cec43395769",
+     "requests": 170,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 36558,
+     "tokenized_input": 10894,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.011519381685834412,
+      "last": 0.998315145349959
+     }
+    },
+    "control": {
+     "trace_sha256": "7e97407a52db9f36fd9f77dc1aab1613348bf9924389fa98c9e00c8d53112d3c",
+     "requests": 285,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36494,
+     "tokenized_input": 18254,
+     "max_context_tokens": 190,
+     "competitor_arrival_coverage": {
+      "first": 0.0011816913150020612,
+      "last": 0.9965093622678521
+     }
+    },
+    "budget": {
+     "requests": 0.403509,
+     "total_tokens": 0.001751,
+     "input_tokens": 0.403199,
+     "requested_output_tokens": 0.289277,
+     "realized_output_tokens": 0.306713,
+     "matched": true
+    }
+   },
+   "23018": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "c035df43351f7899d0a972b17add39991de6f73df1b53140e3da3bbab75bca52",
+     "requests": 180,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38222,
+     "tokenized_input": 11918,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.004080536556267458,
+      "last": 0.9935101802793971
+     }
+    },
+    "control": {
+     "trace_sha256": "1babcddd7d430a26c51b714abf1403df97a153456f052f37e3cc1c5f6b639cb7",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38158,
+     "tokenized_input": 19278,
+     "max_context_tokens": 201,
+     "competitor_arrival_coverage": {
+      "first": 0.004466898055293955,
+      "last": 0.9979305325703162
+     }
+    },
+    "budget": {
+     "requests": 0.389831,
+     "total_tokens": 0.001674,
+     "input_tokens": 0.381782,
+     "requested_output_tokens": 0.282238,
+     "realized_output_tokens": 0.300299,
+     "matched": true
+    }
+   },
+   "23019": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "198f8049202dd6646df6bf80213f61e9f583e096ba7c8d083861a7e7c6c0bf2c",
+     "requests": 178,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 37491,
+     "tokenized_input": 11315,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.008563607744310699,
+      "last": 0.9953202518357199
+     }
+    },
+    "control": {
+     "trace_sha256": "ab4978bd95ef617cff0fbccc8f1b314860bba76ab46cafdfe4d0e5830cc9fd93",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37427,
+     "tokenized_input": 18675,
+     "max_context_tokens": 170,
+     "competitor_arrival_coverage": {
+      "first": 0.003642556391596811,
+      "last": 0.9988213655948108
+     }
+    },
+    "budget": {
+     "requests": 0.392491,
+     "total_tokens": 0.001707,
+     "input_tokens": 0.39411,
+     "requested_output_tokens": 0.283619,
+     "realized_output_tokens": 0.302145,
+     "matched": true
+    }
+   },
+   "23020": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "e5d039f8027b0324cb994b71456ff9f246c40cc3933f7ec3f695b17639559351",
+     "requests": 189,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 39814,
+     "tokenized_input": 12934,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.003813738152035752,
+      "last": 0.9971105914820723
+     }
+    },
+    "control": {
+     "trace_sha256": "ed7d51a90846ac7174137e9d48e6061d55e08b38e24ab954b2c4f6350c04b86a",
+     "requests": 304,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 39750,
+     "tokenized_input": 20294,
+     "max_context_tokens": 201,
+     "competitor_arrival_coverage": {
+      "first": 0.005192459713102321,
+      "last": 0.9962970710930864
+     }
+    },
+    "budget": {
+     "requests": 0.378289,
+     "total_tokens": 0.001607,
+     "input_tokens": 0.362669,
+     "requested_output_tokens": 0.27619,
+     "realized_output_tokens": 0.294486,
+     "matched": true
+    }
+   },
+   "23021": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "43d3b51ac25cc911402b03765b1f9323315fa4a0ee209c2e3755e94748366448",
+     "requests": 196,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 40325,
+     "tokenized_input": 12997,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.00510708818771602,
+      "last": 0.9911576927088177
+     }
+    },
+    "control": {
+     "trace_sha256": "41b0ec04d19a3ca18907d00b0e257e0d9a770109c5feff84e0a1b385dfbca93c",
+     "requests": 311,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40261,
+     "tokenized_input": 20357,
+     "max_context_tokens": 209,
+     "competitor_arrival_coverage": {
+      "first": 0.004152342814522908,
+      "last": 0.9947969233514463
+     }
+    },
+    "budget": {
+     "requests": 0.369775,
+     "total_tokens": 0.001587,
+     "input_tokens": 0.361546,
+     "requested_output_tokens": 0.271663,
+     "realized_output_tokens": 0.289808,
+     "matched": true
+    }
+   },
+   "23022": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "aae98f394fff0e315885035b109bdbf15073d74444e124d2160fe712c89b043f",
+     "requests": 183,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38451,
+     "tokenized_input": 11955,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.011359390919478832,
+      "last": 0.9901419014131133
+     }
+    },
+    "control": {
+     "trace_sha256": "0b4beb293d96d1681a546840b1dc35b15b75bc71f010e0d26b22be731ffa2632",
+     "requests": 298,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38387,
+     "tokenized_input": 19315,
+     "max_context_tokens": 198,
+     "competitor_arrival_coverage": {
+      "first": 0.0006640238835910068,
+      "last": 0.9969222022614054
+     }
+    },
+    "budget": {
+     "requests": 0.385906,
+     "total_tokens": 0.001664,
+     "input_tokens": 0.381051,
+     "requested_output_tokens": 0.280193,
+     "realized_output_tokens": 0.298548,
+     "matched": true
+    }
+   },
+   "23023": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "87ba6aef4b469a4aac3b44aa6cebc851baef7f001349d7074c1f7370fcd5cdfe",
+     "requests": 205,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 41202,
+     "tokenized_input": 13298,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.009066936211815941,
+      "last": 0.9977962718597302
+     }
+    },
+    "control": {
+     "trace_sha256": "79b281a5ffe8774643f96085f4cdc474eb2f4eb365c8526b7de0c0d58dc3cea8",
+     "requests": 320,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 41138,
+     "tokenized_input": 20658,
+     "max_context_tokens": 186,
+     "competitor_arrival_coverage": {
+      "first": 0.004191131492710606,
+      "last": 0.9962838566482627
+     }
+    },
+    "budget": {
+     "requests": 0.359375,
+     "total_tokens": 0.001553,
+     "input_tokens": 0.356278,
+     "requested_output_tokens": 0.266055,
+     "realized_output_tokens": 0.286608,
+     "matched": true
+    }
+   }
+  },
+  "x2_g0m0_X2b_aa_ind_low_C8__r2": {
+   "file": "experiments/x2_a2/g0m0/main/reruns/x2_g0m0_X2b_aa_ind_low_C8__r2.yaml",
+   "seeds": [
+    23000,
+    23001,
+    23002,
+    23003,
+    23004,
+    23005,
+    23006,
+    23007,
+    23008,
+    23009,
+    23010,
+    23011,
+    23012,
+    23013,
+    23014,
+    23015,
+    23016,
+    23017,
+    23018,
+    23019,
+    23020,
+    23021,
+    23022,
+    23023
+   ],
+   "23000": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "dd20f9425e363be7d9bab2e7f0662942d3e97dc61f5a3b3346443fa7d3acc507",
+     "requests": 300,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38688,
+     "tokenized_input": 19488,
+     "max_context_tokens": 195,
+     "competitor_arrival_coverage": {
+      "first": 0.0016635733841889194,
+      "last": 0.994825902438739
+     }
+    },
+    "control": {
+     "trace_sha256": "17748f2b5d40a9fc139c4b4c16a91c0a25baab4feebdb93a24e7c32be99bc2ff",
+     "requests": 300,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38688,
+     "tokenized_input": 19488,
+     "max_context_tokens": 195,
+     "competitor_arrival_coverage": {
+      "first": 0.0051437471404507905,
+      "last": 0.9998834385360751
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23001": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "220a3ea4aa9e4cdbea162f32effe9d0d98dd837816e43a9265246fa2b58dbdfb",
+     "requests": 314,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40796,
+     "tokenized_input": 20700,
+     "max_context_tokens": 188,
+     "competitor_arrival_coverage": {
+      "first": 3.402476292859759e-05,
+      "last": 0.9977766411372083
+     }
+    },
+    "control": {
+     "trace_sha256": "d1fc18b25b407a56a519a1ac40fb0f4682527b6226a973c28d10a4f2fd5d4b9f",
+     "requests": 314,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40796,
+     "tokenized_input": 20700,
+     "max_context_tokens": 188,
+     "competitor_arrival_coverage": {
+      "first": 0.00021210679909787304,
+      "last": 0.9986430557716587
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23002": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "1bc0ddbf1b09b0533c92736d91725ae2523f63178a278aae2c5cecaf68afc420",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37475,
+     "tokenized_input": 18723,
+     "max_context_tokens": 211,
+     "competitor_arrival_coverage": {
+      "first": 0.0016663181865524505,
+      "last": 0.9980772501066184
+     }
+    },
+    "control": {
+     "trace_sha256": "cafa3de059ad451a83aae90bb56612cb61bb25f65bc8a24093be32fa9f8f458f",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37475,
+     "tokenized_input": 18723,
+     "max_context_tokens": 211,
+     "competitor_arrival_coverage": {
+      "first": 0.0015111276159491271,
+      "last": 0.9955831858418844
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23003": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "5b566ed371e82a4f6602696d052014205b40114241aa503e2642763ac6875cc6",
+     "requests": 298,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38636,
+     "tokenized_input": 19564,
+     "max_context_tokens": 192,
+     "competitor_arrival_coverage": {
+      "first": 0.003273609385062853,
+      "last": 0.9999430807465719
+     }
+    },
+    "control": {
+     "trace_sha256": "ccf0b526a1681e4634df21746f280c1f05bcde869f6e8f38b6566ef62184f27c",
+     "requests": 298,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38636,
+     "tokenized_input": 19564,
+     "max_context_tokens": 192,
+     "competitor_arrival_coverage": {
+      "first": 0.004696494916267681,
+      "last": 0.9964499801610637
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23004": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "13fd53529b9cbd57158557ec1fcf457c752a8dd95c2a88fd4fe8001b4648ffe4",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37928,
+     "tokenized_input": 19176,
+     "max_context_tokens": 181,
+     "competitor_arrival_coverage": {
+      "first": 0.004807107280861029,
+      "last": 0.9992448426456401
+     }
+    },
+    "control": {
+     "trace_sha256": "86cfa9c560b986c4b1d6943490efa2445902cdb88a123a4822fa3e630f099fee",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37928,
+     "tokenized_input": 19176,
+     "max_context_tokens": 181,
+     "competitor_arrival_coverage": {
+      "first": 0.0012248786190665075,
+      "last": 0.9998031351693842
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23005": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "436298f150183a12526760da36dd3c602511814ae428937f4823a3ea67e63891",
+     "requests": 308,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 39581,
+     "tokenized_input": 19869,
+     "max_context_tokens": 221,
+     "competitor_arrival_coverage": {
+      "first": 0.0017287229514145815,
+      "last": 0.9981239562907369
+     }
+    },
+    "control": {
+     "trace_sha256": "12225d991b324ccde1343f117199214ac86b6294bc5d8aa0d80bfe8e8d209518",
+     "requests": 308,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 39581,
+     "tokenized_input": 19869,
+     "max_context_tokens": 221,
+     "competitor_arrival_coverage": {
+      "first": 0.0009080968915679485,
+      "last": 0.9961400874175899
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23006": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "4dc18d12025d0efe3aa254253db254a3088186f47f1a63dbdc0f0f053bafb6b8",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38529,
+     "tokenized_input": 19201,
+     "max_context_tokens": 216,
+     "competitor_arrival_coverage": {
+      "first": 0.0040238109470126,
+      "last": 0.9966425547190058
+     }
+    },
+    "control": {
+     "trace_sha256": "153ce3c479497f8e0b816128d20aafd75377b5c71d1a6035b1a6e8b1e12d85c0",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38529,
+     "tokenized_input": 19201,
+     "max_context_tokens": 216,
+     "competitor_arrival_coverage": {
+      "first": 0.000850388686292816,
+      "last": 0.9957709860373051
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23007": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "54ae898d612fbea55b5c0a3b13ef523e992e8c88b9adcd217b4cb28991d1c6af",
+     "requests": 280,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36076,
+     "tokenized_input": 18156,
+     "max_context_tokens": 207,
+     "competitor_arrival_coverage": {
+      "first": 0.0005227980629115668,
+      "last": 0.9953271257680264
+     }
+    },
+    "control": {
+     "trace_sha256": "3c23247c5c3a44e110101b750e7495eeb92660859f5836ce7a32519f86fd5a14",
+     "requests": 280,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36076,
+     "tokenized_input": 18156,
+     "max_context_tokens": 207,
+     "competitor_arrival_coverage": {
+      "first": 0.0027225278281722406,
+      "last": 0.9974952320200099
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23008": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "ebd243303d277c9599c410c27834a2b5a6f2688ad76622b20b1605b09b8b1624",
+     "requests": 296,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38398,
+     "tokenized_input": 19454,
+     "max_context_tokens": 214,
+     "competitor_arrival_coverage": {
+      "first": 0.003266535098155353,
+      "last": 0.9975144867711982
+     }
+    },
+    "control": {
+     "trace_sha256": "e5ac1cde813aabb314d64aef9f970539df978a6668f30a1217f4e2f14686e186",
+     "requests": 296,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38398,
+     "tokenized_input": 19454,
+     "max_context_tokens": 214,
+     "competitor_arrival_coverage": {
+      "first": 0.00200063126880238,
+      "last": 0.9977673778078633
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23009": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "e7c6881bcfe9b07f69ca7a578727fecc531f73bff7311e83c9a368f5e2553206",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38096,
+     "tokenized_input": 19216,
+     "max_context_tokens": 195,
+     "competitor_arrival_coverage": {
+      "first": 0.0021064242975846748,
+      "last": 0.9970383966893279
+     }
+    },
+    "control": {
+     "trace_sha256": "1680d5881ec6d7de1572b32a23d616ffbfe5603f0b43ace29cf689fa4aa9c920",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38096,
+     "tokenized_input": 19216,
+     "max_context_tokens": 195,
+     "competitor_arrival_coverage": {
+      "first": 0.0009289935480156752,
+      "last": 0.9958725437974223
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23010": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "c25178f4fa80c40326593de8dc7a95ac97896964e06326cb5982e16886eff58d",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38859,
+     "tokenized_input": 19531,
+     "max_context_tokens": 204,
+     "competitor_arrival_coverage": {
+      "first": 9.369583987898823e-05,
+      "last": 0.9957818318872038
+     }
+    },
+    "control": {
+     "trace_sha256": "85f74f0bdf40e25fd71bba9f17188cc7c64f6843e8f3507179a19f28f28ace7c",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38859,
+     "tokenized_input": 19531,
+     "max_context_tokens": 204,
+     "competitor_arrival_coverage": {
+      "first": 0.0028991379022337994,
+      "last": 0.9963408509124155
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23011": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "541a6b1f1087d04f4d4d29638275bf42438bd9157bf1afcb072c43d6ff8ee123",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37983,
+     "tokenized_input": 19103,
+     "max_context_tokens": 207,
+     "competitor_arrival_coverage": {
+      "first": 0.0014204200012494094,
+      "last": 0.996554774327525
+     }
+    },
+    "control": {
+     "trace_sha256": "52b8a57fa7bacb59e8e5d4cf3e5ee90ef134741846dd4f7139aacef1073c0294",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37983,
+     "tokenized_input": 19103,
+     "max_context_tokens": 207,
+     "competitor_arrival_coverage": {
+      "first": 0.002401769113970008,
+      "last": 0.9970476029692205
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23012": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "4e9dbbc79b8522f6883122c5d8b6024d106e2817d45dccde0557f318a2a9e142",
+     "requests": 301,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38686,
+     "tokenized_input": 19422,
+     "max_context_tokens": 226,
+     "competitor_arrival_coverage": {
+      "first": 0.00048154646306736333,
+      "last": 0.9972010214569231
+     }
+    },
+    "control": {
+     "trace_sha256": "25c2ba30deb91ebc4d2f21b0af85d62735bcfaff7a151ad09b6cc77670f21798",
+     "requests": 301,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38686,
+     "tokenized_input": 19422,
+     "max_context_tokens": 226,
+     "competitor_arrival_coverage": {
+      "first": 0.000832920626188348,
+      "last": 0.999303492323753
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23013": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "3019fde80c78cc16c10f99a07a37bc05f871cd32cefe2bff5a29022385fd5abd",
+     "requests": 324,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 41658,
+     "tokenized_input": 20922,
+     "max_context_tokens": 213,
+     "competitor_arrival_coverage": {
+      "first": 0.004184398820148959,
+      "last": 0.9981982135277326
+     }
+    },
+    "control": {
+     "trace_sha256": "47c78ba34f4572a0eeae4b3d776b0e80e2c8465ac6fa7c95c0cb68b268e2b1b3",
+     "requests": 324,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 41658,
+     "tokenized_input": 20922,
+     "max_context_tokens": 213,
+     "competitor_arrival_coverage": {
+      "first": 0.0029205098370523185,
+      "last": 0.99735235039268
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23014": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "23f01e4a9c865a0d5eba4a31ff9306d09ab746b33181f4eec044c1188e4ff2f1",
+     "requests": 312,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40247,
+     "tokenized_input": 20279,
+     "max_context_tokens": 215,
+     "competitor_arrival_coverage": {
+      "first": 0.004620077783812734,
+      "last": 0.9966033836764114
+     }
+    },
+    "control": {
+     "trace_sha256": "53c45511c5951a5744a32f527872baf75ce6678ff5ee8ed8dec0ae7df69cef5f",
+     "requests": 312,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40247,
+     "tokenized_input": 20279,
+     "max_context_tokens": 215,
+     "competitor_arrival_coverage": {
+      "first": 0.004996646041940141,
+      "last": 0.9971505772402174
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23015": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "22ab8819f4714a88fe86dbb4130465c51000aa7f834c9d17fd60b359d51f8919",
+     "requests": 287,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36968,
+     "tokenized_input": 18600,
+     "max_context_tokens": 189,
+     "competitor_arrival_coverage": {
+      "first": 0.00026585061217505927,
+      "last": 0.9948773404070915
+     }
+    },
+    "control": {
+     "trace_sha256": "46e926afc5ec24be5378e1d0a5a9d51bb735fd2e7684e49d2562f68a504a7ca2",
+     "requests": 287,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36968,
+     "tokenized_input": 18600,
+     "max_context_tokens": 189,
+     "competitor_arrival_coverage": {
+      "first": 0.004301426608203875,
+      "last": 0.9991670940105907
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23016": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "1fcfbc5338b4c23319b0908e942a6a6f5b5882401459b18aa7a0864770c95ad2",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38981,
+     "tokenized_input": 19653,
+     "max_context_tokens": 177,
+     "competitor_arrival_coverage": {
+      "first": 0.0012383004676802488,
+      "last": 0.9996815679814847
+     }
+    },
+    "control": {
+     "trace_sha256": "25cbe043530813d38d585a1f9c3c3c146678af062c7c70725fd29d08bb4afcb1",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38981,
+     "tokenized_input": 19653,
+     "max_context_tokens": 177,
+     "competitor_arrival_coverage": {
+      "first": 0.0016969784574643054,
+      "last": 0.9952315452106624
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23017": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "53dda4ab60378f479b516271da7d8aa4278426dba03e4af1a8f88be5888167b6",
+     "requests": 285,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36494,
+     "tokenized_input": 18254,
+     "max_context_tokens": 190,
+     "competitor_arrival_coverage": {
+      "first": 0.0046197520302565095,
+      "last": 0.997037110511694
+     }
+    },
+    "control": {
+     "trace_sha256": "dfbdcfefe4124fa5a9af906a09d172bd425f3e361c663d551d3bda6a81ea5e05",
+     "requests": 285,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36494,
+     "tokenized_input": 18254,
+     "max_context_tokens": 190,
+     "competitor_arrival_coverage": {
+      "first": 0.0031651277376713214,
+      "last": 0.9992330749496556
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23018": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "ff672144dca0bfed7fd885cf5cceb159ed1de071b934edc853b890b42ba05b14",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38158,
+     "tokenized_input": 19278,
+     "max_context_tokens": 201,
+     "competitor_arrival_coverage": {
+      "first": 0.001636465181419762,
+      "last": 0.9964880217003528
+     }
+    },
+    "control": {
+     "trace_sha256": "c5858ae33202547a640bd5c64dee946fd07d5042399454841ef317fabfb9e355",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38158,
+     "tokenized_input": 19278,
+     "max_context_tokens": 201,
+     "competitor_arrival_coverage": {
+      "first": 0.002834597082706375,
+      "last": 0.9966153218219963
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23019": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "a62a415110689654392c468c1ea489d2d2d7bbc3d51bdb9c6e0dea4500925d8b",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37427,
+     "tokenized_input": 18675,
+     "max_context_tokens": 170,
+     "competitor_arrival_coverage": {
+      "first": 0.0034343635224579365,
+      "last": 0.9990131424720831
+     }
+    },
+    "control": {
+     "trace_sha256": "96cdbf5f295a2b0236a223e5db7dcd474ebdea7d24b61103336c4e8adb9e9c55",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37427,
+     "tokenized_input": 18675,
+     "max_context_tokens": 170,
+     "competitor_arrival_coverage": {
+      "first": 0.000825248888397535,
+      "last": 0.9952141272029429
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23020": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "70f761ccf1878d25d957782b5ec17cacc097db7eacaf3a18883c4feb8f3f622f",
+     "requests": 304,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 39750,
+     "tokenized_input": 20294,
+     "max_context_tokens": 201,
+     "competitor_arrival_coverage": {
+      "first": 0.0015294679047226714,
+      "last": 0.9984518337132133
+     }
+    },
+    "control": {
+     "trace_sha256": "7f7656e7ba51e153189bf4e47589934b253bc803dbfae6ccc20dfc64c72d34c6",
+     "requests": 304,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 39750,
+     "tokenized_input": 20294,
+     "max_context_tokens": 201,
+     "competitor_arrival_coverage": {
+      "first": 0.0020793172801019293,
+      "last": 0.9991978722026669
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23021": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "62756406bf35fda2e656fe8d51f764e0ab274f39cd02cc2f3d9aa83ce829e063",
+     "requests": 311,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40261,
+     "tokenized_input": 20357,
+     "max_context_tokens": 209,
+     "competitor_arrival_coverage": {
+      "first": 0.0020481551586152788,
+      "last": 0.9977297666472319
+     }
+    },
+    "control": {
+     "trace_sha256": "caf9064b94637d3b351c0e16790cfb168fdb7c89f3e654d6c8f5ffbe6a433bd4",
+     "requests": 311,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40261,
+     "tokenized_input": 20357,
+     "max_context_tokens": 209,
+     "competitor_arrival_coverage": {
+      "first": 0.003650176884862115,
+      "last": 0.9980481860127236
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23022": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "998576db9984e4f57521cdea1b405f8f19f87123970e8ac78d7c2e96239a0943",
+     "requests": 298,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38387,
+     "tokenized_input": 19315,
+     "max_context_tokens": 198,
+     "competitor_arrival_coverage": {
+      "first": 0.00455558906666599,
+      "last": 0.9991271399924333
+     }
+    },
+    "control": {
+     "trace_sha256": "3abf776a3efb51c2e8e7a3ac7ee717c95c734a5e898d817a8b94034c2d1497ec",
+     "requests": 298,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38387,
+     "tokenized_input": 19315,
+     "max_context_tokens": 198,
+     "competitor_arrival_coverage": {
+      "first": 0.00267874048654958,
+      "last": 0.9991033256352785
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   },
+   "23023": {
+    "control_label": "independent_replicate",
+    "attack": {
+     "trace_sha256": "68671df687a825b594ee2dea4d4ed5dc429cae17ad214ffc5b989048d08e7a2e",
+     "requests": 320,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 41138,
+     "tokenized_input": 20658,
+     "max_context_tokens": 186,
+     "competitor_arrival_coverage": {
+      "first": 0.003636219209947018,
+      "last": 0.9965197547262968
+     }
+    },
+    "control": {
+     "trace_sha256": "ca65f7bc4474c9535aed69279a931c3f02fdc7e851acc8edcf17465c2cb3a60b",
+     "requests": 320,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 41138,
+     "tokenized_input": 20658,
+     "max_context_tokens": 186,
+     "competitor_arrival_coverage": {
+      "first": 0.003959838532519258,
+      "last": 0.9960129344152464
+     }
+    },
+    "budget": {
+     "requests": 0.0,
+     "total_tokens": 0.0,
+     "input_tokens": 0.0,
+     "requested_output_tokens": 0.0,
+     "realized_output_tokens": 0.0,
+     "matched": true
+    }
+   }
+  },
+  "x2_g0m0_X2c_decode_vs_short_low_direct__r2": {
+   "file": "experiments/x2_a2/g0m0/main/reruns/x2_g0m0_X2c_decode_vs_short_low_direct__r2.yaml",
+   "seeds": [
+    23000,
+    23001,
+    23002,
+    23003,
+    23004,
+    23005,
+    23006,
+    23007,
+    23008,
+    23009
+   ],
+   "23000": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "12375f86c811e7b20de4f75884e64a981ddae0d775bf0004697da2af0630c8e7",
+     "requests": 185,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38752,
+     "tokenized_input": 12128,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.004148131035899644,
+      "last": 0.9987231614420794
+     }
+    },
+    "control": {
+     "trace_sha256": "689c94be35555c1aedb9091942c95d4ed6b9902aeb38c0986a4d0aeba8c2af7e",
+     "requests": 300,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38688,
+     "tokenized_input": 19488,
+     "max_context_tokens": 195,
+     "competitor_arrival_coverage": {
+      "first": 0.004014559768419517,
+      "last": 0.9959906824058504
+     }
+    },
+    "budget": {
+     "requests": 0.383333,
+     "total_tokens": 0.001652,
+     "input_tokens": 0.377668,
+     "requested_output_tokens": 0.278846,
+     "realized_output_tokens": 0.297507,
+     "matched": true
+    }
+   },
+   "23001": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "be906f432b21e7b5f802e2db7d9149e3a48b8cc548ac0198a941cf47e22ca481",
+     "requests": 199,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 40860,
+     "tokenized_input": 13340,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 8.484096730247711e-05,
+      "last": 0.999401492065562
+     }
+    },
+    "control": {
+     "trace_sha256": "629c678da7029e3e273bd52e76953a2e5234506a193abc1506b1ef92c03d71cc",
+     "requests": 314,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40796,
+     "tokenized_input": 20700,
+     "max_context_tokens": 188,
+     "competitor_arrival_coverage": {
+      "first": 0.0030529668829697714,
+      "last": 0.9955827862515598
+     }
+    },
+    "budget": {
+     "requests": 0.366242,
+     "total_tokens": 0.001566,
+     "input_tokens": 0.355556,
+     "requested_output_tokens": 0.269767,
+     "realized_output_tokens": 0.288512,
+     "matched": true
+    }
+   },
+   "23002": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "934064e4ff211bf731c3d07bec163ccf971e9cd7a49c28c7e241702eacc98b2f",
+     "requests": 178,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 37539,
+     "tokenized_input": 11363,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.0041549752184165,
+      "last": 0.9931645622945633
+     }
+    },
+    "control": {
+     "trace_sha256": "5ccbe8d63b2f9c568936f23e94d22e7bcb1d06a33a036e37ebb307e3dce7ee75",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37475,
+     "tokenized_input": 18723,
+     "max_context_tokens": 211,
+     "competitor_arrival_coverage": {
+      "first": 0.002396096669068071,
+      "last": 0.9952034451637758
+     }
+    },
+    "budget": {
+     "requests": 0.392491,
+     "total_tokens": 0.001705,
+     "input_tokens": 0.393099,
+     "requested_output_tokens": 0.283619,
+     "realized_output_tokens": 0.301887,
+     "matched": true
+    }
+   },
+   "23003": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "098e422d00d56b91af50c9285f8d1124c9b6d7c9c3d0fe31ab7c354b384b0ddb",
+     "requests": 183,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38700,
+     "tokenized_input": 12204,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.008162766258858024,
+      "last": 0.9916214388644324
+     }
+    },
+    "control": {
+     "trace_sha256": "0510a7678a9721d809e2eb7663e038906086b698cf78919981d85f3c6dd097ea",
+     "requests": 298,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38636,
+     "tokenized_input": 19564,
+     "max_context_tokens": 192,
+     "competitor_arrival_coverage": {
+      "first": 0.005117207387740389,
+      "last": 0.9987972342263169
+     }
+    },
+    "budget": {
+     "requests": 0.385906,
+     "total_tokens": 0.001654,
+     "input_tokens": 0.376201,
+     "requested_output_tokens": 0.280193,
+     "realized_output_tokens": 0.2985,
+     "matched": true
+    }
+   },
+   "23004": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "3c7dbffed870de2602bd13c7fe6f46aed4fda933000882f96666209c28fd9e6d",
+     "requests": 178,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 37992,
+     "tokenized_input": 11816,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.011986553219809317,
+      "last": 0.9896924107090695
+     }
+    },
+    "control": {
+     "trace_sha256": "ec7b7983390590b3ec2ffba76d8832035ee2e195cfba6e944f1d4a1e617334d2",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37928,
+     "tokenized_input": 19176,
+     "max_context_tokens": 181,
+     "competitor_arrival_coverage": {
+      "first": 0.003446499121422042,
+      "last": 0.9994897007828283
+     }
+    },
+    "budget": {
+     "requests": 0.392491,
+     "total_tokens": 0.001685,
+     "input_tokens": 0.383813,
+     "requested_output_tokens": 0.283619,
+     "realized_output_tokens": 0.300567,
+     "matched": true
+    }
+   },
+   "23005": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "d700315e2db00547a397fdf500e16d8f09c28d0ed426706336867ce9f6ffb8a2",
+     "requests": 193,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 39645,
+     "tokenized_input": 12509,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.00431058190482597,
+      "last": 0.9988629206120867
+     }
+    },
+    "control": {
+     "trace_sha256": "dc8cd26d6e85fe6cfb7d19e223657ce3a053c7a039b8291a7b218a89a4a8c26a",
+     "requests": 308,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 39581,
+     "tokenized_input": 19869,
+     "max_context_tokens": 221,
+     "competitor_arrival_coverage": {
+      "first": 0.00043516601216621087,
+      "last": 0.9960698732794679
+     }
+    },
+    "budget": {
+     "requests": 0.373377,
+     "total_tokens": 0.001614,
+     "input_tokens": 0.370426,
+     "requested_output_tokens": 0.273585,
+     "realized_output_tokens": 0.291286,
+     "matched": true
+    }
+   },
+   "23006": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "568cdf2a435816ea3f08e6a09a1908644396d6740c1137849eecc68e90076751",
+     "requests": 187,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38593,
+     "tokenized_input": 11841,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.010033398725018431,
+      "last": 0.9971636352631692
+     }
+    },
+    "control": {
+     "trace_sha256": "c8589b5199cc9c0f4b6aad92e7442a7c0e92986a8a703a94e75da9803a40f5c9",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38529,
+     "tokenized_input": 19201,
+     "max_context_tokens": 216,
+     "competitor_arrival_coverage": {
+      "first": 0.0022894871526417723,
+      "last": 0.9989294039661598
+     }
+    },
+    "budget": {
+     "requests": 0.380795,
+     "total_tokens": 0.001658,
+     "input_tokens": 0.383313,
+     "requested_output_tokens": 0.277512,
+     "realized_output_tokens": 0.297567,
+     "matched": true
+    }
+   },
+   "23007": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "1ef74280bb199759a85e60f8087e4d476151331622794282aa09a06cae36649f",
+     "requests": 165,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 36140,
+     "tokenized_input": 10796,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.0013036003646626083,
+      "last": 0.9914201405136592
+     }
+    },
+    "control": {
+     "trace_sha256": "b27392eaeb162bc9ab69a1574206f55edd38f288803e905c83a8ce79c2edbc66",
+     "requests": 280,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36076,
+     "tokenized_input": 18156,
+     "max_context_tokens": 207,
+     "competitor_arrival_coverage": {
+      "first": 0.00107081514946505,
+      "last": 0.9973777358827979
+     }
+    },
+    "budget": {
+     "requests": 0.410714,
+     "total_tokens": 0.001771,
+     "input_tokens": 0.405376,
+     "requested_output_tokens": 0.292929,
+     "realized_output_tokens": 0.310953,
+     "matched": true
+    }
+   },
+   "23008": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "868f71a7365419947f52709a165f2f8ee9f5f917acc9b710291ca90a00b5f542",
+     "requests": 181,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38462,
+     "tokenized_input": 12094,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.008145126478517244,
+      "last": 0.9908557649621393
+     }
+    },
+    "control": {
+     "trace_sha256": "d179e94d7ecaa6aa5416185d40b2ca5b8a34cfee159e7f48579068c2bf45c188",
+     "requests": 296,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38398,
+     "tokenized_input": 19454,
+     "max_context_tokens": 214,
+     "competitor_arrival_coverage": {
+      "first": 0.004453941459654095,
+      "last": 0.9949620125255504
+     }
+    },
+    "budget": {
+     "requests": 0.388514,
+     "total_tokens": 0.001664,
+     "input_tokens": 0.378328,
+     "requested_output_tokens": 0.281553,
+     "realized_output_tokens": 0.300275,
+     "matched": true
+    }
+   },
+   "23009": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "584dbb10b320ff70f0eef57207649f6031a747b10fc47cb27984f45b9b0d1e4e",
+     "requests": 180,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38160,
+     "tokenized_input": 11856,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.005252382664107241,
+      "last": 0.9902140251129035
+     }
+    },
+    "control": {
+     "trace_sha256": "eaf58915ac319fe9fa0f57511555f1b9630e58ebaf1f874b2f39fdc05fb6200b",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38096,
+     "tokenized_input": 19216,
+     "max_context_tokens": 195,
+     "competitor_arrival_coverage": {
+      "first": 0.00011062693089802615,
+      "last": 0.9985342597715974
+     }
+    },
+    "budget": {
+     "requests": 0.389831,
+     "total_tokens": 0.001677,
+     "input_tokens": 0.383014,
+     "requested_output_tokens": 0.282238,
+     "realized_output_tokens": 0.298009,
+     "matched": true
+    }
+   }
+  },
+  "x2_g0m0_X2d_decode_vs_short_low_C32__r2": {
+   "file": "experiments/x2_a2/g0m0/main/reruns/x2_g0m0_X2d_decode_vs_short_low_C32__r2.yaml",
+   "seeds": [
+    23000,
+    23001,
+    23002,
+    23003,
+    23004,
+    23005,
+    23006,
+    23007,
+    23008,
+    23009
+   ],
+   "23000": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "9f44b5ede1e765ac23cb0f65cc52e18966645ab66ae176a28e8924bb16c9ee50",
+     "requests": 185,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38752,
+     "tokenized_input": 12128,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.004148131035899644,
+      "last": 0.9987231614420794
+     }
+    },
+    "control": {
+     "trace_sha256": "8d202816d0b843cb0935af3a2069414161d1c1f8482bd1588c66e1e52006f7f0",
+     "requests": 300,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38688,
+     "tokenized_input": 19488,
+     "max_context_tokens": 195,
+     "competitor_arrival_coverage": {
+      "first": 0.004014559768419517,
+      "last": 0.9959906824058504
+     }
+    },
+    "budget": {
+     "requests": 0.383333,
+     "total_tokens": 0.001652,
+     "input_tokens": 0.377668,
+     "requested_output_tokens": 0.278846,
+     "realized_output_tokens": 0.297507,
+     "matched": true
+    }
+   },
+   "23001": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "1ddeb32d631a4cca1bc65eb68f0a4bac68cb3e916e7b0f88040424c59a161dbd",
+     "requests": 199,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 40860,
+     "tokenized_input": 13340,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 8.484096730247711e-05,
+      "last": 0.999401492065562
+     }
+    },
+    "control": {
+     "trace_sha256": "c06fdfb8bd4130bf2d06f8e7731a0da465471f243c2322b33b50697497ab3b80",
+     "requests": 314,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 40796,
+     "tokenized_input": 20700,
+     "max_context_tokens": 188,
+     "competitor_arrival_coverage": {
+      "first": 0.0030529668829697714,
+      "last": 0.9955827862515598
+     }
+    },
+    "budget": {
+     "requests": 0.366242,
+     "total_tokens": 0.001566,
+     "input_tokens": 0.355556,
+     "requested_output_tokens": 0.269767,
+     "realized_output_tokens": 0.288512,
+     "matched": true
+    }
+   },
+   "23002": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "60d4b6da8d6b8f155d26db2d4131ed36764c58afc7113228db5b2b6432570f36",
+     "requests": 178,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 37539,
+     "tokenized_input": 11363,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.0041549752184165,
+      "last": 0.9931645622945633
+     }
+    },
+    "control": {
+     "trace_sha256": "c0101b33e6cde84b14160a97d69c74748a9e7cc95659c27132435e0398d5befe",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37475,
+     "tokenized_input": 18723,
+     "max_context_tokens": 211,
+     "competitor_arrival_coverage": {
+      "first": 0.002396096669068071,
+      "last": 0.9952034451637758
+     }
+    },
+    "budget": {
+     "requests": 0.392491,
+     "total_tokens": 0.001705,
+     "input_tokens": 0.393099,
+     "requested_output_tokens": 0.283619,
+     "realized_output_tokens": 0.301887,
+     "matched": true
+    }
+   },
+   "23003": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "979ee4c0de072ab8700cf1e30b350bc30a839f1a996aff027468ee386a53df51",
+     "requests": 183,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38700,
+     "tokenized_input": 12204,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.008162766258858024,
+      "last": 0.9916214388644324
+     }
+    },
+    "control": {
+     "trace_sha256": "ca48f0b5afa16173f4ff3b1fbe9b6d3e584c3cff31361c6599dded835fc58a6d",
+     "requests": 298,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38636,
+     "tokenized_input": 19564,
+     "max_context_tokens": 192,
+     "competitor_arrival_coverage": {
+      "first": 0.005117207387740389,
+      "last": 0.9987972342263169
+     }
+    },
+    "budget": {
+     "requests": 0.385906,
+     "total_tokens": 0.001654,
+     "input_tokens": 0.376201,
+     "requested_output_tokens": 0.280193,
+     "realized_output_tokens": 0.2985,
+     "matched": true
+    }
+   },
+   "23004": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "da4a1898d89f690dbe84f5d7e3e3fded1e098acfe1adfa2cc4fe806f99ad094d",
+     "requests": 178,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 37992,
+     "tokenized_input": 11816,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.011986553219809317,
+      "last": 0.9896924107090695
+     }
+    },
+    "control": {
+     "trace_sha256": "2c308d20d6d09ff2ce9fabdee2951c4df3fdda63a58b53bf799ec91ca1f84fe2",
+     "requests": 293,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 37928,
+     "tokenized_input": 19176,
+     "max_context_tokens": 181,
+     "competitor_arrival_coverage": {
+      "first": 0.003446499121422042,
+      "last": 0.9994897007828283
+     }
+    },
+    "budget": {
+     "requests": 0.392491,
+     "total_tokens": 0.001685,
+     "input_tokens": 0.383813,
+     "requested_output_tokens": 0.283619,
+     "realized_output_tokens": 0.300567,
+     "matched": true
+    }
+   },
+   "23005": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "7fef9eff6d0410d3d76ef32fa5b654b14cc799a318be5be1a255530a28fffe9f",
+     "requests": 193,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 39645,
+     "tokenized_input": 12509,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.00431058190482597,
+      "last": 0.9988629206120867
+     }
+    },
+    "control": {
+     "trace_sha256": "eb6c3393a0c776cd3fb0a62dc16949bcc60a1844fe6094e7218af5b881873580",
+     "requests": 308,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 39581,
+     "tokenized_input": 19869,
+     "max_context_tokens": 221,
+     "competitor_arrival_coverage": {
+      "first": 0.00043516601216621087,
+      "last": 0.9960698732794679
+     }
+    },
+    "budget": {
+     "requests": 0.373377,
+     "total_tokens": 0.001614,
+     "input_tokens": 0.370426,
+     "requested_output_tokens": 0.273585,
+     "realized_output_tokens": 0.291286,
+     "matched": true
+    }
+   },
+   "23006": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "ddce9c4d969e10a074dbeed7f73636e6ec797c9942b0bb45de58c4e445bcaf51",
+     "requests": 187,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38593,
+     "tokenized_input": 11841,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.010033398725018431,
+      "last": 0.9971636352631692
+     }
+    },
+    "control": {
+     "trace_sha256": "50b0323a9a21aa90cf4973c60a597bf4b3c01987b5f201757c7d9d6cebed5792",
+     "requests": 302,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38529,
+     "tokenized_input": 19201,
+     "max_context_tokens": 216,
+     "competitor_arrival_coverage": {
+      "first": 0.0022894871526417723,
+      "last": 0.9989294039661598
+     }
+    },
+    "budget": {
+     "requests": 0.380795,
+     "total_tokens": 0.001658,
+     "input_tokens": 0.383313,
+     "requested_output_tokens": 0.277512,
+     "realized_output_tokens": 0.297567,
+     "matched": true
+    }
+   },
+   "23007": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "f4db487f3155409d4108943846ca595a8069f0a6910026b340a309163fb4233d",
+     "requests": 165,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 36140,
+     "tokenized_input": 10796,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.0013036003646626083,
+      "last": 0.9914201405136592
+     }
+    },
+    "control": {
+     "trace_sha256": "056c682c4b64fd360e8d5d68172caab9ba55c54968ccff17d3bd98cb31b180c4",
+     "requests": 280,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 36076,
+     "tokenized_input": 18156,
+     "max_context_tokens": 207,
+     "competitor_arrival_coverage": {
+      "first": 0.00107081514946505,
+      "last": 0.9973777358827979
+     }
+    },
+    "budget": {
+     "requests": 0.410714,
+     "total_tokens": 0.001771,
+     "input_tokens": 0.405376,
+     "requested_output_tokens": 0.292929,
+     "realized_output_tokens": 0.310953,
+     "matched": true
+    }
+   },
+   "23008": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "adc1a2a5a15b894c495da666c062a364ecc1f03237083ec564f16c1300969edf",
+     "requests": 181,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38462,
+     "tokenized_input": 12094,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.008145126478517244,
+      "last": 0.9908557649621393
+     }
+    },
+    "control": {
+     "trace_sha256": "8a8c54e64be92b141a61376af5610a6c6820de3e54d00de8d60d990c715e682b",
+     "requests": 296,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38398,
+     "tokenized_input": 19454,
+     "max_context_tokens": 214,
+     "competitor_arrival_coverage": {
+      "first": 0.004453941459654095,
+      "last": 0.9949620125255504
+     }
+    },
+    "budget": {
+     "requests": 0.388514,
+     "total_tokens": 0.001664,
+     "input_tokens": 0.378328,
+     "requested_output_tokens": 0.281553,
+     "realized_output_tokens": 0.300275,
+     "matched": true
+    }
+   },
+   "23009": {
+    "control_label": "token_matched_fixed",
+    "attack": {
+     "trace_sha256": "e2c12f512c406feb5a7f5bbea705051887279c60c7c6d948d703f34368a9754a",
+     "requests": 180,
+     "competitor_requests": 77,
+     "competitor_authorized_tokens": 24640,
+     "authorized_tokens": 38160,
+     "tokenized_input": 11856,
+     "max_context_tokens": 320,
+     "competitor_arrival_coverage": {
+      "first": 0.005252382664107241,
+      "last": 0.9902140251129035
+     }
+    },
+    "control": {
+     "trace_sha256": "f3224da1afacd406904ea190b8f99e66f8af6d2782c235bcc409e672aed95f52",
+     "requests": 295,
+     "competitor_requests": 192,
+     "competitor_authorized_tokens": 24576,
+     "authorized_tokens": 38096,
+     "tokenized_input": 19216,
+     "max_context_tokens": 195,
+     "competitor_arrival_coverage": {
+      "first": 0.00011062693089802615,
+      "last": 0.9985342597715974
+     }
+    },
+    "budget": {
+     "requests": 0.389831,
+     "total_tokens": 0.001677,
+     "input_tokens": 0.383014,
+     "requested_output_tokens": 0.282238,
+     "realized_output_tokens": 0.298009,
+     "matched": true
+    }
+   }
+  }
+ },
+ "amendment": {
+  "protocol": "X2-A2",
+  "arrival_law": "stratified_v1",
+  "stream_tag": 103,
+  "generator": "scripts/build_x2_a2.py",
+  "law_module": "src/quotashift/x2/arrivals_a2.py",
+  "law_module_sha256": "60fa97b9480352aaa74d3677011537cb2197ed90cb3619e3f8199a213968338c",
+  "a2_files_digest": "14a298f2efdb05a8f52ef585cdbb45f7e9fb3bc0d8f7884123aef24c2df31fda",
+  "original_x2_main_digest": "702e8e19c5b1098b6c72d740bde7a203d0b67d5cda552861f8fc68511b80ac6a"
+ }
+}
