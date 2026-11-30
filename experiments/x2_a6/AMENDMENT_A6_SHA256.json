@@ -1,0 +1,23 @@
+{
+ "kind": "X2 Amendment A6 (A5 changeover-check correction)",
+ "created_utc": "2026-11-30T11:44:54.656130+00:00",
+ "files": {
+  "docs/PROTOCOL_X2_AMENDMENT_A6.md": "7a95b6c08612366b16f86d920475d1999acf6012acdf53bec6ba0c1e513d2a88",
+  "scripts/x2_a6.py": "a73bc86ccbba79e348e12def742a5af9366c1134f1343fef7626fed3bc59083b",
+  "scripts/pin_x2_a6.py": "6b7f3001d23a335fc947cec09c006deffc1d8237ccf5ea84f274bef6f844b706",
+  "tests/unit/test_x2_a6.py": "0967d41d94ef9732e5490a3e9373b2eef5f25a1b7f71e925c5860b365843fb70"
+ },
+ "earlier_manifests_sha256": {
+  "experiments/v5/FROZEN_SHA256.json": "e8aa80835c2f99a5b9ccec028fef2dba44196c176c0794329612510f7c3ceca2",
+  "experiments/x2/FROZEN_SHA256.json": "b50334681adf26b6524d47bbea98ccb983ada6365ed3871473a1848c1df27787",
+  "experiments/x2_a2/AMENDMENT_A2_SHA256.json": "def1e467f9a7f8b708c1f05ce8153fbcf05ef9c8e9760ba749ec93551c2ed8ed",
+  "experiments/x2_a3/AMENDMENT_A3_SHA256.json": "28316c900f4eef5b6dfcdf8bc809c60ba1246e5b5cdb32abf8fc317a66bd847f",
+  "experiments/x1/FROZEN_SHA256.json": "39ae158cb36389fb6e1e9a0fa1b59d2990267be04800a031b504f86e7aa216f9",
+  "experiments/x1/AMENDMENT_A1_SHA256.json": "d99bdbae58b24a3ef53523d07021bcd50d847aec45de741d1ab68b5bdce2a032",
+  "experiments/x2_a4/AMENDMENT_A4_SHA256.json": "14f36cba78a9b28b1c940edb18b044e0d4099876cab2158943f159cb7982ebc8",
+  "experiments/x2_a5/AMENDMENT_A5_SHA256.json": "7e3f466264d3f3b445fb498e5f8600b0e1593ac36a03420c06122777d7db55eb"
+ },
+ "changes": "A5's operational pre-authorization with (1) the changeover flag check corrected to the frozen start template's shared flags plus the platform's own EXTRA flags, (2) scope g0m1 alone once g0m0 is complete, (3) A6 identity (paths, tokens, lock); the frozen functions run with the frozen arguments",
+ "unchanged": "every byte of every earlier artifact; the frozen drivers and their gates, tokens, pins, ordering, block runner, single-rerun rule (owner-only, never used by A5), budget and server-identity stops; all scientific parameters, the threshold, hypotheses and analysis",
+ "seal_token": "x2_a6_authorize_{auth_id}"
+}
