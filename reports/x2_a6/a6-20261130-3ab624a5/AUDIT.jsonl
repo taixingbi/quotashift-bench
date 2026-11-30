@@ -15,3 +15,5 @@
 {"utc": "2026-11-30T12:45:14.271891+00:00", "event": "step_passed", "step": "g0m1.calA.pin", "wall_s": 5.0, "raw_log_sha256": "56a336cbbaa265eff0a347e83847f55013a26c1cd2c31475ae07bf57e1c0149a"}
 {"utc": "2026-11-30T12:45:16.408073+00:00", "event": "step_started", "step": "g0m1.calA.stage", "est_min": 85.0}
 {"utc": "2026-11-30T14:09:28.699818+00:00", "event": "step_passed", "step": "g0m1.calA.stage", "wall_s": 5052.3, "stage_status": "completed", "blocks": 6, "raw_log_sha256": "cb1caf1600e7ef4c314d36e0ad86db3184c8bc34b16c288c84c379cc66c3d701"}
+{"utc": "2026-11-30T14:09:31.102804+00:00", "event": "step_started", "step": "g0m1.calA.evidence", "est_min": 0.5}
+{"utc": "2026-11-30T14:09:31.335166+00:00", "event": "step_passed", "step": "g0m1.calA.evidence", "wall_s": 0.2, "reports_files": 73, "run_dirs": 12, "run_files": 288, "a4_audit": "ok"}
