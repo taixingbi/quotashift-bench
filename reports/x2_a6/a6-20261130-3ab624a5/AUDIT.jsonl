@@ -5,3 +5,5 @@
 {"utc": "2026-11-30T12:40:58.914620+00:00", "event": "step_passed", "step": "g0m1.qualify", "wall_s": 3303.8, "qualification": "pass", "raw_log_sha256": "f7c210d7c95576b609028d1d9f0dda845771755bdd4b045b4bce8da5ed9bcd6f"}
 {"utc": "2026-11-30T12:41:01.191562+00:00", "event": "step_started", "step": "g0m1.qual.evidence", "est_min": 0.5}
 {"utc": "2026-11-30T12:41:01.192503+00:00", "event": "step_passed", "step": "g0m1.qual.evidence", "wall_s": 0.0, "files": 2}
+{"utc": "2026-11-30T12:41:02.954139+00:00", "event": "step_started", "step": "g0m1.calA.build", "est_min": 0.5}
+{"utc": "2026-11-30T12:41:07.966956+00:00", "event": "step_passed", "step": "g0m1.calA.build", "wall_s": 5.0, "raw_log_sha256": "f046b68f4f7a2352756c2b8e02fc6a5fc9949294e609a46f41e1e8daacd6b4a6"}
