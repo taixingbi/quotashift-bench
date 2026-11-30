@@ -11,3 +11,5 @@
 {"utc": "2026-11-30T00:41:59.799280+00:00", "event": "step_passed", "step": "g0m0.a2.build", "wall_s": 5.0, "raw_log_sha256": "6d5835142048e6750026a15562d4adbf6cdf0ec41c9237ea084222e924453491"}
 {"utc": "2026-11-30T00:42:01.288285+00:00", "event": "step_started", "step": "g0m0.a2.check", "est_min": 0.5}
 {"utc": "2026-11-30T00:42:06.301594+00:00", "event": "step_passed", "step": "g0m0.a2.check", "wall_s": 5.0, "raw_log_sha256": "c98f094284ba6eecd5f59fd5412ee0284c28fa971add987b1cbbfe9ca7338795"}
+{"utc": "2026-11-30T00:42:07.944220+00:00", "event": "step_started", "step": "g0m0.a2.validate", "est_min": 0.5}
+{"utc": "2026-11-30T00:42:32.998458+00:00", "event": "step_passed", "step": "g0m0.a2.validate", "wall_s": 25.1, "raw_log_sha256": "6d85ddfff09d6b848d5ffed7f9e93f1b2d603ad18ebdd545f8a48d454e49f103"}
