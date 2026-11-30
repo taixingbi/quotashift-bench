@@ -23,3 +23,5 @@
 {"utc": "2026-11-30T05:56:57.539613+00:00", "event": "step_passed", "step": "g0m0.main.stage", "wall_s": 18767.6, "stage_status": "completed", "blocks": 4, "raw_log_sha256": "1dd1bbdb5381cd10655fd6337a10cd7e68745c75d61dd4eae700ddf56d818e37"}
 {"utc": "2026-11-30T05:56:59.743721+00:00", "event": "step_started", "step": "g0m0.main.evidence", "est_min": 0.5}
 {"utc": "2026-11-30T05:57:00.185265+00:00", "event": "step_passed", "step": "g0m0.main.evidence", "wall_s": 0.4, "reports_files": 49, "run_dirs": 8, "run_files": 1088, "a4_audit": "ok"}
+{"utc": "2026-11-30T05:57:01.960770+00:00", "event": "step_started", "step": "g0m1.changeover", "est_min": 4.0}
+{"utc": "2026-11-30T05:57:47.698950+00:00", "event": "step_failed", "step": "g0m1.changeover", "wall_s": 45.7, "problems": ["exit 1"], "server_identity": {"process_start_time_seconds": 1796018223.6}, "preflight_record": "reports/x2/readiness/2026-11-30T055744_host-preflight-gpu-node-2.json", "template_match": false}
