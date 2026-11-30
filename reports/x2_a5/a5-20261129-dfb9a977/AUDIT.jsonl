@@ -3,3 +3,5 @@
 {"utc": "2026-11-30T00:41:37.687843+00:00", "event": "step_passed", "step": "g0m0.calA.stage", "wall_s": 4949.3, "stage_status": "completed", "blocks": 6, "raw_log_sha256": "700d23e18f14e60e09ea17f5eda3f03f72cc517fff1de44da976d48b621726b4"}
 {"utc": "2026-11-30T00:41:39.909500+00:00", "event": "step_started", "step": "g0m0.calA.evidence", "est_min": 0.5}
 {"utc": "2026-11-30T00:41:40.151281+00:00", "event": "step_passed", "step": "g0m0.calA.evidence", "wall_s": 0.2, "reports_files": 73, "run_dirs": 12, "run_files": 288, "a4_audit": "ok"}
+{"utc": "2026-11-30T00:41:41.671264+00:00", "event": "step_started", "step": "g0m0.rates", "est_min": 0.5}
+{"utc": "2026-11-30T00:41:46.684999+00:00", "event": "step_passed", "step": "g0m0.rates", "wall_s": 5.0, "low": 205, "low_feasible": true, "raw_log_sha256": "4434251b44719f9b3cd1230909a82c68d3e10b74d17549ff6b133992f63042f3"}
