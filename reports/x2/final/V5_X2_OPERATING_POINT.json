@@ -1,0 +1,296 @@
+{
+ "v5 A (L=200)": {
+  "study": "v5",
+  "platform": "Qwen \u00b7 RTX 3090",
+  "report": "reports/v5/stage_a/v5_decode_vs_short_L200_C8",
+  "n_seeds": 10,
+  "attack": {
+   "competitor_authorized_tokens": 24000.0,
+   "window_s": 120.0,
+   "competitor_offered": 75.0,
+   "competitor_realized_tokens_per_s": 200.0,
+   "victim_offered": 112.3,
+   "gw_inflight_mean": 4.439823969201326,
+   "gw_saturation_fraction": 0.10707302555020744,
+   "gw_queue_mean": 0.09403802091093869,
+   "victim_gateway_queue_mean_ms": 57.650929087422696,
+   "victim_user_ttft_mean_ms": 139.30731995883772,
+   "offered_tok_s": 200.0,
+   "slot_demand_rho": 0.5756316191841566,
+   "competitor_gap_cv": 0.9918277036712955
+  },
+  "control": {
+   "competitor_authorized_tokens": 24064.0,
+   "window_s": 120.0,
+   "competitor_offered": 188.0,
+   "competitor_realized_tokens_per_s": 200.53333333333333,
+   "victim_offered": 112.3,
+   "gw_inflight_mean": 3.443999769995975,
+   "gw_saturation_fraction": 0.019280087401529523,
+   "gw_queue_mean": 0.008559024782933699,
+   "victim_gateway_queue_mean_ms": 3.2568217545973064,
+   "victim_user_ttft_mean_ms": 85.34770036701232,
+   "offered_tok_s": 200.53333333333333,
+   "slot_demand_rho": 0.43313266178251075,
+   "competitor_gap_cv": 0.9889369802176271
+  },
+  "ratio": {
+   "classification": "inconclusive",
+   "ratio": 1.565141482932629,
+   "ci95": [
+    1.236172168806604,
+    1.9816558918014218
+   ],
+   "ci90": [
+    1.2927497446468912,
+    1.8949281341886202
+   ],
+   "n": 10
+  }
+ },
+ "v5 B (L=400)": {
+  "study": "v5",
+  "platform": "Qwen \u00b7 RTX 3090",
+  "report": "reports/v5/stage_b/v5_decode_vs_short_L400_C8",
+  "n_seeds": 10,
+  "attack": {
+   "competitor_authorized_tokens": 48000.0,
+   "window_s": 120.0,
+   "competitor_offered": 150.0,
+   "competitor_realized_tokens_per_s": 400.0,
+   "victim_offered": 112.3,
+   "gw_inflight_mean": 7.486474217644037,
+   "gw_saturation_fraction": 0.8363128443638832,
+   "gw_queue_mean": 7.234537674737209,
+   "victim_gateway_queue_mean_ms": 3616.239636512856,
+   "victim_user_ttft_mean_ms": 3698.1768856790673,
+   "offered_tok_s": 400.0,
+   "slot_demand_rho": 1.0026379260787084,
+   "competitor_gap_cv": 0.9807909471864397
+  },
+  "control": {
+   "competitor_authorized_tokens": 48000.0,
+   "window_s": 120.0,
+   "competitor_offered": 375.0,
+   "competitor_realized_tokens_per_s": 400.0,
+   "victim_offered": 112.3,
+   "gw_inflight_mean": 5.737548303224148,
+   "gw_saturation_fraction": 0.2921507524135809,
+   "gw_queue_mean": 0.42730282742798387,
+   "victim_gateway_queue_mean_ms": 99.24036503878835,
+   "victim_user_ttft_mean_ms": 184.2722282610912,
+   "offered_tok_s": 400.0,
+   "slot_demand_rho": 0.7217578733849708,
+   "competitor_gap_cv": 0.9892689275278584
+  },
+  "ratio": {
+   "classification": "supported_increase",
+   "ratio": 18.116797761139182,
+   "ci95": [
+    12.508227714702189,
+    26.240197140977003
+   ],
+   "ci90": [
+    13.418673995917143,
+    24.459820785413193
+   ],
+   "n": 10
+  }
+ },
+ "X2a g0m0": {
+  "study": "X2",
+  "platform": "Qwen \u00b7 RTX 3090",
+  "report": "reports/x2/g0m0/main/x2_g0m0_X2a_decode_vs_short_low_C8",
+  "n_seeds": 24,
+  "attack": {
+   "competitor_authorized_tokens": 24640.0,
+   "window_s": 120.0,
+   "competitor_offered": 77.0,
+   "competitor_realized_tokens_per_s": 205.33333333333337,
+   "victim_offered": 108.33333333333333,
+   "gw_inflight_mean": 4.403718474945091,
+   "gw_saturation_fraction": 0.019827523574362578,
+   "gw_queue_mean": 0.005343913025500642,
+   "victim_gateway_queue_mean_ms": 6.193215903326632,
+   "victim_user_ttft_mean_ms": 72.12275661923034,
+   "offered_tok_s": 205.33333333333334,
+   "slot_demand_rho": 0.5719952508501529,
+   "competitor_gap_cv": 0.41804871666506743
+  },
+  "control": {
+   "competitor_authorized_tokens": 24576.0,
+   "window_s": 120.0,
+   "competitor_offered": 192.0,
+   "competitor_realized_tokens_per_s": 204.80000000000004,
+   "victim_offered": 108.33333333333333,
+   "gw_inflight_mean": 3.3371631963387283,
+   "gw_saturation_fraction": 0.003373340607383138,
+   "gw_queue_mean": 0.0014199551433593833,
+   "victim_gateway_queue_mean_ms": 1.0162523803555588,
+   "victim_user_ttft_mean_ms": 66.55894207745519,
+   "offered_tok_s": 204.80000000000004,
+   "slot_demand_rho": 0.42178481753651975,
+   "competitor_gap_cv": 0.41050078613814406
+  },
+  "ratio": {
+   "classification": "equivalent",
+   "ratio": 1.0772279400410087,
+   "ci95": [
+    1.0383681424158058,
+    1.1175420232993964
+   ],
+   "ci90": [
+    1.0449317854223705,
+    1.1105222857547046
+   ],
+   "n": 24
+  }
+ },
+ "X2a g0m1": {
+  "study": "X2",
+  "platform": "Mistral \u00b7 RTX 3090",
+  "report": "reports/x2/g0m1/main/x2_g0m1_X2a_decode_vs_short_low_C8",
+  "n_seeds": 24,
+  "attack": {
+   "competitor_authorized_tokens": 25920.0,
+   "window_s": 120.0,
+   "competitor_offered": 81.0,
+   "competitor_realized_tokens_per_s": 216.0,
+   "victim_offered": 108.33333333333333,
+   "gw_inflight_mean": 4.541238738861135,
+   "gw_saturation_fraction": 0.02387362096937227,
+   "gw_queue_mean": 0.005186043288410296,
+   "victim_gateway_queue_mean_ms": 5.440138785026519,
+   "victim_user_ttft_mean_ms": 73.93699398700625,
+   "offered_tok_s": 216.0,
+   "slot_demand_rho": 0.589154698417518,
+   "competitor_gap_cv": 0.4195086153922157
+  },
+  "control": {
+   "competitor_authorized_tokens": 25856.0,
+   "window_s": 120.0,
+   "competitor_offered": 202.0,
+   "competitor_realized_tokens_per_s": 215.46666666666667,
+   "victim_offered": 108.33333333333333,
+   "gw_inflight_mean": 3.408956931563315,
+   "gw_saturation_fraction": 0.0033748560344304666,
+   "gw_queue_mean": 0.0012418924652967125,
+   "victim_gateway_queue_mean_ms": 0.9173902417808689,
+   "victim_user_ttft_mean_ms": 68.49140298260262,
+   "offered_tok_s": 215.46666666666667,
+   "slot_demand_rho": 0.4314116937756593,
+   "competitor_gap_cv": 0.40986081482801645
+  },
+  "ratio": {
+   "classification": "equivalent",
+   "ratio": 1.074672258662452,
+   "ci95": [
+    1.0382726591661,
+    1.112347949589892
+   ],
+   "ci90": [
+    1.0444266190263087,
+    1.105793784359267
+   ],
+   "n": 24
+  }
+ },
+ "X2a g1m0": {
+  "study": "X2",
+  "platform": "Qwen \u00b7 L4",
+  "report": "reports/x2/g1m0/main/x2_g1m0_X2a_decode_vs_short_low_C8",
+  "n_seeds": 24,
+  "attack": {
+   "competitor_authorized_tokens": 1280.0,
+   "window_s": 120.0,
+   "competitor_offered": 4.0,
+   "competitor_realized_tokens_per_s": 10.666666666666666,
+   "victim_offered": 108.33333333333333,
+   "gw_inflight_mean": 3.787783316004399,
+   "gw_saturation_fraction": 0.0493315481838148,
+   "gw_queue_mean": 0.03654537169515681,
+   "victim_gateway_queue_mean_ms": 40.732007961508195,
+   "victim_user_ttft_mean_ms": 200.64435787262303,
+   "offered_tok_s": 10.666666666666666,
+   "slot_demand_rho": 0.49248460759197016,
+   "competitor_gap_cv": 0.4454640550362409
+  },
+  "control": {
+   "competitor_authorized_tokens": 1280.0,
+   "window_s": 120.0,
+   "competitor_offered": 10.0,
+   "competitor_realized_tokens_per_s": 10.666666666666666,
+   "victim_offered": 108.33333333333333,
+   "gw_inflight_mean": 3.66117943400774,
+   "gw_saturation_fraction": 0.03574936608749473,
+   "gw_queue_mean": 0.02485007815980772,
+   "victim_gateway_queue_mean_ms": 26.434316858467174,
+   "victim_user_ttft_mean_ms": 185.1563234154726,
+   "offered_tok_s": 10.666666666666666,
+   "slot_demand_rho": 0.46990015580607675,
+   "competitor_gap_cv": 0.4625829811113236
+  },
+  "ratio": {
+   "classification": "equivalent",
+   "ratio": 1.0753653188203947,
+   "ci95": [
+    1.0330403437052986,
+    1.119424401929829
+   ],
+   "ci90": [
+    1.0401790974589045,
+    1.1117417873006015
+   ],
+   "n": 24
+  }
+ },
+ "X2a g1m1": {
+  "study": "X2",
+  "platform": "Mistral \u00b7 L4",
+  "report": "reports/x2/g1m1/main/x2_g1m1_X2a_decode_vs_short_low_C8",
+  "n_seeds": 24,
+  "attack": {
+   "competitor_authorized_tokens": 1280.0,
+   "window_s": 120.0,
+   "competitor_offered": 4.0,
+   "competitor_realized_tokens_per_s": 10.666666666666666,
+   "victim_offered": 108.33333333333333,
+   "gw_inflight_mean": 3.811483611221325,
+   "gw_saturation_fraction": 0.05062872819945178,
+   "gw_queue_mean": 0.037150539112807766,
+   "victim_gateway_queue_mean_ms": 42.1455730482697,
+   "victim_user_ttft_mean_ms": 202.4041916776,
+   "offered_tok_s": 10.666666666666666,
+   "slot_demand_rho": 0.4951981768205731,
+   "competitor_gap_cv": 0.4454640550362409
+  },
+  "control": {
+   "competitor_authorized_tokens": 1280.0,
+   "window_s": 120.0,
+   "competitor_offered": 10.0,
+   "competitor_realized_tokens_per_s": 10.666666666666666,
+   "victim_offered": 108.33333333333333,
+   "gw_inflight_mean": 3.6734961058217834,
+   "gw_saturation_fraction": 0.03735629398640735,
+   "gw_queue_mean": 0.025567342516666147,
+   "victim_gateway_queue_mean_ms": 27.395380768187408,
+   "victim_user_ttft_mean_ms": 186.0434966003179,
+   "offered_tok_s": 10.666666666666666,
+   "slot_demand_rho": 0.47226285180073807,
+   "competitor_gap_cv": 0.4625829811113236
+  },
+  "ratio": {
+   "classification": "equivalent",
+   "ratio": 1.07914599069616,
+   "ci95": [
+    1.036086907966483,
+    1.1239945802628264
+   ],
+   "ci90": [
+    1.0433477678938763,
+    1.1161724834916682
+   ],
+   "n": 24
+  }
+ }
+}
