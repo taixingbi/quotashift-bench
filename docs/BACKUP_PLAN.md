@@ -22,3 +22,16 @@
 3. Record the date, the medium (not its address) and the verification output in `docs/DECISIONS.md`.
 
 Regenerate the manifest after any new raw evidence, for example X2 qualification segments.
+
+## Off-machine copy made: 2026-11-30
+
+- **Medium:** an external USB SSD, separate from the Mac's internal disk.
+- **Package:** `quotashift-evidence-20261130/`. Report: `reports/backup/EVIDENCE_BACKUP_20261130.md`.
+- **Contents:** every git-ignored evidence file (X2 G0 and G1, X1, v5, the S3 mirror, CloudWatch, local Terraform
+  state), `~/QuotaShift-backups/`, `~/.quotashift/` and a git bundle.
+- **Size:** 12,657 files, 601,440,872 bytes.
+- **Verification:** SHA-256, size and timestamp at source and destination; the bundle verified; the 11-27 manifest
+  fully covered.
+- **Tool:** `scripts/evidence_backup.py`, which covers the whole repository rather than the sets in
+  `backup_manifest.py`.
+- **Open:** the drive is **not encrypted** (owner action), and a cold re-verify is pending.

@@ -361,4 +361,10 @@
   - The G0 operator was not blind to the G1 descriptive summaries, though no analysis quantity changed after them.
   - Victim SLO success is at its ceiling (≥ 0.997).
   - The two G1 platforms show identical SLO-miss patterns, from the shared seeded traces (verified as distinct runs).
-  - Raw G0 evidence is local-only (git-ignored) until an off-machine backup is made; the backup manifest predates G0.
+  - Raw G0 evidence was local-only until 2026-11-30. It is now backed up and verified on an external drive
+    (`reports/backup/EVIDENCE_BACKUP_20261130.md`), but the drive is unencrypted.
+  - X2 main used stratified competitor arrivals (A2). At the same load and slot demand as v5's H1 cell, it saturated
+    the cap about 5× less and showed 1.08× vs 1.57×. The arrival law's causal role is untested, and v5 and X2
+    magnitudes are not directly comparable (`reports/x2/final/V5_X2_OPERATING_POINT.md`).
+  - The AWS inventory covers us-east-1 only (the roles are region-locked). The tag-filtered budget reports $0, so
+    billing is not verified.

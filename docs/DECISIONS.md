@@ -695,3 +695,22 @@ Written **before** the re-run, from the read-only forensic review of attempt 1 (
   - any test not in protocol §6, such as an interaction test, "ratio > 1" or the C8-vs-C32 contrast, because none was
     pre-registered.
 - **Outcome:** NOT REPLICATED AT THIS POWER (H1 0/4; H2, H3 and H4 4/4).
+
+## ADR-X2-CLOSEOUT — Research closeout: backup, AWS plan, v5 comparison, paper review (2026-11-30)
+- **Backup.** The owner's newly attached external USB SSD was the only independent destination, so it was used.
+  - `scripts/evidence_backup.py` copies every git-ignored evidence file, the home archives and a git bundle, then
+    verifies by re-hashing.
+  - Rejected: S3, which is in the account a teardown would remove and is not independent of AWS; GitHub, which is
+    public; gpu-node-2, which is not the owner's chosen medium and is a shared desktop.
+- **AWS.** Inventory and plans used only the least-privilege roles, never root, with `-lock=false` and no Cost
+  Explorer.
+  - Recommended: the targeted removal of the NAT, EIP and route.
+  - Rejected: the `network_mode` switch, which touches 18 resources and breaks the private-network check.
+  - Not executed.
+- **v5 comparison.** X2's own slot-demand definition was applied unchanged to the frozen v5 runs.
+  - Finding: the same load and slot demand, but a different arrival law.
+  - The draft's "moderate load" explanation was withdrawn.
+  - Paper wording was aligned with the A2 review: different estimand, no causal claim.
+- **Review before revision.** Discrepancies were committed in `FINAL_PAPER_STATISTICAL_REVIEW.md` (`33496aa`) before
+  any draft was changed.
+  - The original provenance manifest is kept as history; a closeout manifest supersedes it for current files.

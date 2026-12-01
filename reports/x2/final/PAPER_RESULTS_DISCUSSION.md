@@ -27,6 +27,9 @@ stage with no reruns:
   outcome was examined. The frozen analysis code was then run unchanged.
 - **Operating points.** Each platform's own calibration selected a low operating point at a realised control slot
   demand of ρ = 0.41–0.43. That is 205 and 215 tok/s of competitor load on the RTX 3090, and 10 tok/s on the L4.
+  - In the main stage's control arms, ρ was 0.42–0.43 on the RTX 3090 and 0.47 on the L4.
+  - Main-stage competitor arrivals were stratified, one per window slot (amendment A2), which differs from the
+    independent uniform arrivals used in calibration and in v5.
 
 ### Primary hypothesis
 
@@ -97,20 +100,29 @@ These analyses were not pre-registered and carry no hypothesis tests.
 
   These conditions were pre-registered as equivalence and mechanism hypotheses (H2–H4), and all held on every
   platform.
-- **What X2 does not confirm.** It does not confirm the *magnitude* we pre-registered. At each platform's moderate,
-  calibration-selected load (ρ ≈ 0.43), the effect was about 1.08×, not above 1.25×.
+- **What X2 does not confirm.** It does not confirm the *magnitude* we pre-registered. At each platform's
+  calibration-selected load (ρ ≈ 0.43), with stratified competitor arrivals, the effect was about 1.08×, not above
+  1.25×.
 - **Reporting the negative result.** We report this as a negative result for the primary hypothesis. Per the
   protocol, it is not evidence that the mechanism is absent; the descriptive evidence points the other way. Nor is it
   a power failure in the usual sense: the intervals are narrow and exclude 1.25.
 
 **Relation to the original effect.**
-- The original (v5) measurement found about 1.57×; X2 found about 1.08×.
-- **Our working explanation, untested in X2,** is that gateway queueing delay grows steeply and nonlinearly with slot
-  demand, and that X2 sampled a single moderate-load point by design.
-- Other design changes may also contribute: the stratified competitor arrivals (amendment A2), and calibration that is
-  platform-local rather than anchored.
-- A pre-registered load sweep would be needed to separate these explanations, and to establish at what slot demand,
-  if any, the effect exceeds a practically important threshold such as 1.25×.
+- **The comparison.** The original (v5) measurement found 1.57×. The X2 platform with the same model and GPU found
+  1.08×, at essentially the same offered load (205 vs 200 tok/s) and the same gateway slot demand (ρ 0.42 vs 0.43 in
+  the control arm, 0.57 vs 0.58 under attack). The smaller X2 effect therefore cannot be attributed to a lighter load.
+- **The measured difference** is how the competitor's requests arrived.
+  - v5 drew them independently and uniformly over the window, so they clumped.
+  - X2's main stage spread them one per window slot. This was adopted (amendment A2) to guarantee window coverage, not
+    as an attacker model.
+  - At equal mean occupancy, the X2 attack arm saturated the gateway cap during 2 % of the window, against 11 % in v5,
+    and victims queued at the gateway for 6 ms, against 58 ms.
+- **What we do not claim.** This is consistent with burst-driven slot saturation driving the interference, but we did
+  not test it. X2 contains no independent-arrival main arm, and the two studies also differ in date, server instance
+  and baseline latency.
+- **Comparability.** As stated when A2 was adopted, the two arrival laws define different estimands, so the v5 and X2
+  magnitudes are not directly comparable.
+- **A natural follow-up** is a pre-registered comparison of arrival laws, and of load, at a fixed slot demand.
 
 **Generality.**
 - **Relative effect.** The relative effect was strikingly homogeneous across two model families and two GPU classes,
@@ -122,16 +134,18 @@ These analyses were not pre-registered and carry no hypothesis tests.
   and only the model factor is cleanly crossed.
 
 **Practical implication.**
-- **Size of the penalty.** At moderate load, an adversary restricted to an identical authorized budget can impose
-  only a small TTFT penalty (about 8 %, a few to about 16 ms) through request shape alone, and only through a binding
-  gateway cap.
+- **Size of the penalty.** At this load, with competitor requests evenly spread in time, an adversary restricted to
+  an identical authorized budget can impose only a small TTFT penalty (about 8 %, a few to about 16 ms) through request
+  shape alone, and only through a binding gateway cap. v5's larger effect at the same load, with bunched arrivals,
+  suggests that arrival timing matters; that remains to be tested.
 - **SLO.** Victim SLO attainment was unaffected at this load.
 - **Operators.** Operators who size concurrency caps so they rarely bind, or who route latency-sensitive tenants
   around a shared FCFS cap, should not expect this vector to matter at comparable load. Whether it matters near
   saturation remains open.
 
 **Limitations.**
-1. One operating point per platform.
+1. One operating point per platform, under one competitor arrival law (stratified, A2). The X2 estimand differs from
+   v5's.
 2. Platform factors are confounded with GPU.
 3. Absolute load rates differ 20-fold by design; load is matched on slot demand.
 4. The G0 operator was not blind to earlier G1 descriptive summaries. All analysis quantities were frozen beforehand.
@@ -141,5 +155,6 @@ These analyses were not pre-registered and carry no hypothesis tests.
 
 ---
 
-*Not for the paper text: confirm the v5 operating point before stating the v5–X2 load contrast quantitatively. The
-working explanation above is labelled as untested and should stay so.*
+*Not for the paper text: the v5 operating point was verified on 2026-11-30 (`V5_X2_OPERATING_POINT.md`). The earlier
+"moderate load" explanation was withdrawn (`FINAL_PAPER_STATISTICAL_REVIEW.md`, D1 and D2). The arrival-law reading
+above is labelled as untested and must stay so.*

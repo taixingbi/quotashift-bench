@@ -119,6 +119,9 @@ carries a test.**
 
 The confirmatory counterparts are H3 and H2. Both hold on all platforms.
 
+X2a, X2c and X2d share seeds 23000–23009, and X2c and X2d share arrival schedules. The Welch intervals treat the cells
+as independent, which is a descriptive simplification. *(Added after review D2/§1.8.)*
+
 ### 2.4 Model × GPU (descriptive only; no interaction test was pre-registered)
 
 | X2a ratio | RTX 3090 (G0) | L4 (G1) | GPU contrast (L4 / 3090) |
@@ -146,6 +149,20 @@ The confirmatory counterparts are H3 and H2. Both hold on all platforms.
   values. The same individual victims miss the SLO on the same seeds (for example, X2a seed 23019: 3 of 101 in the
   attack arm). The seeded victim traces are shared by design; this was checked and is not duplicated data.
 
+### 2.6 Operating points: calibration A vs A2 main (owed by the A2 review; added after review D3)
+
+The slot demand ρ (Σ (t_terminal − t_sent) / (8 × 120 s), the frozen `x2_select_rates` definition) is shown for both
+stages:
+
+| | g0m0 | g0m1 | g1m0 | g1m1 |
+|---|---|---|---|---|
+| Calibration A ρ_ctl (A/A-ind S–S, iid arrivals), which selected low | 0.408 | 0.418 | 0.423 | 0.426 |
+| A2 main, X2a control arm (stratified arrivals) | 0.422 | 0.431 | 0.470 | 0.472 |
+| A2 main, X2a attack arm | 0.572 | 0.589 | 0.492 | 0.495 |
+
+Source: `V5_X2_OPERATING_POINT.json`. On G1 the A2-main control ρ is about 0.05 above calibration A. The A2 review
+anticipated a change: ρ includes service time, which depends on concurrency.
+
 ## 3. Interpretation
 
 1. **The qualitative signature of the mechanism appears on all four platforms; its pre-registered magnitude does not.**
@@ -156,20 +173,30 @@ The confirmatory counterparts are H3 and H2. Both hold on all platforms.
      - an unchanged backend TTFT, with the added delay located in the gateway queue.
    - Magnitude: about 1.075–1.079×, well below the pre-registered 1.25×. All four 95 % upper bounds are at most 1.124.
 2. **Why the confirmatory verdict is negative.** H1 was designed to confirm an effect **above 1.25×**. The design
-   expectation was the v5 effect of 1.565× (power 0.94 at τ = 0, 1× noise). Under the frozen protocol, at each
-   platform's self-calibrated **low** point (ρ_ctl ≈ 0.41–0.43), the effect is about 1.08×.
+   expectation was the v5 effect of 1.565× (power 0.94 at τ = 0, 1× noise). That power table assumed v5's iid
+   competitor arrivals; X2 main ran under the A2 stratified law (review D2). Under the frozen protocol, at each
+   platform's self-calibrated **low** point (ρ_ctl ≈ 0.41–0.43 at calibration, 0.42–0.47 in the A2 main controls),
+   the effect is about 1.08×.
    - The verdict wording "at this power" is the frozen label.
    - Strictly, the result is not underpowered for 1.25: the intervals are tight and exclude 1.25. The pre-registered
      magnitude is simply not reached at this operating point.
 3. **Consistency.** The across-platform spread of the X2a ratio, 0.0045, is far smaller than each cell's own CI width
    of about 0.08. This is unusually homogeneous; heterogeneity (τ) was a planned threat (protocol §9.6) that did not
    materialise at this operating point.
-4. **Relation to v5 (hypothesis, not tested here).** The X2 effect is much smaller than v5's 1.565×. A plausible
-   reading is that **queueing delay grows steeply with slot demand**, and X2 measured only one moderate-load point
-   (ρ ≈ 0.43). It had no high-load point, a scope reduction listed in protocol §9.5.
-   - Other differences from v5 could contribute: the A2 stratified competitor arrivals, and the platform-local rate
-     calibration.
-   - X2 cannot separate these; it would need a load sweep.
+4. **Relation to v5 (measured differences; causes untested).** *Rewritten after review D1/D2; the earlier "moderate
+   load" reading is withdrawn because the frozen data contradict it.*
+   - **Same operating point.** On the same model and GPU (Qwen2.5-7B, RTX 3090), v5's H1 cell and X2a g0m0 had
+     essentially the same offered load (200 vs 205 tok/s), slot demand (0.433/0.576 vs 0.422/0.572, control/attack)
+     and mean gateway occupancy (`V5_X2_OPERATING_POINT.md`).
+   - **What differed: the competitor arrival law.** v5 used N iid uniform arrivals; X2 main used A2's stratified
+     arrivals (gap CV 0.99 vs 0.41). At equal mean occupancy, the X2 attack arm saturated the cap 2.0 % of the window,
+     against 10.7 % in v5, and the victims' gateway queue was 6.2 vs 57.7 ms.
+   - **The A2 review's position.** It already stated, before any A2 data, that A2 changes the estimand and that X2-A2
+     and v5 magnitudes are not directly comparable.
+   - **Not established.** Whether the arrival law causes the smaller X2 effect is not established. X2 has no
+     iid-arrival main arm, and the date, server instance and baseline TTFT also differ.
+   - **The follow-up.** A pre-registered comparison of arrival laws at fixed load is the natural next study, not a
+     finding of this one.
 5. **Gateway vs direct, C8 vs C32.** The effect needs a **binding** gateway cap.
    - Removing the gateway (direct) or raising the cap to 32 brings the ratio to within ±1 % of 1. This is confirmed as
      equivalence by H2 and H3 on all four platforms.
@@ -179,6 +206,9 @@ The confirmatory counterparts are H3 and H2. Both hold on all platforms.
 ## 4. Threats to validity and limitations
 
 1. **One operating point per platform.** No dose-response in load; the effect size is specific to ρ ≈ 0.43.
+   - **Estimand under A2.** The X2 main arms used stratified competitor arrivals. The H1 estimand is the shape effect
+     for a competitor whose requests are spread one per window stratum, not v5's iid-arrival competitor (A2 review
+     §4). Magnitudes are not directly comparable with v5 (review D2).
 2. **Confounded platform factors.** G0 vs G1 differs in GPU, host, OS, network path (wired LAN through the A4
    transport vs in-VPC) and runner. Model is the only cleanly crossed factor.
 3. **Absolute rates differ about 20× between GPUs** (205–215 vs 10 tok/s) by design. Load is matched in slot demand,

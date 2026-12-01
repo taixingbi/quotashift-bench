@@ -2,6 +2,11 @@
 
     uv run python scripts/x2_final_manifest.py --write    # -> reports/x2/final/PROVENANCE_SHA256.json (write-once)
     uv run python scripts/x2_final_manifest.py --check    # re-hash everything listed; exit 1 on any difference
+    uv run python scripts/x2_final_manifest.py --write --file reports/x2/final/PROVENANCE_SHA256_CLOSEOUT.json
+                                                          # closeout snapshot (adds the closeout artifacts)
+The first manifest (PROVENANCE_SHA256.json, at 82d6a85) is a historical record. Its --check reports exactly three
+changed files: the two drafts revised after the closeout review (FINAL_PAPER_STATISTICAL_REVIEW.md) and this script
+(the --file option). Everything else it lists is unchanged.
 
 Inputs: the 16 main-cell reports (manifest.json, summary.csv, prerun_cache_reset.json), every main run directory's
 files, each platform's QUALIFICATION / RATES / phase pins / stage logs, and the frozen manifests. Code: the frozen
@@ -41,6 +46,11 @@ OUTPUTS = ("reports/x2/ANALYSIS_X2.json", "reports/x2/ANALYSIS_X2.md", "reports/
            "reports/x2/final/tables/cells_primary.csv", "reports/x2/final/tables/x2a_decomposition_ms.csv",
            "reports/x2/final/tables/contrasts_descriptive.csv", "reports/x2/final/figures/fig1_forest_ttft_ratio.png",
            "reports/x2/final/figures/fig2_x2a_decomposition.png")
+CLOSEOUT = ("scripts/evidence_backup.py", "scripts/x2_v5_operating_point.py", "reports/x2/final/V5_X2_OPERATING_POINT.md",
+            "reports/x2/final/V5_X2_OPERATING_POINT.json", "reports/x2/final/tables/v5_x2_operating_point.csv",
+            "reports/x2/final/FINAL_PAPER_STATISTICAL_REVIEW.md", "reports/x2/final/FINAL_CLOSEOUT.md",
+            "reports/x2/final/PROVENANCE_SHA256.json", "reports/backup/EVIDENCE_BACKUP_20261130.json",
+            "reports/backup/EVIDENCE_BACKUP_20261130.md", "docs/X2_AWS_CLOSEOUT_COST_AUDIT.md")
 
 
 def sha(p: Path) -> str:
@@ -70,9 +80,11 @@ def inputs() -> list[Path]:
     return out
 
 
-def build() -> dict:
+def build(closeout: bool = False) -> dict:
     groups = {"code": [REPO / c for c in CODE], "frozen_manifests": [REPO / c for c in FROZEN],
               "inputs": inputs(), "outputs": [REPO / c for c in OUTPUTS]}
+    if closeout:
+        groups["closeout"] = [REPO / c for c in CLOSEOUT]
     missing = [rel(f) for fs in groups.values() for f in fs if not f.is_file()]
     if missing:
         raise SystemExit(f"missing: {missing[:5]}")
@@ -87,8 +99,8 @@ def build() -> dict:
             "files": {k: {rel(f): sha(f) for f in v} for k, v in groups.items()}}
 
 
-def check() -> list[str]:
-    m = json.loads(OUT.read_text())
+def check(path: Path = OUT) -> list[str]:
+    m = json.loads(path.read_text())
     bad = []
     for fs in m["files"].values():
         for r, h in fs.items():
@@ -105,17 +117,19 @@ def main() -> int:
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--write", action="store_true")
     g.add_argument("--check", action="store_true")
+    ap.add_argument("--file", default=str(OUT), help="manifest path (default: the original final-analysis manifest)")
     a = ap.parse_args()
+    out = Path(a.file).resolve()
     if a.check:
-        bad = check()
+        bad = check(out)
         print("provenance OK" if not bad else "MISMATCH:\n  " + "\n  ".join(bad[:30]))
         return 0 if not bad else 1
-    if OUT.exists():
-        print(f"refusing to overwrite {rel(OUT)} (write-once)", file=sys.stderr)
+    if out.exists():
+        print(f"refusing to overwrite {rel(out)} (write-once)", file=sys.stderr)
         return 3
-    m = build()
-    OUT.write_text(json.dumps(m, indent=1) + "\n")
-    print(f"wrote {rel(OUT)}: {m['counts']}")
+    m = build(closeout=out != OUT)
+    out.write_text(json.dumps(m, indent=1) + "\n")
+    print(f"wrote {rel(out)}: {m['counts']}")
     return 0
 
 
