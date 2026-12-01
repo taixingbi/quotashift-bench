@@ -1,0 +1,340 @@
+% References for the QuotaShift X2 paper.
+% Every entry was checked on 2026-11-30 against a bibliographic source of record:
+%   [U] usenix.org presentation page (citation_* metadata: title, authors, proceedings, pages, ISBN)
+%   [C] Crossref DOI metadata (api.crossref.org/works/<doi>)
+%   [O] OpenAlex record (api.openalex.org), including DOI / arXiv identifier
+% See paper/README.md, "References", for the verification procedure. No entry is a placeholder.
+
+% ---------------------------------------------------------------- LLM serving systems
+% verified: [O][C] doi 10.1145/3600006.3613165
+@inproceedings{kwon2023pagedattention,
+  author    = {Woosuk Kwon and Zhuohan Li and Siyuan Zhuang and Ying Sheng and Lianmin Zheng and Cody Hao Yu and
+               Joseph E. Gonzalez and Hao Zhang and Ion Stoica},
+  title     = {Efficient Memory Management for Large Language Model Serving with {PagedAttention}},
+  booktitle = {Proceedings of the 29th Symposium on Operating Systems Principles (SOSP)},
+  pages     = {611--626},
+  year      = {2023},
+  publisher = {ACM},
+  doi       = {10.1145/3600006.3613165}
+}
+
+% verified: [U] osdi22/presentation/yu
+@inproceedings{yu2022orca,
+  author    = {Gyeong-In Yu and Joo Seong Jeong and Geon-Woo Kim and Soojeong Kim and Byung-Gon Chun},
+  title     = {Orca: A Distributed Serving System for {Transformer-Based} Generative Models},
+  booktitle = {16th USENIX Symposium on Operating Systems Design and Implementation (OSDI 22)},
+  pages     = {521--538},
+  year      = {2022},
+  publisher = {USENIX Association},
+  isbn      = {978-1-939133-28-1}
+}
+
+% verified: [U] osdi24/presentation/agrawal
+@inproceedings{agrawal2024sarathi,
+  author    = {Amey Agrawal and Nitin Kedia and Ashish Panwar and Jayashree Mohan and Nipun Kwatra and
+               Bhargav Gulavani and Alexey Tumanov and Ramachandran Ramjee},
+  title     = {Taming {Throughput-Latency} Tradeoff in {LLM} Inference with {Sarathi-Serve}},
+  booktitle = {18th USENIX Symposium on Operating Systems Design and Implementation (OSDI 24)},
+  pages     = {117--134},
+  year      = {2024},
+  publisher = {USENIX Association},
+  isbn      = {978-1-939133-40-3}
+}
+
+% verified: [U] osdi24/presentation/zhong-yinmin
+@inproceedings{zhong2024distserve,
+  author    = {Yinmin Zhong and Shengyu Liu and Junda Chen and Jianbo Hu and Yibo Zhu and Xuanzhe Liu and
+               Xin Jin and Hao Zhang},
+  title     = {{DistServe}: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving},
+  booktitle = {18th USENIX Symposium on Operating Systems Design and Implementation (OSDI 24)},
+  pages     = {193--210},
+  year      = {2024},
+  publisher = {USENIX Association},
+  isbn      = {978-1-939133-40-3}
+}
+
+% verified: [O] doi 10.1109/ISCA59077.2024.00019
+@inproceedings{patel2024splitwise,
+  author    = {Pratyush Patel and Esha Choukse and Chaojie Zhang and Aashaka Shah and {\'I}{\~n}igo Goiri and
+               Saeed Maleki and Ricardo Bianchini},
+  title     = {Splitwise: Efficient Generative {LLM} Inference Using Phase Splitting},
+  booktitle = {Proceedings of the 51st Annual International Symposium on Computer Architecture (ISCA)},
+  pages     = {118--132},
+  year      = {2024},
+  publisher = {IEEE},
+  doi       = {10.1109/ISCA59077.2024.00019}
+}
+
+% verified: [O] doi 10.52202/079017-2000
+@inproceedings{zheng2024sglang,
+  author    = {Lianmin Zheng and Liangsheng Yin and Zhiqiang Xie and Chuyue Sun and Jeff Huang and Cody Hao Yu and
+               Shiyi Cao and Christos Kozyrakis and Ion Stoica and Joseph E. Gonzalez and Clark Barrett and
+               Ying Sheng},
+  title     = {{SGLang}: Efficient Execution of Structured Language Model Programs},
+  booktitle = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024)},
+  pages     = {62557--62583},
+  year      = {2024},
+  doi       = {10.52202/079017-2000}
+}
+
+% verified: [O] arXiv 2211.05102
+@article{pope2022scaling,
+  author    = {Reiner Pope and Sholto Douglas and Aakanksha Chowdhery and Jacob Devlin and James Bradbury and
+               Anselm Levskaya and Jonathan Heek and Kefan Xiao and Shivani Agrawal and Jeff Dean},
+  title     = {Efficiently Scaling Transformer Inference},
+  journal   = {arXiv preprint arXiv:2211.05102},
+  year      = {2022},
+  doi       = {10.48550/arXiv.2211.05102}
+}
+
+% verified: [O] arXiv 2401.08671
+@article{holmes2024fastgen,
+  author    = {Connor Holmes and Masahiro Tanaka and Michael Wyatt and Ammar Ahmad Awan and Jeff Rasley and
+               Samyam Rajbhandari and Reza Yazdani Aminabadi and Heyang Qin and Arash Bakhtiari and
+               Lev Kurilenko and Yuxiong He},
+  title     = {{DeepSpeed-FastGen}: High-throughput Text Generation for {LLMs} via {MII} and {DeepSpeed-Inference}},
+  journal   = {arXiv preprint arXiv:2401.08671},
+  year      = {2024},
+  doi       = {10.48550/arXiv.2401.08671}
+}
+
+% verified: [O]
+@inproceedings{vaswani2017attention,
+  author    = {Ashish Vaswani and Noam Shazeer and Niki Parmar and Jakob Uszkoreit and Llion Jones and
+               Aidan N. Gomez and {\L}ukasz Kaiser and Illia Polosukhin},
+  title     = {Attention Is All You Need},
+  booktitle = {Advances in Neural Information Processing Systems 30 (NIPS 2017)},
+  pages     = {5998--6008},
+  year      = {2017}
+}
+
+% ---------------------------------------------------------------- LLM scheduling, fairness, admission
+% verified: [U] osdi24/presentation/sheng
+@inproceedings{sheng2024fairness,
+  author    = {Ying Sheng and Shiyi Cao and Dacheng Li and Banghua Zhu and Zhuohan Li and Danyang Zhuo and
+               Joseph E. Gonzalez and Ion Stoica},
+  title     = {Fairness in Serving Large Language Models},
+  booktitle = {18th USENIX Symposium on Operating Systems Design and Implementation (OSDI 24)},
+  pages     = {965--988},
+  year      = {2024},
+  publisher = {USENIX Association},
+  isbn      = {978-1-939133-40-3}
+}
+
+% verified: [U] osdi24/presentation/sun-biao
+@inproceedings{sun2024llumnix,
+  author    = {Biao Sun and Ziming Huang and Hanyu Zhao and Wencong Xiao and Xinyi Zhang and Yong Li and Wei Lin},
+  title     = {Llumnix: Dynamic Scheduling for Large Language Model Serving},
+  booktitle = {18th USENIX Symposium on Operating Systems Design and Implementation (OSDI 24)},
+  pages     = {173--191},
+  year      = {2024},
+  publisher = {USENIX Association},
+  isbn      = {978-1-939133-40-3}
+}
+
+% verified: [O] doi 10.52202/079017-1882
+@inproceedings{fu2024ltr,
+  author    = {Yichao Fu and Siqi Zhu and Runlong Su and Aurick Qiao and Ion Stoica and Hao Zhang},
+  title     = {Efficient {LLM} Scheduling by Learning to Rank},
+  booktitle = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024)},
+  pages     = {59006--59029},
+  year      = {2024},
+  doi       = {10.52202/079017-1882}
+}
+
+% verified: [O] arXiv 2305.05920
+@article{wu2023fastserve,
+  author    = {Bingyang Wu and Yinmin Zhong and Zili Zhang and Shengyu Liu and Fangyue Liu and Yuanhang Sun and
+               Gang Huang and Xuanzhe Liu and Xin Jin},
+  title     = {Fast Distributed Inference Serving for Large Language Models},
+  journal   = {arXiv preprint arXiv:2305.05920},
+  year      = {2023},
+  doi       = {10.48550/arXiv.2305.05920}
+}
+
+% verified: [O] doi 10.1145/3698038.3698523
+@inproceedings{patke2024qlm,
+  author    = {Archit Patke and Dhemath Reddy and Saurabh Jha and Haoran Qiu and Christian Pinto and
+               Chandra Narayanaswami and Zbigniew Kalbarczyk and Ravishankar K. Iyer},
+  title     = {Queue Management for {SLO}-Oriented Large Language Model Serving},
+  booktitle = {Proceedings of the 2024 ACM Symposium on Cloud Computing (SoCC)},
+  pages     = {18--35},
+  year      = {2024},
+  publisher = {ACM},
+  doi       = {10.1145/3698038.3698523}
+}
+
+% verified: [O] arXiv 2404.16283
+@article{liu2024andes,
+  author    = {Jiachen Liu and Jae-Won Chung and Zhiyu Wu and Fan Lai and Myungjin Lee and Mosharaf Chowdhury},
+  title     = {Andes: Defining and Enhancing Quality-of-Experience in {LLM}-Based Text Streaming Services},
+  journal   = {arXiv preprint arXiv:2404.16283},
+  year      = {2024},
+  doi       = {10.48550/arXiv.2404.16283}
+}
+
+% ---------------------------------------------------------------- tail latency, interference, predictability
+% verified: [C] doi 10.1145/2408776.2408794
+@article{dean2013tail,
+  author    = {Jeffrey Dean and Luiz Andr{\'e} Barroso},
+  title     = {The Tail at Scale},
+  journal   = {Communications of the ACM},
+  volume    = {56},
+  number    = {2},
+  pages     = {74--80},
+  year      = {2013},
+  doi       = {10.1145/2408776.2408794}
+}
+
+% verified: [O] doi 10.1145/2670979.2670988
+@inproceedings{li2014tales,
+  author    = {Jialin Li and Naveen Kr. Sharma and Dan R. K. Ports and Steven D. Gribble},
+  title     = {Tales of the Tail: Hardware, {OS}, and Application-level Sources of Tail Latency},
+  booktitle = {Proceedings of the ACM Symposium on Cloud Computing (SoCC)},
+  pages     = {1--14},
+  year      = {2014},
+  publisher = {ACM},
+  doi       = {10.1145/2670979.2670988}
+}
+
+% verified: [O] doi 10.1145/2749469.2749475
+@inproceedings{lo2015heracles,
+  author    = {David Lo and Liqun Cheng and Rama Govindaraju and Parthasarathy Ranganathan and Christos Kozyrakis},
+  title     = {Heracles: Improving Resource Efficiency at Scale},
+  booktitle = {Proceedings of the 42nd Annual International Symposium on Computer Architecture (ISCA)},
+  pages     = {450--462},
+  year      = {2015},
+  publisher = {ACM},
+  doi       = {10.1145/2749469.2749475}
+}
+
+% verified: [O] doi 10.1145/2592798.2592821
+@inproceedings{leverich2014reconciling,
+  author    = {Jacob Leverich and Christos Kozyrakis},
+  title     = {Reconciling High Server Utilization and Sub-millisecond Quality-of-Service},
+  booktitle = {Proceedings of the Ninth European Conference on Computer Systems (EuroSys)},
+  pages     = {1--14},
+  year      = {2014},
+  publisher = {ACM},
+  doi       = {10.1145/2592798.2592821}
+}
+
+% verified: [U] osdi20/presentation/gujarati
+@inproceedings{gujarati2020clockwork,
+  author    = {Arpan Gujarati and Reza Karimi and Safya Alzayat and Wei Hao and Antoine Kaufmann and
+               Ymir Vigfusson and Jonathan Mace},
+  title     = {Serving {DNNs} like Clockwork: Performance Predictability from the Bottom Up},
+  booktitle = {14th USENIX Symposium on Operating Systems Design and Implementation (OSDI 20)},
+  pages     = {443--462},
+  year      = {2020},
+  publisher = {USENIX Association},
+  isbn      = {978-1-939133-19-9}
+}
+
+% ---------------------------------------------------------------- measurement and statistics methodology
+% verified: [O] doi 10.1145/1508244.1508275
+@inproceedings{mytkowicz2009wrong,
+  author    = {Todd Mytkowicz and Amer Diwan and Matthias Hauswirth and Peter F. Sweeney},
+  title     = {Producing Wrong Data Without Doing Anything Obviously Wrong!},
+  booktitle = {Proceedings of the 14th International Conference on Architectural Support for Programming
+               Languages and Operating Systems (ASPLOS)},
+  pages     = {265--276},
+  year      = {2009},
+  publisher = {ACM},
+  doi       = {10.1145/1508244.1508275}
+}
+
+% verified: [C] doi 10.1145/2807591.2807644
+@inproceedings{hoefler2015benchmarking,
+  author    = {Torsten Hoefler and Roberto Belli},
+  title     = {Scientific Benchmarking of Parallel Computing Systems},
+  booktitle = {Proceedings of the International Conference for High Performance Computing, Networking, Storage
+               and Analysis (SC '15)},
+  pages     = {1--12},
+  year      = {2015},
+  publisher = {ACM},
+  doi       = {10.1145/2807591.2807644}
+}
+
+% verified: [O] doi 10.1145/2464157.2464160
+@inproceedings{kalibera2013rigorous,
+  author    = {Tom{\'a}{\v s} Kalibera and Richard Jones},
+  title     = {Rigorous Benchmarking in Reasonable Time},
+  booktitle = {Proceedings of the 2013 International Symposium on Memory Management (ISMM)},
+  pages     = {63--74},
+  year      = {2013},
+  publisher = {ACM},
+  doi       = {10.1145/2464157.2464160}
+}
+
+% verified: [O] doi 10.2307/4615733 (JSTOR)
+@article{holm1979simple,
+  author    = {Sture Holm},
+  title     = {A Simple Sequentially Rejective Multiple Test Procedure},
+  journal   = {Scandinavian Journal of Statistics},
+  volume    = {6},
+  number    = {2},
+  pages     = {65--70},
+  year      = {1979},
+  doi       = {10.2307/4615733}
+}
+
+% verified: [O] doi 10.1007/BF01068419
+@article{schuirmann1987tost,
+  author    = {Donald J. Schuirmann},
+  title     = {A Comparison of the Two One-Sided Tests Procedure and the Power Approach for Assessing the
+               Equivalence of Average Bioavailability},
+  journal   = {Journal of Pharmacokinetics and Biopharmaceutics},
+  volume    = {15},
+  number    = {6},
+  pages     = {657--680},
+  year      = {1987},
+  doi       = {10.1007/BF01068419}
+}
+
+% verified: [O] doi 10.1177/1948550617697177
+@article{lakens2017equivalence,
+  author    = {Dani{\"e}l Lakens},
+  title     = {Equivalence Tests: A Practical Primer for $t$ Tests, Correlations, and Meta-Analyses},
+  journal   = {Social Psychological and Personality Science},
+  volume    = {8},
+  number    = {4},
+  pages     = {355--362},
+  year      = {2017},
+  doi       = {10.1177/1948550617697177}
+}
+
+% verified: [O] doi 10.1073/pnas.1708274114
+@article{nosek2018preregistration,
+  author    = {Brian A. Nosek and Charles R. Ebersole and Alexander C. DeHaven and David T. Mellor},
+  title     = {The Preregistration Revolution},
+  journal   = {Proceedings of the National Academy of Sciences},
+  volume    = {115},
+  number    = {11},
+  pages     = {2600--2606},
+  year      = {2018},
+  doi       = {10.1073/pnas.1708274114}
+}
+
+% ---------------------------------------------------------------- models under test
+% verified: [O] arXiv 2412.15115 (author list abbreviated as "Qwen Team")
+@article{qwen2024qwen25,
+  author    = {{Qwen Team}},
+  title     = {{Qwen2.5} Technical Report},
+  journal   = {arXiv preprint arXiv:2412.15115},
+  year      = {2024},
+  doi       = {10.48550/arXiv.2412.15115}
+}
+
+% verified: [O] arXiv 2310.06825
+@article{jiang2023mistral,
+  author    = {Albert Q. Jiang and Alexandre Sablayrolles and Arthur Mensch and Chris Bamford and
+               Devendra Singh Chaplot and Diego de las Casas and Florian Bressand and Gianna Lengyel and
+               Guillaume Lample and Lucile Saulnier and L{\'e}lio Renard Lavaud and Marie-Anne Lachaux and
+               Pierre Stock and Teven Le Scao and Thibaut Lavril and Thomas Wang and Timoth{\'e}e Lacroix and
+               William El Sayed},
+  title     = {{Mistral 7B}},
+  journal   = {arXiv preprint arXiv:2310.06825},
+  year      = {2023},
+  doi       = {10.48550/arXiv.2310.06825}
+}

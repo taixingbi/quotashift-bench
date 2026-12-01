@@ -1,0 +1,10 @@
+# LaTeX build by-products (main.pdf is a committed deliverable; regenerate with `tectonic main.tex`)
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.xdv
+*.fls
+*.fdb_latexmk
+*.synctex.gz

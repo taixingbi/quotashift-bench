@@ -1,0 +1,22 @@
+{
+ "generator": "paper/scripts/make_assets.py",
+ "timeline_figure": true,
+ "inputs_sha256": {
+  "reports/x2/ANALYSIS_X2.json": "a185e96893ae130963c3a6eb6f98f21f6c3800d77da5bf03d715ec5a4f4eae2a",
+  "reports/x2/final/FINAL_EVIDENCE_AUDIT.json": "07fbbe0f70ccaa9f0df9b8f946e18a7155da96e0e774018ca53bbb2917fb3945",
+  "reports/x2/final/tables/cells_primary.csv": "76b1d1e040069daa30c217a974ae2b7bd7b7cf82d5e9a909377a77a4120a816c",
+  "reports/x2/final/tables/x2a_decomposition_ms.csv": "b742d72b19908a998ab5b6b342e600f3e4e02a472fdbeca17567ddaba1445135",
+  "reports/x2/final/tables/contrasts_descriptive.csv": "70a5b750a05e4e25343cb0b36d1fc9625feae2a41d423512b2883b6700fe4184",
+  "reports/x2/final/tables/v5_x2_operating_point.csv": "4aab16fc2372c93869b172762097dc9895780f5aad09f8d664cd6a9efeb9784b",
+  "experiments/x2/g0m0/RATES.json": "b308455cbf23453a92c6e9ea90b4342b795c705cae3d2339870b70cb849be95a",
+  "experiments/x2/g0m1/RATES.json": "74403707b06a7cf3fc8ff0a392fb71c86a2c7b210aafb394c0c142abc7f7d9f6",
+  "experiments/x2/g1m0/RATES.json": "6496a4c862b6f03868c1e38bdbf70b3b9ec8adee909748d87960c6a0e0f6805d",
+  "experiments/x2/g1m1/RATES.json": "f59c4b7b6412be6e0062c9e349180e31f0def269d134daa8d555e1bef88a55af",
+  "results/x2_g0m0_X2a_decode_vs_short_low_C8__control/20261130T004657Z_fcfs_23000/requests.parquet": "a503b2ee824f04348e1e97b45c55bb25afc1dd070bae627cb97d63268a0dedf8",
+  "results/x2_g0m0_X2a_decode_vs_short_low_C8__attack/20261130T004437Z_fcfs_23000/requests.parquet": "18e5c931f50df15330c9a162b7a9057b3f1b2dba22456736de77c8d6f84bfbbf",
+  "experiments/x2/g0m0/QUALIFICATION.json": "b7954a13dd74be51c7f3170f5a0a98bb4e17a9b71d5963faadb47d7f9198ec3a",
+  "experiments/x2/g0m1/QUALIFICATION.json": "9d75429c1f2264fc18839995403d3960017a3d83a793bbf151edb739427604bb",
+  "experiments/x2/g1m0/QUALIFICATION.json": "f8a4a062ca9c08977573c7e69bb51c1ddf37f6d6a120a6d917b5085c883477e0",
+  "experiments/x2/g1m1/QUALIFICATION.json": "83881526028e245dc04def38d8235f1bf502d41a8cd664e34e735549ee404ef9"
+ }
+}

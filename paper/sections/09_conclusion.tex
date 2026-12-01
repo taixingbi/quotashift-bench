@@ -1,0 +1,17 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We asked whether a tenant that spends an identical token budget on decode-heavy rather than short requests can
+degrade co-tenant TTFT on a shared LLM server, and tested a preregistered prediction of a large effect on four
+independently qualified model$\times$GPU platforms. The large effect did not replicate: under a binding FCFS gateway
+cap the decode-heavy competitor raised victim TTFT by 7.5--7.9\%, not the preregistered 25\%, and the intervals
+exclude 25\% on every platform. Its structure did replicate on every platform: the penalty arose in the gateway's
+admission queue, it vanished without the gateway and with a non-binding cap, the engine itself showed no
+meaningful change, and the relative effect was the same across models and GPUs.
+
+For practitioners, the result is reassuring at moderate load: token quotas plus continuous batching left only a
+few-millisecond, gateway-local penalty, and caps that rarely bind remove it. For researchers, it identifies an open
+question. At the same load and slot demand where an earlier study found 1.57$\times$, X2's evenly spread competitor
+arrivals saturated the cap far less often and produced 1.08$\times$. Whether the competitor's arrival timing, rather
+than its request shape alone, determines how much interference an equal-budget tenant can cause is the natural
+next preregistered experiment.

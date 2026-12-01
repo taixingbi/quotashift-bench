@@ -1,0 +1,91 @@
+% QuotaShift X2 manuscript. Build: see paper/README.md  (tectonic main.tex  or  latexmk -pdf main.tex)
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}             % tectonic / xelatex: Times-compatible text font
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=0.95]
+\else
+  \usepackage[T1]{fontenc}          % pdflatex: IEEEtran's Times via ptm
+\fi
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,decorations.pathreplacing}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\usepackage{url}
+
+\graphicspath{{figures/}}
+
+% ---- notation used throughout -------------------------------------------------------------------------------
+\newcommand{\ratio}{\ensuremath{R}}                 % geometric-mean TTFT ratio, attack/control
+\newcommand{\cD}{\textsf{D}}                       % decode-heavy competitor
+\newcommand{\cS}{\textsf{S}}                       % short competitor
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\begin{document}
+
+\title{Equal Tokens, Unequal Waits? A Preregistered Four-Platform Study of Output-Length Interference in Shared
+LLM Serving}
+
+\author{\IEEEauthorblockN{\todo{author names and affiliations}}}
+
+\maketitle
+
+\begin{abstract}
+Per-tenant token quotas are a common fairness mechanism in shared large language model (LLM) serving, yet a
+decode-heavy request occupies serving capacity far longer than a short one with the same token cost.
+An earlier single-platform study by the same project measured a 1.57$\times$ increase in victim time-to-first-token
+(TTFT) when a competitor spent an identical token budget on decode-heavy instead of short requests behind a
+concurrency-capped first-come-first-served (FCFS) gateway. We report a preregistered replication on four
+independently qualified and self-calibrated platforms (Qwen2.5-7B and Mistral-7B, each on an RTX~3090 and an
+NVIDIA~L4), with 544 paired runs, an outcome-blind evidence audit and a frozen analysis. The primary hypothesis, an
+effect above 1.25$\times$ at a binding gateway cap of 8, was \emph{not supported} on any platform: the observed
+ratios were 1.075--1.079$\times$, with 95\% confidence intervals that exclude both 1.0 and 1.25. The three
+secondary hypotheses held on all four platforms: the effect was equivalent to zero on the direct vLLM path and at
+a non-binding cap of 32, and backend TTFT was unchanged. Descriptively, 83--93\% of the added delay was waiting
+in the gateway queue, and the relative effect differed by less than 0.5\% across models and GPUs. The X2
+competitor arrivals were stratified in time rather than independent as in the earlier study, and at matched load
+and slot demand the X2 attack arm saturated the gateway cap about five times less often. Whether arrival timing
+explains the smaller effect was not tested. Under identical token budgets, request shape alone produced a small,
+consistent, gateway-local TTFT penalty at this operating point, not the large effect that was preregistered.
+\end{abstract}
+
+\begin{IEEEkeywords}
+LLM serving, multi-tenancy, performance interference, time-to-first-token, admission control, vLLM,
+preregistration, replication
+\end{IEEEkeywords}
+
+\input{sections/01_introduction}
+\input{sections/02_background}
+\input{sections/03_research_questions}
+\input{sections/04_methodology}
+\input{sections/05_experimental_setup}
+\input{sections/06_results}
+\input{sections/07_discussion}
+\input{sections/08_threats_to_validity}
+\input{sections/09_conclusion}
+
+\section*{Artifact availability}
+The protocol, amendments, frozen analysis code, SHA-256 provenance manifests, derived tables and the scripts that
+regenerate every figure and table of this paper are in the QuotaShift repository (\texttt{paper/README.md} maps
+each figure and table to its generating command and source file). Raw per-request records are retained privately
+with checksums and an off-machine verified backup; they are not published with the paper. \todo{public archive and
+DOI for the code and derived data, if the venue requires one}
+
+\section*{Acknowledgment}
+\todo{funding, compute and acknowledgments. Drafting of this manuscript was assisted by an AI coding assistant
+working from the repository record (\texttt{docs/AI\_ASSISTANCE\_LOG.md}); the authors must review and state the
+venue-required disclosure.}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

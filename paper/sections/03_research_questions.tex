@@ -1,0 +1,55 @@
+\section{Research Questions and Hypotheses}
+\label{sec:rq}
+
+The study addresses one overarching question: \emph{how does a competitor's output-token demand, at a fixed
+authorized token budget, affect co-tenant TTFT on a shared LLM server, and how does this vary with gateway
+concurrency, direct serving, model and GPU?} It is broken into five research questions.
+
+\begin{description}
+\item[RQ1 (magnitude)] At a binding gateway cap ($C=8$), does a decode-heavy competitor raise victim user TTFT
+relative to a token-matched short competitor, and by how much?
+\item[RQ2 (gateway vs direct)] Does the effect persist when requests go directly to vLLM without the gateway?
+\item[RQ3 (concurrency)] Does the effect persist when the cap does not bind ($C=32$)?
+\item[RQ4 (locus)] Is the added delay in the gateway queue or in the engine?
+\item[RQ5 (generality)] How does the effect vary across models and GPU platforms at matched slot demand?
+\end{description}
+
+RQ1--RQ4 map to four preregistered hypotheses (Table~\ref{tab:hyp}), each stated per platform $p$ at its own
+calibrated operating point. Let $\ell_s$ be the per-seed log ratio of victim mean user TTFT, attack arm over
+control arm, and $\ratio=\exp(\bar\ell)$ the geometric-mean ratio. RQ5 is answered descriptively: no
+model$\times$GPU interaction test was preregistered.
+
+\begin{table}[t]
+\centering
+\caption{Preregistered hypotheses (protocol X2 \S6), unchanged by any amendment. ``Holm-$m$'' = Holm step-down
+correction over a fixed family of $m$ tests at $\alpha=0.05$~\cite{holm1979simple}; a non-evaluable member enters
+with $p=1$.}
+\label{tab:hyp}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.06\columnwidth}p{0.42\columnwidth}p{0.08\columnwidth}p{0.34\columnwidth}}
+\toprule
+ID & Claim (platform $p$, own low point) & Cell, $n$ & Test, family\\
+\midrule
+H1 & \cD\ vs \cS\ at $C=8$: $\ratio>1.25$ (primary) & X2a, 24 & one-sided $t$ of $\bar\ell>\log1.25$;
+Holm-4 over platforms\\
+H2 & \cD\ vs \cS\ on the direct path is equivalent within [0.8, 1.25] & X2c, 10 & TOST; Holm-8 with H3\\
+H3 & \cD\ vs \cS\ at $C=32$ is equivalent within [0.8, 1.25] & X2d, 10 & TOST; Holm-8 with H2\\
+H4 & At $C=8$, backend TTFT within [0.9, 1.1]$\times$ control \emph{and} engine queue negligible & X2a, 24 &
+TOST + v5 engine rule; own criterion\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Replication rule and verdict}
+A platform \emph{replicates} iff H1 is supported and H2, H3 and H4 hold on it. The study verdict is
+\textsc{replicates} iff at least three of four platforms replicate; \textsc{replicates-on-$k$} ($k\in\{1,2\}$) is
+descriptive; otherwise \textsc{not replicated at this power}. The protocol forbids reporting ``H1 not
+supported'' as absence of the mechanism, and forbids interim looks: data were analysed only when every cell of
+every admissible platform existed.
+
+\paragraph{Design power}
+Simulating the full conjunction under the frozen rules and the earlier study's noise estimates gave
+$P(\textsc{replicates})=0.937$ at a true ratio of 1.565 with no between-platform heterogeneity, 0.591 with
+heterogeneity $\tau=0.2$, and 0.138 at a true ratio of 1.4 (\texttt{reports/x2/VERDICT\_POWER.json}). The design
+was thus powered for an effect of the earlier magnitude, not for one near the 1.25 threshold.

@@ -1,0 +1,115 @@
+\section{Results}
+\label{sec:results}
+
+We report confirmatory results first (\S\ref{sec:res:integrity}--\S\ref{sec:res:secondary}), using only the
+frozen analysis output, and then descriptive analyses (\S\ref{sec:res:locus}--\S\ref{sec:res:slo}), which carry no
+tests. Ratios are attack/control geometric means of victim mean user TTFT with 95\% intervals over seeds.
+
+\subsection{Data integrity}
+\label{sec:res:integrity}
+All four platforms passed qualification, completed calibration~A (6/6 blocks each) and completed the main stage
+(4/4 blocks each), with no reruns. The outcome-blind audit found every one of the 544 main runs present and
+paired, all 14 validity gates passed in all 16 cells, no missing value in any analysed column, verified
+prefix-cache resets for every block, engine-queue counters in 544/544 runs, and one server start per platform's
+main cells. Boundary snapshots were available for 544/544 arms; none failed, and 2 of 48 arms in g0m1's X2a cell
+were flagged (reported, not excluded). Every cell lies in stratum E$\wedge$Vb, so all 16 hypothesis tests were
+evaluable. Pins of the protocol, analysis code and amendment manifests all verified.
+
+\subsection{Primary hypothesis (H1)}
+\label{sec:res:h1}
+\textbf{H1 was not supported on any platform} (Table~\ref{tab:confirmatory}, Fig.~\ref{fig:forest}). The X2a
+ratios were 1.077 [1.038, 1.118] (Qwen / RTX~3090), 1.075 [1.038, 1.112] (Mistral / RTX~3090), 1.075 [1.033, 1.119]
+(Qwen / L4) and 1.079 [1.036, 1.124] (Mistral / L4). Every one-sided $p$ against 1.25 exceeded 0.9999, and Holm over
+the four platforms rejected none. Because H1 failed, no platform satisfied the replication conjunction and the
+frozen verdict is \textsc{not replicated at this power} (0 of 4).
+
+Three features qualify this negative result. First, the threshold was resolvable: on every platform the X2b A/A
+control was tight (0.995--1.007) and $\log1.25$ exceeded twice its 95\% half-width. Second, the result is not an
+underpowered null in the usual sense: every 95\% upper bound is at most 1.124, so effects at or above 1.25 are
+excluded at each platform's operating point. Third, every X2a interval also lies above 1.0. No test of ``ratio
+$>1$'' was preregistered, so this is a descriptive observation, but it is the only cell type whose interval
+excludes 1.0 on any platform; the nearest is g0m1's X2b A/A control, whose lower bound is 0.9996
+(Table~\ref{tab:cells}). The frozen per-cell classification is ``equivalent'' for all 16 cells, because every
+90\% interval lies inside [0.8, 1.25].
+
+\input{tables/tab_confirmatory}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_effects_forest.pdf}
+\caption{All 16 cells: geometric-mean victim user-TTFT ratio with 95\% interval (log axis). Grey band: the
+equivalence region [0.8, 1.25] (shown to 1.25); dashed line: the H1 threshold. Marker shape and color identify the
+platform. Source: \texttt{reports/x2/final/tables/cells\_primary.csv} (cell values equal
+\texttt{ANALYSIS\_X2.json}); generator \texttt{paper/scripts/make\_assets.py}.}
+\label{fig:forest}
+\end{figure}
+
+\input{tables/tab_cells}
+
+\subsection{Secondary hypotheses: direct path, concurrency and backend (H2--H4)}
+\label{sec:res:secondary}
+\textbf{Gateway vs direct vLLM (H2).} Sending the same decode-heavy and short competitors directly to vLLM, with no
+gateway cap, gave ratios of 0.999--1.006, all equivalent to 1 within [0.8, 1.25] (TOST $p\le8.5\times10^{-11}$;
+Holm over eight rejects all). Under continuous batching at this load, the engine absorbed the decode-heavy
+competitor without a measurable TTFT effect on the victims.
+
+\textbf{Concurrency, $C=8$ vs $C=32$ (H3).} Raising the gateway cap to 32 likewise removed the effect: ratios
+0.998--1.007, all equivalent ($p\le5.8\times10^{-11}$). The effect therefore requires a cap that binds at this
+load.
+
+\textbf{Engine-side effect (H4).} At $C=8$, victim backend TTFT rose by 0.6--1.4\% (ratios 1.006--1.014),
+equivalent within [0.9, 1.1] on every platform ($p\le3.8\times10^{-17}$), and the engine queue was negligible in
+all 48 X2a arms of every platform. H2, H3 and H4 thus hold on 4/4 platforms. Note that the backend increase,
+though small, is not zero: three of the four 95\% intervals exclude 1.0 (Table~\ref{tab:confirmatory}).
+
+\subsection{Where the added delay arises (descriptive)}
+\label{sec:res:locus}
+Decomposing X2a victim TTFT by arm (Fig.~\ref{fig:decomp}, Table~\ref{tab:mechanism}) shows that the added delay
+under the decode-heavy competitor was $+5.56$ and $+5.45$\,ms on the RTX~3090 and $+15.49$ and $+16.36$\,ms on the
+L4 (arm means over seeds),
+of which 83--93\% was additional waiting in the gateway's FCFS queue. Backend TTFT moved by 0.4--1.6\,ms.
+
+The two non-binding conditions confirm the same picture from the other side. Ratios of cell ratios, which compare
+the X2a effect with the X2d ($C=32$) and X2c (direct) effects on the same platform, were 1.070--1.077 and
+1.069--1.076, with all Welch 95\% intervals excluding 1. These contrasts were not preregistered, share seeds with
+X2a, and are descriptive; their confirmatory counterparts are H3 and H2.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_x2a_decomposition.pdf}
+\caption{X2a ($C=8$): victim mean TTFT per arm, split into backend TTFT and gateway-queue wait (means over 24
+seeds; labels give user TTFT in ms). The decode-heavy arm (D) adds gateway-queue wait; backend TTFT is nearly
+unchanged. Source: \texttt{reports/x2/final/tables/x2a\_decomposition\_ms.csv}; generator
+\texttt{paper/scripts/make\_assets.py}.}
+\label{fig:decomp}
+\end{figure}
+
+\input{tables/tab_mechanism}
+
+\subsection{Model and GPU heterogeneity (descriptive)}
+\label{sec:res:het}
+The relative effect was strikingly homogeneous (Table~\ref{tab:heterogeneity}). The four X2a ratios span 0.0045,
+far less than each cell's own interval width (about 0.08); model contrasts (Mistral/Qwen) and GPU contrasts
+(L4/RTX~3090) all lie within 0.998--1.004. Between-platform heterogeneity was a planned threat to the verdict
+(\S\ref{sec:rq}) that did not materialize at this operating point.
+
+The absolute effect was not homogeneous: about 5.5\,ms on the RTX~3090 versus about 16\,ms on the L4, roughly in
+proportion to baseline victim TTFT (67--69\,ms vs 185--186\,ms, a factor of about 2.8). The two GPU platforms also
+reached the same relative effect by different routes. On the RTX~3090 the competitor carries a large share of
+slot demand (attack-arm $\rho$ 0.57--0.59 vs 0.42--0.43 in control), and the attack arm spends 2.0--2.4\% of the
+window at the cap. On the L4, where three victims at a long hold time already account for most of the demand, the
+competitor adds little ($\rho$ 0.49 vs 0.47), but the cap is reached in the control arm already (3.6--3.7\% of the
+window) and slightly more often under attack (4.9--5.1\%) (Table~\ref{tab:operating}). We note this as a
+descriptive observation; the design does not identify why the relative effects coincide. GPU is confounded with
+host, network path and runner, so the GPU contrast is a contrast of whole platforms; model is the only cleanly
+crossed factor.
+
+\input{tables/tab_heterogeneity}
+
+\subsection{Victim SLO attainment (secondary)}
+\label{sec:res:slo}
+Victim SLO success (TTFT $\le$2\,s and end-to-end $\le$30\,s) was 1.000 in both arms on the RTX~3090 platforms and
+0.997--0.998 on the L4 platforms, where the paired attack$-$control difference was $-0.0012$ [$-0.0030$, 0.0007]
+for X2a and $-0.0011$ [$-0.0028$, 0.0006] for the X2b A/A control. At this load the SLO is at its ceiling and does
+not discriminate between arms. The two L4 platforms show the same individual SLO misses on the same seeds; their
+victim schedules are shared by design, and this was checked not to be duplicated data.

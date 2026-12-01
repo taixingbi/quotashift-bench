@@ -1,0 +1,67 @@
+\section{Threats to Validity}
+\label{sec:threats}
+
+\paragraph{Limited models and GPU architectures}
+The study covers two 7B instruction models and two GPUs (one consumer Ampere card, one data-center Ada card), one
+GPU per server, and one vLLM version and configuration. Larger models, tensor-parallel serving, other engines,
+different batching limits or quantization may change both baseline latencies and occupancy dynamics.
+
+\paragraph{Confounded platform factors}
+Model is the only cleanly crossed factor. GPU is confounded with host, operating environment, network path (a
+dedicated wired LAN link vs an in-VPC path) and runner. Statements about ``GPU'' differences are statements about
+whole platforms. The near-identical relative effects across platforms make this confound less consequential for the
+main conclusions than for absolute latencies.
+
+\paragraph{Workload representativeness and synthetic traffic}
+Tenants, prompts and arrivals are synthetic and benign: three Poisson victim tenants with short requests, and one
+competitor with one of two fixed shapes (64/256 or 64/64) and \texttt{ignore\_eos}, so that every request generates
+exactly its authorized output. Production traffic mixes lengths, has correlated arrivals and session structure, and
+terminates on EOS. The design isolates request shape at an equal token budget; it does not estimate the
+interference present in any production workload.
+
+\paragraph{Calibration, operating point and arrival law}
+Each platform contributes one operating point, selected by a frozen rule near 43\% control slot demand; there is no
+load dose-response. Load is matched in slot demand, not tokens per second (205--215 vs 10 tok/s). Calibration used
+i.i.d.\ competitor arrivals while the main stage used the stratified A2 law, so main-stage control slot demand
+differed from calibration (0.422--0.431 vs 0.408--0.418 on the RTX~3090; 0.470--0.472 vs 0.423--0.426 on the L4).
+Most importantly, the H1 estimand under A2 is the shape effect for a competitor whose requests are spread one per
+window stratum; it differs from the earlier study's estimand, and the A2 choice may itself explain much of the
+smaller effect (\S\ref{sec:discussion}).
+
+\paragraph{Network and measurement effects}
+Latency is timed on the runner, so user and backend TTFT include the runner--server network path. The two GPU
+classes reach the server by different paths, contributing to the absolute differences. Host monitoring is limited
+to boundary snapshots outside each measured window, so bursts inside an arm are not observable; the engine-queue
+rule and backend TTFT (H4) are the safeguards on the generation path. Engine-queue measurements are engine-global
+finish-time histograms; per-victim engine queueing is not identifiable. Two of 48 g0m1 X2a arms carried host flags
+(no failures), included as frozen.
+
+\paragraph{Gateway-specific implementation}
+The gateway is the benchmark's own single global FCFS queue with a hard in-flight cap and a 60\,s queue timeout,
+running in the runner process. Production gateways may use per-tenant queues, weighted or token-aware admission,
+priorities, timeouts or multiple replicas, and would change the magnitude and possibly the presence of the effect.
+Likewise, the direct path was limited only by the runner's concurrency limit and vLLM's own scheduler; it isolates
+admission queueing plus any change in engine batching, not the gateway's software overhead.
+
+\paragraph{Statistical power and uncertainty}
+The design had high power for an effect of the earlier magnitude (0.94 at 1.565) and low power near the threshold
+(0.14 at 1.4). The observed effects were far below 1.25 with tight intervals, so the H1 failure is not a power
+artifact; but the descriptive claim that the effect exceeds 1.0 was not preregistered and is not Holm-protected.
+The descriptive contrasts (Welch intervals) treat cells that share seeds as independent. The victim SLO was at its
+ceiling and carries little information at this load.
+
+\paragraph{Operational deviations (A5, A6) and blinding}
+Two G0 stage authorizations under the operational amendment A5 stopped: one before its first step (a false-positive
+concurrency check), one at the g0m0$\to$g0m1 changeover because A5's flag check did not account for the
+Mistral-specific launch flags. Both stops occurred before any traffic of the affected stage; neither touched a
+measured block, and no step was retried or re-parameterized. A6 corrected only the pre-traffic flag check; g0m1
+was then run fresh (changeover, qualification, calibration, main), about six hours after g0m0 ended. The driver
+code that sends traffic and the analysis were byte-identical across these authorizations, which was tested.
+Separately, the G0 operator had seen descriptive summaries of the G1 results before G0 data collection; all analysis
+quantities had been frozen and pinned before then, and none changed.
+
+\paragraph{External validity}
+The findings speak to a shared server at moderate load with a binding FCFS admission cap. They do not establish the
+size of the effect near saturation, under bursty adversarial arrival timing, with many competitors, or in
+production multi-replica deployments. Our study is attack-side only; we make no claim about the effectiveness of
+any mitigation.

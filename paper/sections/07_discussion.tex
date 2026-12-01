@@ -1,0 +1,83 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{What the results establish}
+Within the tested envelope---7B instruction models, two GPU classes, a single vLLM version, an FCFS gateway, one
+operating point per platform at about 43\% control slot demand, and stratified competitor arrivals---the evidence
+supports four statements.
+\begin{enumerate}
+\item \emph{Equal token budgets did not yield exactly equal interference.} A competitor that spent its budget on
+decode-heavy requests raised victim TTFT by about 7.5--7.9\% relative to a token-matched short competitor, a
+precisely estimated and platform-invariant ratio (descriptive; intervals exclude 1.0).
+\item \emph{The effect was not large.} The preregistered claim of more than 25\% was rejected everywhere, with
+upper bounds of at most 12.4\%. In absolute terms the penalty was 5--16\,ms on baselines of 67--186\,ms, and victim
+SLOs were unaffected.
+\item \emph{The effect lived in the admission layer.} It appeared only under a binding cap; it was equivalent to
+zero on the direct path and at $C=32$ (H2, H3), backend TTFT changed by at most 1.4\% and the engine queue stayed
+negligible (H4), and 83--93\% of the added delay was gateway queueing. Continuous batching inside vLLM absorbed
+the longer-output requests without measurable victim harm at this load.
+\item \emph{At matched slot demand, the relative effect did not depend on model or GPU}, while the absolute penalty
+scaled with each platform's baseline latency.
+\end{enumerate}
+The protocol forbids reading the H1 failure as absence of the mechanism, and the data do not support that reading
+either: the mechanism's qualitative signature (a gateway-local penalty that vanishes when the cap does not bind)
+was present on every platform. What failed is the preregistered magnitude.
+
+\subsection{Why the effect was smaller than in the earlier study}
+The design expected an effect near the earlier 1.565$\times$. Table~\ref{tab:operating} compares the earlier H1 cell
+with X2a using identical definitions on frozen per-run records. On the same model and GPU, the two operating points
+were nearly the same in offered load (200 vs 205 tok/s), slot demand (0.433/0.576 vs 0.422/0.572, control/attack)
+and mean gateway occupancy (3.44/4.44 vs 3.34/4.40 slots). An explanation based on lighter load is therefore not
+supported for this comparison; an earlier draft of our own analysis offered it and was withdrawn after this check.
+
+What did differ, measurably, was the competitor's arrival process. The earlier study drew the $N$ competitor
+arrivals i.i.d.\ uniformly over the window (inter-arrival gap CV 0.99); X2's main stage spread them one per stratum
+(CV 0.41, amendment A2). At equal mean occupancy, the earlier attack arm spent 10.7\% of the window with all eight
+slots busy, against 2.0\% in X2, and its victims queued 57.7\,ms on average at the gateway, against 6.2\,ms. This
+is what a multi-server queue predicts: waiting depends on how often occupancy reaches the cap, which depends on
+bursts of long holders, not on mean utilization alone.
+
+\textbf{This explanation is plausible but untested.} X2 contains no i.i.d.-arrival main arm, and the comparison
+also differs in date, server instance, baseline TTFT (85 vs 67\,ms), realized victim count (112 vs 108 per arm) and
+number of seeds. A2's review stated, before any A2 data existed, that the two arrival laws define different
+estimands and that their magnitudes are not directly comparable. The direct test is a preregistered comparison that
+crosses the arrival law (i.i.d., stratified, and possibly a burst law) with \cD\ vs \cS\ at $C=8$ on one platform
+at fixed load and slot demand, with the arrival-law$\times$shape interaction as the primary contrast and $n$ set by a
+power analysis on the X2 and v5 variances. That study was not run.
+
+\input{tables/tab_operating_point}
+
+\subsection{Implications}
+The implications below follow from the measured results; where they go beyond them, we say so.
+
+\paragraph{Admission control and concurrency planning}
+A global concurrency cap converts holding-time differences into queueing for everyone behind it. In our data, the
+same competitors produced no measurable victim effect once the cap stopped binding ($C=32$) or was removed. Operators
+who size caps so that they rarely bind at expected load, or who keep latency-sensitive tenants out of a shared FCFS
+admission queue, should not expect this vector to matter at comparable load. We did not measure behavior near
+saturation in X2; the earlier study's higher-load cell (not part of X2, and flagged there because its own noise
+floor exceeded the threshold) suggests that the stakes rise sharply as the cap binds more often.
+
+\paragraph{Token-aware scheduling and quotas}
+Token budgets equalized the competitor's \emph{cost} but not its \emph{occupancy}: the decode-heavy arm held more
+slot-seconds (Table~\ref{tab:operating}). Fairness schemes that weight output tokens more heavily than input
+tokens~\cite{sheng2024fairness}, or admission policies that account for predicted output
+length~\cite{fu2024ltr,patke2024qlm}, target exactly this gap. Our results bound how much harm the gap caused here
+(small, gateway-local); they do not evaluate any such policy.
+
+\paragraph{Multi-tenant isolation}
+At this load the shared engine itself provided effective isolation between request shapes: backend TTFT and engine
+queueing were essentially unchanged. The weak point was the shared admission queue in front of it. This suggests
+evaluating isolation at the layer where requests can wait, not only at the accelerator.
+
+\paragraph{Gateway observability}
+Because the added delay was almost entirely gateway waiting, it is invisible to engine-side metrics such as vLLM's
+own TTFT and queue histograms. Recording per-request admission time ($t_{\mathrm{sent}}-t_{\mathrm{offered}}$) and
+the fraction of time at the cap made the mechanism measurable here; the earlier study's frozen check also found
+that victim queueing tracked time-at-cap closely. These quantities are cheap to export from a gateway.
+
+\paragraph{Measuring small effects}
+The X2 effect was a few milliseconds on a 67\,ms baseline. Detecting it reliably required per-platform evidence that
+the instrumentation itself did not shift TTFT, a matched A/A noise floor at the same operating point, seeds rather
+than requests as the unit of analysis, and an outcome-blind audit before the analysis. Without these, an effect of
+this size would be hard to distinguish from measurement artifacts~\cite{mytkowicz2009wrong,hoefler2015benchmarking}.

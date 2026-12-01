@@ -1,0 +1,53 @@
+\section{Background and Motivation}
+\label{sec:background}
+
+This section summarizes established background from the literature. Statements about the systems studied
+here are deferred to \S\ref{sec:method}--\S\ref{sec:results} and are measurements, not assumptions.
+
+\paragraph{Prefill and decode}
+Autoregressive Transformer inference has two phases~\cite{vaswani2017attention,pope2022scaling}. \emph{Prefill}
+processes all prompt tokens in parallel and produces the first output token; \emph{decode} then generates one token
+per forward pass, reusing cached attention keys and values (the KV cache). Prefill is compute-bound; decode is
+typically memory-bandwidth-bound and its duration grows linearly with output length. Several systems separate or
+interleave the two phases to manage their interference: chunked prefill and stall-free batching in
+Sarathi-Serve~\cite{agrawal2024sarathi}, and phase disaggregation onto separate GPUs in
+DistServe~\cite{zhong2024distserve} and Splitwise~\cite{patel2024splitwise}.
+
+\paragraph{TTFT and token latency}
+Interactive LLM services are commonly evaluated by time-to-first-token (TTFT), dominated by queueing and prefill,
+and by time-per-output-token or inter-token latency, dominated by decode~\cite{zhong2024distserve,liu2024andes}.
+We distinguish \emph{user-facing} TTFT, measured from when a client offers a request, from \emph{backend} TTFT,
+measured from when the request is sent to the engine; the difference is time spent waiting in front of the engine.
+
+\paragraph{Continuous batching and KV-cache management}
+Orca introduced iteration-level scheduling, which admits and retires requests between decode iterations instead
+of waiting for a whole batch to finish~\cite{yu2022orca}. vLLM's PagedAttention allocates the KV cache in
+fixed-size blocks, raising the number of concurrently resident sequences~\cite{kwon2023pagedattention}; other
+engines adopt related designs~\cite{zheng2024sglang,holmes2024fastgen}. With continuous batching, a long-output
+request does not stall the batch, but it does hold a sequence slot and KV blocks for its whole lifetime.
+
+\paragraph{Concurrency limits, head-of-line blocking and gateway queueing}
+Deployments often place an API gateway or router in front of engines, with a cap on in-flight requests to bound
+memory, protect latency, or enforce tenant limits. A capped FCFS gateway is a multi-server queue: when all $C$ slots
+are busy, new arrivals wait, regardless of how small their own work is. This is head-of-line blocking at the
+admission layer. In such a queue, waiting depends on the distribution of holding times and of arrivals, not only
+on their means; bursts of long holders can exhaust all slots even at moderate mean utilization. Queue-aware LLM
+schedulers and admission controllers address this with request prioritization, output-length prediction or
+preemption~\cite{wu2023fastserve,fu2024ltr,patke2024qlm,sun2024llumnix}.
+
+\paragraph{Fairness and multi-tenant isolation}
+Token-based fairness for LLM serving has been formalized by Sheng et al.\ (Virtual Token Counter), who argue
+that request counts are a poor fairness unit and weight service by input and output tokens~\cite{sheng2024fairness}.
+Interference between co-located workloads, and its effect on tail latency, is a long-standing systems
+concern~\cite{dean2013tail,li2014tales,leverich2014reconciling,lo2015heracles}, as is predictable latency for
+shared DNN serving~\cite{gujarati2020clockwork}. Our question sits between these lines: if each tenant receives the
+same \emph{token} budget, can the \emph{shape} of one tenant's requests still change another tenant's latency, and
+where in the stack does the change arise?
+
+\paragraph{Why measure rather than assume}
+The direction of the effect is intuitive; its magnitude is not. It depends on whether the cap binds, on the
+arrival process, on engine batching, and on the platform. Prior work also shows that benchmark conclusions about
+small latency differences are fragile to measurement setup and analysis
+choices~\cite{mytkowicz2009wrong,kalibera2013rigorous,hoefler2015benchmarking}. We therefore fix hypotheses and
+analysis in advance~\cite{nosek2018preregistration} and test equivalence explicitly where the claim is
+``no effect''~\cite{schuirmann1987tost,lakens2017equivalence}.
