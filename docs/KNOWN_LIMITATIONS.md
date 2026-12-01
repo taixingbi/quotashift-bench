@@ -368,3 +368,6 @@
     magnitudes are not directly comparable (`reports/x2/final/V5_X2_OPERATING_POINT.md`).
   - The AWS inventory covers us-east-1 only (the roles are region-locked). The tag-filtered budget reports $0, so
     billing is not verified.
+- **AWS after the NAT removal (2026-11-30).** The Terraform configuration still declares `network_mode = "nat"`.
+  `terraform plan` shows 3 to add, and any routine apply would recreate the NAT, the EIP and their cost (about
+  $1.20/day). Costs are configuration-based estimates; billing was not verified (owner decision D4).

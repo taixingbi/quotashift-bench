@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -53,3 +54,14 @@ def test_verify_passes_then_detects_tamper_missing_and_extra(tmp_path: Path) -> 
     (pkg2 / "repo" / "stray.txt").write_text("x")
     v = EB.verify(pkg2, recs2)
     assert not v["ok"] and v["unexpected_files"] == ["repo/stray.txt"]
+
+
+def test_verify_only_is_read_only(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """--verify-only must never write into the package (the backup drive is not modified after creation)."""
+    pkg, recs = _package(tmp_path)
+    (pkg / "MANIFEST.json").write_text(json.dumps({"files": recs}))
+    before = {str(f): (f.stat().st_mtime_ns, f.read_bytes()) for f in pkg.rglob("*") if f.is_file()}
+    monkeypatch.setattr(sys, "argv", ["evidence_backup.py", "--verify-only", str(pkg)])
+    assert EB.main() == 0
+    after = {str(f): (f.stat().st_mtime_ns, f.read_bytes()) for f in pkg.rglob("*") if f.is_file()}
+    assert after == before and not (pkg / "DEST_SHA256SUMS").exists()

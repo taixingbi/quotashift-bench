@@ -714,3 +714,14 @@ Written **before** the re-run, from the read-only forensic review of attempt 1 (
 - **Review before revision.** Discrepancies were committed in `FINAL_PAPER_STATISTICAL_REVIEW.md` (`33496aa`) before
   any draft was changed.
   - The original provenance manifest is kept as history; a closeout manifest supersedes it for current files.
+
+## ADR-X2-CLOSEOUT-2 — Owner decisions D1–D6 and their execution (2026-11-30)
+
+| Decision | Ruling | Outcome |
+|---|---|---|
+| D1 | **Approved**: remove the X2 NAT gateway, EIP and route | executed via the reviewed targeted plan (C01–C03, `docs/X2_AWS_CLOSEOUT_COST_AUDIT.md` §4): 3 deletes, nothing else; saves $1.20/day |
+| D2 | Backup encryption: **owner only** | not touched; the drive was not modified (C04) |
+| D3 | Root keys and local credentials: **not authorized** | not used, not modified |
+| D4 | Cost-allocation tags and Cost Explorer: **not authorized** | none; costs remain configuration-based estimates |
+| D5 | Revised paper wording: **accepted** | preserved as committed (`fbfe7c7`) |
+| D6 | Follow-up: **deferred**, documentation only | recorded in `FINAL_CLOSEOUT.md` §8; not pre-registered |

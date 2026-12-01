@@ -9,7 +9,7 @@
 - no remote-state write.
 
 Calls used the least-privilege `quotashift-x1-readonly` role, plus `quotashift-x1-operator` for the Terraform reads.
-**This plan is NOT executed. Each step needs the owner's separate approval of the exact plan.**
+**Step 1 was EXECUTED on 2026-11-30 (owner decision D1, "X2 Final Closeout — Revised Authorization"); see §4. Step 2 is not authorized.**
 
 This document supersedes the cost estimate in `docs/X2_AWS_EVIDENCE_AND_CLEANUP.md` §2, which charged the S3 endpoint
 as an interface endpoint; it is a free gateway endpoint.
@@ -133,3 +133,28 @@ AWS_PROFILE=quotashift-x1-operator terraform -chdir=infra/terraform apply nat-re
 
 **Never proposed:** deleting S3 objects, ECR images, local or remote Terraform state, or changing bucket versioning or
 lifecycle.
+
+## 4. Execution record: step 1 (2026-11-30 EST, owner decision D1)
+
+All calls used the `quotashift-x1-operator` role for state and apply, and the `quotashift-x1-readonly` role for
+verification. No root credential was used, and no AWS CLI profile was changed. There was no Cost Explorer call and no
+cost-allocation tag change.
+
+| Block | Start–end (EST) | Duration | Action | Evidence |
+|---|---|---|---|---|
+| C01 | 19:20:39–19:21:11 | 0.5 min | `aws_ops.sh state-backup research` (read-only state pull); drift check; saved targeted plan reviewed as JSON; dependency review | state copy `~/QuotaShift-backups/tfstate/research-20261201T002040Z.tfstate` (mode 600, sha256 `0dc08a86…`); drift: "No changes"; plan: exactly `aws_eip.nat[0]`, `aws_nat_gateway.this[0]`, `aws_route.private_nat[0]` = delete, nothing else; the EIP's only ENI is the NAT's; the NAT is referenced only by the QuotaShift private route table |
+| C02 | 19:21:11–19:22:44 | 1.6 min | pre-check (GPU ASG 0/0, ECS 0 running and 0 pending); `terraform apply <reviewed plan file>` | apply exit 0; NAT deletion time 2026-12-01T00:21:32Z |
+| C03 | 19:23:01–19:23:34 | 0.6 min | verification | `nat-08714c32f4a46174f` = deleted; active NATs 0; EIPs 0; NAT routes in `rtb-0e5c8b513966de05b` 0; S3 gateway endpoint available; Terraform state has no NAT, EIP or route entries; full `plan -destroy` 60 (was 63); other projects unchanged (2 ECS clusters, 4 ECR repositories, 11 log groups) |
+
+**Result:**
+- **Removed:** the NAT gateway, the Elastic IP (public IPv4) and the private default route. That saves **$1.20/day,
+  about $36.50/month**.
+- **Remaining QuotaShift recurring cost:** about $0.78/month (Route 53 hosted zone $0.50, ECR images $0.28, S3 and
+  logs ≈ $0).
+- **Total idle NAT + EIP spend** from G1's end (2026-11-27 22:13 UTC) to deletion (2026-12-01 00:21 UTC): about 3.09
+  days × $1.20 ≈ **$3.7**. This is estimated from configuration; billing was not verified, by owner decision D4.
+
+**Configuration note.** `research.tfvars` still sets `network_mode = "nat"`, so `terraform plan` now shows **3 to
+add**: exactly the removed resources. That is the rollback path, and it also means **any routine `terraform apply`
+recreates the NAT and its cost**. The configuration was left unchanged because the approval covered removal only.
+Before any future apply, review the plan for these three resources.

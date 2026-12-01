@@ -2,9 +2,9 @@
 
 **Date:** 2026-11-30.
 **Authorization:** the owner's "QuotaShift X2 — Final Research Closeout" (P0–P4).
-**Status:**
+**Status: CLOSED (2026-11-30 19:2x EST).**
 - **Research complete.** The data are backed up off-machine and verified.
-- **AWS cleanup is planned but not executed.** It awaits the owner.
+- **AWS idle network path removed** (owner decision D1). Remaining owner-only items are in §6.
 
 ## 1. Outcome in one paragraph
 
@@ -38,7 +38,7 @@ role of the arrival law is **untested**.
 | Tables and figures | `reports/x2/final/tables/`, `reports/x2/final/figures/` |
 | Backup verification report and manifest | `reports/backup/EVIDENCE_BACKUP_20261130.{md,json}` |
 | AWS inventory, costs, cleanup and rollback plan | `docs/X2_AWS_CLOSEOUT_COST_AUDIT.md` |
-| Provenance (SHA-256) | `PROVENANCE_SHA256.json` (analysis snapshot, `82d6a85`); `PROVENANCE_SHA256_CLOSEOUT.json` (this closeout) |
+| Provenance (SHA-256) | `PROVENANCE_SHA256.json` (analysis snapshot, `82d6a85`); `PROVENANCE_SHA256_CLOSEOUT.json` (closeout, `fbfe7c7`); **`PROVENANCE_SHA256_FINAL.json` (final state, after D1; use this for `--check`)** |
 
 ## 3. Data backup (P0)
 
@@ -50,15 +50,22 @@ role of the arrival law is **untested**.
 - **Originals:** untouched. Nothing was uploaded.
 - **Open items:** the drive is **not encrypted**, and a cold re-verification after re-plugging is recommended (§6).
 
-## 4. AWS (P1)
+## 4. AWS (P1; D1 executed)
 
-- **Idle QuotaShift spend:** the NAT gateway plus its public IPv4 cost **$1.20/day, about $36.50/month**. About $3.7 has
-  accrued since G1 ended on 11-27.
-- **Removal:** a targeted Terraform removal of 3 resources (NAT, EIP, NAT route) eliminates that. It has been
-  previewed non-destructively and comes with a rollback.
-- **Remaining:** about $0.78/month (Route 53 hosted zone $0.50, ECR images $0.28, S3 and logs ≈ $0). An optional full
-  teardown that keeps S3 and ECR leaves about $0.28/month.
-- **Nothing executed.**
+- **Removed on 2026-11-30**, via the reviewed targeted plan and nothing else: the NAT gateway
+  `nat-08714c32f4a46174f`, its Elastic IP and the private default route. Execution log:
+  `docs/X2_AWS_CLOSEOUT_COST_AUDIT.md` §4.
+- **Verified:**
+  - 0 NAT gateways, 0 EIPs, 0 NAT routes;
+  - Terraform state consistent: the full destroy preview went from 63 to 60;
+  - the S3 gateway endpoint, S3 evidence, ECR images and Terraform state are preserved;
+  - other projects' resources are unchanged.
+- **Saving:** **$1.20/day (about $36.50/month)**. Idle spend before removal was about $3.7, from 11-27 22:13 to
+  12-01 00:21 UTC.
+- **Remaining QuotaShift recurring cost:** about **$0.78/month** (Route 53 hosted zone $0.50, ECR images $0.28, S3 and
+  logs ≈ $0). These are configuration-based estimates; billing was not verified (D4).
+- **Caution:** the configuration still declares NAT mode, so a routine `terraform apply` would recreate it (plan shows
+  3 to add).
 
 ## 5. Reproducing
 
@@ -69,7 +76,7 @@ uv run python scripts/x2_final_audit.py                    # outcome-blind evide
 uv run python scripts/x2_analysis.py --reports reports/x2 --experiments experiments/x2 --out <dir>   # frozen analysis
 uv run python scripts/x2_final_descriptive.py              # descriptive tables + figures
 uv run python scripts/x2_v5_operating_point.py             # v5 vs X2 operating points
-uv run python scripts/x2_final_manifest.py --check --file reports/x2/final/PROVENANCE_SHA256_CLOSEOUT.json
+uv run python scripts/x2_final_manifest.py --check --file reports/x2/final/PROVENANCE_SHA256_FINAL.json
 uv run pytest -q && uv run ruff check src tests scripts && uv run mypy src/quotashift
 ```
 
@@ -81,18 +88,21 @@ uv run pytest -q && uv run ruff check src tests scripts && uv run mypy src/quota
   `uv run python scripts/evidence_backup.py --verify-only <package>`.
 - **Frozen analysis output.** Today's run reproduced byte-identically.
 
-## 6. Owner decisions still required
+## 6. Owner decisions (ruled 2026-11-30, "X2 Final Closeout — Revised Authorization")
 
-| # | Decision | Recommendation |
-|---|---|---|
-| 1 | **Approve the AWS NAT/EIP removal** (exact plan: `docs/X2_AWS_CLOSEOUT_COST_AUDIT.md` §3 step 1; first a read-only `state-backup`) | approve: saves $1.20/day; rollback in minutes; no data affected |
-| 2 | Optional full AWS teardown keeping S3 and ECR (requires `terraform state rm`) | later, or never: saves only about $0.50/month |
-| 3 | **Encrypt the backup drive** (Finder → Encrypt "kingston", APFS in-place) and store it away from the Mac | do it: the evidence includes server logs with private addresses |
-| 4 | Cold re-verification of the backup after re-plugging (`evidence_backup.py --verify-only`) | do it once |
-| 5 | **Remove the root user's access keys** from this Mac's default AWS CLI profile | do it: the repository never needs root, and the least-privilege roles worked for everything here |
-| 6 | Billing verification. The tag-filtered budget reports $0, which is implausible; either activate the `Project` cost-allocation tag or approve one Cost Explorer query (about $0.01) | optional |
-| 7 | Accept the revised paper wording (review D1–D3): the "moderate load" explanation is withdrawn, and the arrival-law difference is stated as measured and untested | accept |
-| 8 | Whether to pre-register a follow-up comparing arrival laws (iid vs stratified) at fixed slot demand | the open scientific question |
+| # | Decision | Ruling | Status |
+|---|---|---|---|
+| D1 | Remove the X2 NAT gateway, EIP and route | **approved** | ✅ done and verified (§4) |
+| D2 | Encrypt the backup drive | **owner only** | open, owner action; the drive was not modified by Claude |
+| D3 | Root access keys and local AWS credentials | **not authorized** | untouched; only the limited roles were used |
+| D4 | Cost-allocation tags and Cost Explorer | **not authorized** | untouched; costs are estimates from configuration |
+| D5 | Revised paper wording (review D1–D3) | **accepted** | preserved as committed |
+| D6 | Follow-up research direction | **deferred**, document only | §8; nothing pre-registered or run |
+
+**Still open, owner only:**
+- the drive encryption (D2);
+- optionally, a cold re-verification after re-plugging, using the read-only `evidence_backup.py --verify-only`;
+- optionally, a full teardown that keeps S3 and ECR, which needs a new authorization.
 
 ## 7. Limitations (summary; full lists in `FINAL_STATISTICAL_ANALYSIS.md` §4 and `docs/KNOWN_LIMITATIONS.md`)
 
@@ -105,3 +115,32 @@ uv run pytest -q && uv run ruff check src tests scripts && uv run mypy src/quota
 - **Victim SLO** is at its ceiling.
 - **Inventory coverage.** Other AWS regions were not inspectable with the least-privilege roles, and billing data
   were not verified.
+
+## 8. Deferred follow-up direction (D6: documentation only; not pre-registered, not scheduled)
+
+**The question X2 leaves open.** At the same model, GPU, offered load and slot demand, v5 (iid, bunched competitor
+arrivals) showed 1.57× and X2 (stratified arrivals, A2) showed 1.08×. Does the competitor's *arrival timing*, rather
+than its request shape alone, determine how much FCFS-gateway interference an equal-budget tenant can cause?
+
+**A possible design, for a future protocol.** Nothing here is a commitment, and nothing has been run.
+- Within one platform, cross the arrival law (iid uniform vs stratified, and possibly a burst law) with D vs S at
+  C = 8, holding offered load and slot demand fixed.
+- Add one or more load levels.
+- Pre-register:
+  - the threshold;
+  - the primary contrast: the arrival-law × shape interaction on the log TTFT ratio;
+  - n, from a power analysis on the X2 and v5 variances.
+- Reuse the frozen measurement apparatus.
+- Keep it attack-side only, as before: no defenses, no schedulers.
+
+## 9. Closeout execution log (2026-11-30 EST)
+
+| Block | Start–end | Duration | Validation evidence |
+|---|---|---|---|
+| C01 state backup and dependency review | 19:20:39–19:21:11 | 0.5 min | state copy `research-20261201T002040Z.tfstate` (sha256 `0dc08a86…`); drift "No changes"; saved plan = exactly 3 expected deletes; dependency check clean |
+| C02 removal | 19:21:11–19:22:44 | 1.6 min | nothing running (ASG 0/0, ECS 0); apply of the reviewed plan file, exit 0 |
+| C03 verification | 19:23:01–19:23:34 | 0.6 min | NAT deleted (00:21:32Z); EIPs 0; NAT routes 0; state 60 to destroy (was 63); other projects unchanged |
+| C04 artifacts and checksums | 19:23:34–19:24:19 | 0.8 min | backup re-verified read-only (12,657 / 601,440,872 bytes; drive listing unchanged); provenance intact except the `evidence_backup.py` fix; pins 6/6; frozen analysis byte-identical; evidence audit PASS |
+| C05 closeout report | 19:24:19–about 19:30 | about 6 min | this report; ADR-X2-CLOSEOUT-2; final provenance manifest; tests, ruff and mypy |
+
+**Total:** about 10 min, against a preliminary ETA of 17–35 min.

@@ -1,7 +1,7 @@
 """Off-machine evidence backup: copy, then independently verify (owner "Final Research Closeout", P0, 2026-11-30).
 
     uv run python scripts/evidence_backup.py --dest /Volumes/<drive>       # copy + verify (write-once package)
-    uv run python scripts/evidence_backup.py --verify-only <package dir>   # re-verify an existing package
+    uv run python scripts/evidence_backup.py --verify-only <package dir>   # re-verify (read-only) an existing package
 
 Package <dest>/quotashift-evidence-<UTC date>/:
   repo/<path>                 every git-ignored file of the repository except regenerable caches (.venv, __pycache__,
@@ -97,13 +97,15 @@ def write_sums(path: Path, recs: dict[str, dict]) -> None:
     path.write_text("".join(f"{v['sha256']}  {r}\n" for r, v in recs.items()))
 
 
-def verify(pkg: Path, src_recs: dict[str, dict]) -> dict:
+def verify(pkg: Path, src_recs: dict[str, dict], *, write: bool = True) -> dict:
+    """Re-hash the package against src_recs. write=False (used by --verify-only) never writes to the package."""
     rels = list(src_recs)
     dst = hash_tree(pkg, [r for r in rels if (pkg / r).is_file()])
     missing = [r for r in rels if r not in dst]
     mism = [r for r in dst if dst[r]["sha256"] != src_recs[r]["sha256"] or dst[r]["bytes"] != src_recs[r]["bytes"]]
     mtime = [r for r in dst if dst[r]["mtime"] != src_recs[r]["mtime"]]
-    write_sums(pkg / "DEST_SHA256SUMS", dst)
+    if write:
+        write_sums(pkg / "DEST_SHA256SUMS", dst)
     on_disk = sorted(str(f.relative_to(pkg)) for f in pkg.rglob("*") if f.is_file())
     extra = [r for r in on_disk if r not in src_recs and r not in (
         "SOURCE_SHA256SUMS", "DEST_SHA256SUMS", "VERIFICATION.json", "repo.bundle", "MANIFEST.json")]
@@ -176,7 +178,7 @@ def main() -> int:
     if a.verify_only:
         pkg = Path(a.verify_only)
         src = json.loads((pkg / "MANIFEST.json").read_text())["files"]
-        ver = verify(pkg, src)
+        ver = verify(pkg, src, write=False)                    # read-only: the package is never modified
         print(json.dumps({k: (v if not isinstance(v, list) else len(v)) for k, v in ver.items()}, indent=1))
         return 0 if ver["ok"] else 1
     pkg, rec = backup(Path(a.dest))

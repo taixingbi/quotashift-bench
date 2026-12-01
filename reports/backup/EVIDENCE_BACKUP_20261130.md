@@ -63,3 +63,15 @@ uv run python scripts/evidence_backup.py --verify-only /Volumes/kingston/quotash
 ```
 
 The original evidence is untouched, and nothing was uploaded anywhere.
+
+## Post-creation note (2026-11-30, C04)
+
+- **An earlier rewrite.** In the first closeout session, `--verify-only` **rewrote `DEST_SHA256SUMS`** inside the
+  package at 18:54:15, 8 s after the package was finalized at 18:54:07, with identical content: its 12,657 hashes equal
+  `SOURCE_SHA256SUMS` line by line. No evidence file was affected.
+- **The fix.** `--verify-only` is now strictly read-only (`verify(write=False)`), covered by
+  `tests/unit/test_evidence_backup.py::test_verify_only_is_read_only`.
+- **Re-verification in C04, read-only.** 12,657 of 12,657 files and 601,440,872 bytes, 0 mismatches, the bundle OK. A
+  sorted file and timestamp listing of the package is identical before and after the run, and no file on the drive is
+  newer than 19:00.
+- **Encryption** is handled by the owner (decision D2).
