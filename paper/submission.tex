@@ -1,0 +1,94 @@
+% QuotaShift X2 manuscript, SUBMISSION-LENGTH version (target: 10 pages of main text before the references).
+% Full-length version: main.tex + sections/. Build: see paper/README.md  (tectonic submission.tex)
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}             % tectonic / xelatex: Times-compatible text font
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=0.95]
+\else
+  \usepackage[T1]{fontenc}          % pdflatex: IEEEtran's Times via ptm
+\fi
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,decorations.pathreplacing}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\usepackage{url}
+
+\graphicspath{{figures/}}
+
+% ---- notation used throughout -------------------------------------------------------------------------------
+\newcommand{\ratio}{\ensuremath{R}}                 % geometric-mean TTFT ratio, attack/control
+\newcommand{\cD}{\textsf{D}}                       % decode-heavy competitor
+\newcommand{\cS}{\textsf{S}}                       % short competitor
+
+\begin{document}
+
+\title{Equal Tokens, Unequal Waits? A Preregistered Four-Platform Evaluation of Output-Length Interference
+at a Shared LLM Serving Gateway}
+
+\author{\IEEEauthorblockN{Anonymous Author(s)}
+\IEEEauthorblockA{\textit{Affiliation withheld for double-blind review}}}
+
+\maketitle
+
+\begin{abstract}
+Shared LLM serving systems often allocate capacity by token quotas, yet a request with many output tokens holds a
+serving slot far longer than a short request of similar token cost. We ask whether this gap lets one tenant raise
+other tenants' time-to-first-token (TTFT) under an identical authorized token budget, and where in the serving
+stack any such interference arises. An earlier single-platform study by the same project measured a 1.57$\times$
+victim-TTFT increase behind a concurrency-capped first-come-first-served (FCFS) gateway. We report a preregistered
+evaluation, designed as its replication, on four independently qualified and calibrated model$\times$GPU platforms
+(Qwen2.5-7B and Mistral-7B, each on an RTX~3090 and an NVIDIA~L4): 544 arm runs forming 272 attack/control seed
+pairs, an outcome-blind evidence audit and a hash-pinned frozen analysis. Before the main stage, a disclosed
+amendment replaced the earlier study's i.i.d.\ competitor arrivals with stratified arrivals, keeping request counts,
+token budgets, shapes, caps and victims fixed, so X2 is not an exact replication. The primary hypothesis, a ratio
+above 1.25 at a binding gateway cap of 8, was not supported on any platform; the frozen verdict is \textsc{not
+replicated at this power}. Observed ratios were 1.075--1.079, and every 95\% confidence interval lay within
+[1.033, 1.124], excluding 1.25. All three secondary hypotheses held on every platform: the decode-heavy and short
+competitors were equivalent within [0.8, 1.25] on the direct vLLM path and at a non-binding cap of 32, and backend
+TTFT was equivalent within [0.9, 1.1] with negligible engine queueing. Descriptively, the earlier study's qualitative
+pattern reappeared, a penalty confined to the binding gateway (83--93\% of the added 5--16\,ms was admission
+waiting), but its magnitude did not. At nearly the same offered load and mean slot occupancy as the earlier cell,
+the X2 attack arm spent 2.0\% rather than 10.7\% of the window at the cap, and its victims waited 6.2 rather than
+57.7\,ms. Average occupancy therefore did not predict interference in this comparison; because the arrival law also
+changed, the magnitude gap cannot be attributed to it or to any other single factor.
+\end{abstract}
+
+\begin{IEEEkeywords}
+LLM serving, multi-tenancy, performance interference, time-to-first-token, admission control, vLLM,
+preregistration, replication
+\end{IEEEkeywords}
+
+\input{sections_submission/01_introduction}
+\input{sections_submission/02_background}
+\input{sections_submission/03_research_questions}
+\input{sections_submission/04_methodology}
+\input{sections_submission/05_experimental_setup}
+\input{sections_submission/06_results}
+\input{sections_submission/07_discussion}
+\input{sections_submission/08_threats_to_validity}
+\input{sections_submission/09_conclusion}
+
+\section*{Artifact availability}
+Protocol, amendments, frozen analysis code, SHA-256 manifests, derived tables, the asset generator, a claim-to-evidence
+matrix and an extended version of this paper (full operational detail on amendments A3--A6, qualification and
+calibration) will be released in anonymized form. Raw per-request records are retained privately with checksums.
+
+\section*{Use of AI assistance}
+An AI coding assistant helped draft and revise this manuscript and its asset generator from the repository record;
+the assistance is logged. The authors are responsible for the content.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

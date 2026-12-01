@@ -1,28 +1,57 @@
 # QuotaShift X2 manuscript
 
-**Equal Tokens, Unequal Waits? A Preregistered Four-Platform Replication of Output-Length Interference at a Shared
-LLM Serving Gateway**
+**Equal Tokens, Unequal Waits? A Preregistered Four-Platform Evaluation of Output-Length Interference at a Shared LLM
+Serving Gateway**
 
-- **Format:** IEEE conference (`IEEEtran`), two columns.
-- **Status:** major revision, 2026-12-01 (first complete draft 2026-11-30). Both were written from the frozen X2
-  record. No new experiment, inference call or change to frozen artifacts was made for either. See
-  `REVISION_REPORT.md` for every change and `REVIEWER_SELF_ASSESSMENT.md` for a simulated skeptical review.
+- **Format:** IEEE conference (`IEEEtran`), two columns. No venue has been chosen, and compliance with any specific
+  venue's rules is **not** claimed. See "Target venue" below.
 - **Anonymity:** the author block is anonymized for double-blind review.
+- **History:** this manuscript has gone through three versions, all written from the frozen X2 record. No experiment,
+  inference call or change to frozen artifacts was made for any of them.
+
+| Date | Version | Commit | Records |
+|---|---|---|---|
+| 2026-11-30 | First complete draft | `d880901` | — |
+| 2026-12-01 | Major revision | `c06e326` | `REVISION_REPORT.md`, `REVIEWER_SELF_ASSESSMENT.md` |
+| 2026-12-01 | Submission-readiness revision (this one) | — | `SUBMISSION_READINESS_REPORT.md` |
+
+## Two versions
+
+| Version | Source | PDF | Length | Purpose |
+|---|---|---|---|---|
+| **Full-length** | `main.tex` + `sections/` | `main.pdf` | 14 pages; references start on p. 13 | Extended version with all operational detail; the record for the claim matrix |
+| **Submission** | `submission.tex` + `sections_submission/` | `submission.pdf` | 11 pages; main text ends on p. 10, references on pp. 10–11 | Target: ≤ 10 pages of main text, references excluded |
+
+**What both versions share:**
+- the abstract, hypotheses, decisions and every headline number;
+- `tables/` (generated), `tables_hand/tab_novelty.tex`, `figures/` and `references.bib`.
+
+**What the submission version omits.** The full-length version keeps all of these:
+- Fig. 1(b), the calibration figure and the model × GPU table, whose values are stated in the text;
+- the long per-area related-work paragraphs, replaced by Table I and three paragraphs;
+- operational detail of amendments A3–A6.
+
+**Not used to reach the length:** fonts, margins, line spacing or figure sizes were not reduced. The baseline
+full-length manuscript before this revision is preserved at commit `c06e326`.
 
 ## Layout
 
 ```text
 paper/
-├── main.tex                    # preamble, abstract, section includes, artifact note, bibliography
-├── main.pdf                    # compiled manuscript (committed deliverable)
-├── references.bib              # 39 verified entries (see "References")
-├── sections/01_introduction.tex … 09_conclusion.tex
-├── figures/                    # generated vector PDFs + SOURCES.json (input SHA-256)
-├── tables/                     # generated LaTeX tables (do not edit by hand)
-├── scripts/make_assets.py      # regenerates every data-bearing figure and table
-├── CLAIM_EVIDENCE_MATRIX.md    # every headline claim -> section, experiment, source, value, status, limits
-├── REVISION_REPORT.md          # major revision: weakness -> revision -> evidence -> limitation -> claim change
-├── REVIEWER_SELF_ASSESSMENT.md # simulated skeptical MLSys review
+├── main.tex, sections/                 # full-length version
+├── submission.tex, sections_submission/# submission-length version (same preamble, abstract, tables, figures, bib)
+├── main.pdf, submission.pdf            # compiled (committed deliverables)
+├── references.bib                      # 39 verified entries (see "References")
+├── figures/                            # generated vector PDFs + SOURCES.json (input SHA-256)
+├── tables/                             # generated LaTeX tables (do not edit by hand)
+├── tables_hand/tab_novelty.tex         # hand-written positioning table (literature, no data)
+├── scripts/make_assets.py              # regenerates every data-bearing figure and table
+├── CLAIM_EVIDENCE_MATRIX.md            # every claim -> section (both versions), source, value, status
+├── REPLICATION_FRAMING_AUDIT.md        # P0: every "replication" use; A2 kept/changed; framing decision
+├── NOVELTY_GAP_ANALYSIS.md             # P1: what is established, the gap, C1-C4, novelty risk
+├── THREE_REVIEWER_ASSESSMENT.md        # P4: three simulated skeptical reviews
+├── SUBMISSION_READINESS_REPORT.md      # this revision: changes, cuts, validation, remaining weaknesses
+├── REVISION_REPORT.md, REVIEWER_SELF_ASSESSMENT.md   # previous (major) revision, kept as history
 └── README.md
 ```
 
@@ -33,17 +62,28 @@ From the repository root:
 ```sh
 uv sync
 uv run python paper/scripts/make_assets.py     # figures/*.pdf, tables/*.tex, figures/SOURCES.json
-cd paper && tectonic main.tex                  # -> main.pdf  (runs BibTeX automatically)
-# or, with a TeX Live install:  latexmk -pdf main.tex
+cd paper
+tectonic main.tex                              # full-length   -> main.pdf
+tectonic submission.tex                        # submission    -> submission.pdf
+# or, with TeX Live:  latexmk -pdf main.tex && latexmk -pdf submission.tex
 ```
 
 - **Tested toolchain:** Tectonic (XeTeX engine), which fetches the required TeX packages on first use.
-- **Fonts:** under XeTeX the text font is TeX Gyre Termes, a Times clone; under pdfLaTeX it is IEEEtran's default
-  Times.
-- **Clean build state:** no LaTeX errors, no undefined references or citations, no overfull boxes. A few cosmetic
-  underfull-box warnings remain, in narrow table cells and the bibliography.
-- **Length:** 13 pages, about 11.3 pages of body text before the references. Tables I–VIII and Figs. 1–5 are
-  numbered as in the PDF.
+- **Fonts:** under XeTeX the text font is TeX Gyre Termes, a Times clone; under pdfLaTeX it is IEEEtran's Times.
+- **Clean build state, both versions:** no LaTeX errors, no undefined references or citations, no overfull boxes.
+  Only cosmetic underfull-box warnings remain.
+- **Checking the length:** `pdftotext -layout submission.pdf - | grep -n REFERENCES` gives the page where the
+  references start. Main text is everything before that heading, including the artifact and AI-assistance notes.
+
+## Reproducibility check
+
+From the repository root. None of these steps uses the network, a GPU or AWS.
+
+```sh
+for s in pin_v5 pin_x2 pin_x2_a2 pin_x2_a3 pin_x2_a4 pin_x2_a5 pin_x2_a6; do uv run python scripts/$s.py --check; done
+uv run python paper/scripts/verify_provenance.py reports/x2/final/PROVENANCE_SHA256_FINAL.json   # 4,465 files
+uv run pytest -q && uv run ruff check src tests scripts paper/scripts && uv run mypy src/quotashift
+```
 
 `make_assets.py` reads only frozen outputs, at full precision: `ANALYSIS_X2.json`, `DESCRIPTIVE_X2.json` and
 `V5_X2_OPERATING_POINT.json`, not the 4-decimal CSV views. Every printed value is therefore rounded once. The script
@@ -53,6 +93,9 @@ the git-ignored raw records of one seed, which are present locally and in the ve
 them the script skips that figure and says so.
 
 ## Figure and table provenance
+
+Numbering below is for the full-length `main.pdf`. The submission version's numbering is mapped in
+`CLAIM_EVIDENCE_MATRIX.md`.
 
 | Item | Content | Source data | Generated by |
 |---|---|---|---|
@@ -123,8 +166,11 @@ There are no TODO markers left in the PDF. The following are owner decisions.
 3. **Public artifact archive and DOI**, if the venue requires one. Decide which derived data to release; raw
    per-request data are private by project policy. The v5 protocol and data should be released with it, because the
    paper's comparator is that unpublished study.
-4. **Target venue and page limit.** The body is about 11.3 pages. For a 10-page limit, the candidates are:
-   - condensing §V-D and §V-E into §VIII;
-   - moving Fig. 1(b) and Table II to an appendix;
-   - folding Table VII into the text.
+4. **Target venue.** `submission.pdf` has ≤ 10 pages of main text in IEEEtran two-column. Once a venue is chosen,
+   verify these against its official call:
+   - template, page limit and whether references are excluded;
+   - appendix policy and anonymization rules;
+   - whether an AI-use statement is required.
+
+   Then port to the venue's template. MLSys, for example, uses its own template; this has not been done.
 5. **Citation style.** IEEEtran does not print DOIs. Switch to a DOI-printing style if the venue wants them.

@@ -1,6 +1,9 @@
 \section{Background and Related Work}
 \label{sec:background}
 
+Table~\ref{tab:novelty} summarizes how X2 relates to each line of work discussed below.
+\input{tables_hand/tab_novelty}
+
 \paragraph{Prefill, decode and latency metrics}
 Autoregressive Transformer inference has two phases~\cite{vaswani2017attention,pope2022scaling}. \emph{Prefill}
 processes the prompt in parallel and produces the first output token; \emph{decode} then generates one token per
@@ -24,7 +27,7 @@ absorbs a decode-heavy competitor without harming co-tenants.
 Sheng et al.\ argue that request counts are a poor fairness unit for LLM serving and propose the Virtual Token
 Counter, which weights service by input and output tokens with separate costs~\cite{sheng2024fairness}; it descends
 from weighted fair queueing~\cite{demers1989fair}. Such schedulers decide \emph{which} tenant is served next. We
-instead hold a simple, widely deployed policy fixed (an FCFS concurrency cap in front of an engine) and measure how
+instead hold one simple admission policy fixed (a global FCFS concurrency cap in front of an engine) and measure how
 much interference remains between tenants with \emph{equal} token budgets but different request shapes. Our results
 quantify the occupancy gap that token-weighted schemes target; they do not evaluate those schemes.
 
@@ -65,3 +68,13 @@ choices~\cite{mytkowicz2009wrong,kalibera2013rigorous,hoefler2015benchmarking,ma
 preregister hypotheses and analysis~\cite{nosek2018preregistration}, use seeds rather than requests as independent
 units, test equivalence explicitly where the claim is ``no effect''~\cite{schuirmann1987tost,lakens2017equivalence},
 and control multiplicity with Holm's procedure~\cite{holm1979simple}.
+
+\paragraph{The gap this paper addresses}
+Prior work establishes that output length drives occupancy, that engines batch continuously, and that token-aware or
+length-aware schedulers improve latency or fairness against baselines. We are not aware of a controlled measurement
+that holds an unmodified engine and gateway configuration fixed, matches tenants on authorized tokens, and asks how large the
+residual cross-tenant TTFT effect of request shape is, whether it arises at admission or in the engine, and whether
+its size holds across models and GPUs, with preregistered tests that can return a negative answer. X2 supplies that
+measurement for one FCFS gateway design at one operating point per platform; its value is the measured size,
+location and cross-platform stability of a known mechanism, not the mechanism itself.
+

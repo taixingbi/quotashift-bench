@@ -1,0 +1,43 @@
+\section{Background and Related Work}
+\label{sec:background}
+
+\paragraph{Serving phases and engines}
+Prefill processes the prompt in parallel and produces the first token; decode then generates one token per forward
+pass from the KV cache, so its duration grows with output length~\cite{vaswani2017attention,pope2022scaling}. TTFT is
+dominated by queueing and prefill~\cite{zhong2024distserve,liu2024andes}. Iteration-level (continuous)
+batching~\cite{yu2022orca} and paged KV allocation~\cite{kwon2023pagedattention}, also adopted by other
+engines~\cite{zheng2024sglang,holmes2024fastgen}, keep a long request from stalling the batch, but it still holds a
+sequence slot and KV blocks for its lifetime. Work on prefill--decode interference inside the
+engine~\cite{agrawal2024sarathi,zhong2024distserve,patel2024splitwise} studies interference between \emph{phases};
+we study interference between \emph{tenants} that arises before a request reaches the engine.
+
+\paragraph{Fairness, admission and length-aware scheduling}
+The Virtual Token Counter~\cite{sheng2024fairness}, descended from weighted fair queueing~\cite{demers1989fair},
+weights input and output tokens separately to decide which tenant is served next. Serving systems control admission,
+batching and placement for latency objectives~\cite{crankshaw2017clipper,romero2021infaas,gujarati2020clockwork,
+li2023alpaserve,patke2024qlm,sun2024llumnix,liu2024andes}, and several predict output length to group, size or rank
+requests~\cite{zheng2023response,jin2023s3,fu2024ltr,wu2023fastserve}. These works design and evaluate policies. X2
+holds one simple admission policy fixed (a global FCFS concurrency cap) and measures how much interference remains
+between tenants with \emph{equal} token budgets; it evaluates none of those schemes. Classic co-location work studies
+contention for hardware~\cite{dean2013tail,li2014tales,leverich2014reconciling,lo2015heracles}; our measured
+contention point is a logical resource, the gateway's admission slots.
+
+\paragraph{Queueing and measurement}
+A global cap of $C$ in-flight requests served FCFS is a multi-server queue. By Little's law~\cite{little1961proof},
+token-matched competitors with longer holds raise mean occupancy; waiting, however, depends on how often occupancy
+reaches the cap, which depends on the variability of arrivals and holds as well as their
+means~\cite{kingman1961single,harcholbalter2013performance}. Small latency differences are fragile to setup and
+analysis~\cite{mytkowicz2009wrong,kalibera2013rigorous,hoefler2015benchmarking,maricq2018taming}; we preregister
+hypotheses and analysis~\cite{nosek2018preregistration}, use seeds as units, test equivalence where the claim is ``no
+effect''~\cite{schuirmann1987tost,lakens2017equivalence}, and control multiplicity~\cite{holm1979simple}.
+
+\input{tables_hand/tab_novelty}
+
+\paragraph{The gap}
+Prior work establishes that output length drives occupancy, that engines batch continuously, and that token- or
+length-aware schedulers beat baselines. We are not aware of a controlled measurement that holds an unmodified engine
+and gateway configuration fixed, matches tenants on authorized tokens, and asks how large the residual cross-tenant
+TTFT effect of request shape is, whether it arises at admission or in the engine, and whether its size holds across
+models and GPUs, with preregistered tests that can return a negative answer. X2 supplies that measurement for one
+FCFS gateway at one operating point per platform; its value is the measured size, location and cross-platform
+stability of a known mechanism, not the mechanism itself.

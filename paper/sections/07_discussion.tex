@@ -6,7 +6,7 @@ Within the tested envelope (7B instruction models, two GPU classes, one vLLM ver
 point per platform near 43\% control slot demand, and stratified competitor arrivals), the evidence supports four
 statements, each labelled by its evidential status.
 \begin{enumerate}
-\item \emph{The preregistered large effect did not replicate} (confirmatory). H1 failed on 0 of 4 platforms; all 95\%
+\item \emph{The preregistered magnitude did not reappear under X2's arrival law} (confirmatory). H1 failed on 0 of 4 platforms; all 95\%
 upper bounds are at most 1.124, below the 1.25 threshold. The frozen verdict is \textsc{not replicated at this power}.
 \item \emph{Equal token budgets still produced a small, consistent difference} (descriptive). The decode-heavy
 competitor raised victim TTFT by 7.5--7.9\% relative to the token-matched short competitor, with every interval above
@@ -20,7 +20,9 @@ interaction test; GPU confounded with platform), while the absolute penalty scal
 \end{enumerate}
 The protocol forbids reading the H1 failure as absence of the mechanism, and the data do not support that reading
 either: the qualitative signature (a gateway-local penalty that was not resolved when the cap did not bind) appeared on
-every platform. What failed was the preregistered magnitude.
+every platform. What failed was the preregistered magnitude, and because A2 changed the competitor arrival law,
+that failure cannot be attributed either to the earlier estimate (itself near the threshold, lower bound 1.236) or
+to the change of law.
 
 \subsection{Average occupancy did not predict interference (C3)}
 \label{sec:disc:op}
@@ -80,8 +82,8 @@ binds at expected load, this vector is unlikely to matter at comparable loads.
 more~\cite{sheng2024fairness,fu2024ltr,patke2024qlm} target exactly this gap; this paper does not evaluate them.
 \end{itemize}
 X2 did not measure behaviour near saturation. In the earlier study, a higher-load cell (control $\rho=0.72$)
-produced a much larger ratio, but its own A/A noise floor exceeded the 1.25 threshold and it is not part of this
-replication.
+produced a much larger ratio, but its own A/A noise floor exceeded the 1.25 threshold and it is not part of
+X2.
 
 \paragraph{Measuring small effects}
 The X2 effect was a few milliseconds on a 67\,ms baseline. Measuring it reliably required per-platform evidence that

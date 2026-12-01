@@ -779,3 +779,32 @@ call or AWS/GPU activity was allowed, and frozen artifacts could not change.
 - **Record.** `paper/REVISION_REPORT.md` and `paper/REVIEWER_SELF_ASSESSMENT.md`.
 - **Frozen-file artifact, documented and not edited.** `reports/x2/final/V5_X2_OPERATING_POINT.md` prints g1m1's
   attack victim queue as 42.2 ms; full precision gives 42.1.
+
+## ADR-X2-PAPER-R2: submission-readiness revision of the X2 manuscript (2026-12-01)
+
+- **Scope.** Writing only.
+  - No experiment, GPU, AWS or inference call.
+  - No change to frozen data, analysis code, hypotheses, thresholds, decisions or the verdict.
+  - No new statistical test and no new reference.
+- **Replication framing.** The title says "Evaluation", not "Replication". Abstract, §I, §III, §VI-B, §VII-A, §VIII
+  and §IX now state:
+  - A2 changed only the competitor arrival law; counts, budgets, shapes, caps, seeds and victims stayed fixed.
+  - X2 is not an exact replication of v5.
+  - v5's qualitative pattern reappeared, but its magnitude did not.
+  - The gap cannot be attributed to a single factor.
+- **"Partial replication" rejected as a label.** It could be read as softening the frozen negative verdict, and the
+  "qualitative" part is partly descriptive. The frozen verdict labels are kept verbatim.
+- **Novelty.** Contributions are now C1–C4 (C4 = methodology). A hand-written positioning table (Table I) and a hedged
+  gap paragraph were added. No invention claims.
+- **Two versions.** `main.tex` is the full-length version (14 pp.). `submission.tex` + `sections_submission/` is the
+  submission version: its main text ends on p. 10, before the references. Both share the abstract, generated tables,
+  figures and bibliography. The cuts are listed with where each item is retained. Fonts, margins and figure sizes are
+  unchanged. No venue compliance is claimed.
+- **Records:**
+  - `paper/SUBMISSION_READINESS_REPORT.md`;
+  - `paper/REPLICATION_FRAMING_AUDIT.md`;
+  - `paper/NOVELTY_GAP_ANALYSIS.md`;
+  - `paper/THREE_REVIEWER_ASSESSMENT.md`;
+  - `paper/CLAIM_EVIDENCE_MATRIX.md` (updated);
+  - `paper/scripts/verify_provenance.py` (a read-only manifest verifier).
+

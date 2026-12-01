@@ -1,0 +1,65 @@
+\section{Research Questions and Hypotheses}
+\label{sec:rq}
+
+At a fixed authorized token budget, we ask: \textbf{RQ1} (magnitude) whether, at a binding cap ($C=8$), a
+decode-heavy competitor raises victim user TTFT relative to a token-matched short competitor, and by how much;
+\textbf{RQ2} whether the effect persists on the direct vLLM path; \textbf{RQ3} whether it persists at a non-binding
+cap ($C=32$); \textbf{RQ4} whether the added delay is in the gateway queue or the engine; and \textbf{RQ5} how it
+varies across models and GPUs at matched slot demand. RQ1--RQ4 map to four preregistered hypotheses
+(Table~\ref{tab:hyp}), each per platform at its own calibrated operating point; RQ5 is descriptive (no
+model$\times$GPU interaction test was preregistered).
+
+\paragraph{Endpoint}
+For seed $s$ of a cell, let $\bar T^{\,\mathrm{att}}_s$ and $\bar T^{\,\mathrm{ctl}}_s$ be the mean user TTFT of the
+victim requests in the attack and control arms (\S\ref{sec:method:defs}). The per-seed log ratio is
+$\ell_s=\log(\bar T^{\,\mathrm{att}}_s/\bar T^{\,\mathrm{ctl}}_s)$, and the cell estimate is the geometric-mean ratio
+$R=\exp(\bar\ell)$ with a two-sided 95\% $t$ interval over seeds. $R=1.08$ means victims' mean TTFT was 8\% higher
+with the decode-heavy competitor.
+
+\begin{table}[t]
+\centering
+\caption{Preregistered hypotheses (protocol X2 \S6), unchanged by every amendment. Holm-$m$: Holm step-down
+correction over a fixed family of $m$ tests at $\alpha=0.05$~\cite{holm1979simple}; a non-evaluable member would
+enter with $p=1$.}
+\label{tab:hyp}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}lXl@{}}
+\toprule
+ID & Claim for platform $p$ at its own low load & Cell; test; family\\
+\midrule
+H1 & \cD\ vs \cS\ at $C=8$: $R>1.25$ (primary) & X2a, $n=24$; one-sided $t$; Holm-4\\
+H2 & \cD\ vs \cS\ on the direct path: $R\in[0.8,1.25]$ & X2c, $n=10$; TOST; Holm-8\\
+H3 & \cD\ vs \cS\ at $C=32$: $R\in[0.8,1.25]$ & X2d, $n=10$; TOST; Holm-8\\
+H4 & At $C=8$: backend-TTFT ratio $\in[0.9,1.1]$ \emph{and} engine queue negligible & X2a, $n=24$; TOST +
+engine rule\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Replication rule and verdict}
+A platform \emph{replicates} iff H1 is supported and H2, H3 and H4 hold on it. The study verdict is
+\textsc{replicates} iff at least three of four platforms replicate; \textsc{replicates-on-$k$} ($k\in\{1,2\}$) is
+descriptive; otherwise it is \textsc{not replicated at this power}. The protocol forbids reading ``H1 not supported''
+as absence of the mechanism, and forbids interim looks: data were analysed only after every cell of every admissible
+platform existed.
+
+\paragraph{What X2 replicates, and what it does not}
+The verdict labels are fixed by the protocol and kept. They refer to one question: whether H1's magnitude
+prediction, motivated by v5's 1.565$\times$, holds together with H2--H4. We separate three levels.
+(i)~\emph{Magnitude} (preregistered: H1 and the verdict). v5's own H1, the same test on 10 seeds, was supported at
+$p=0.030$ with a 95\% lower bound of 1.236. (ii)~\emph{Qualitative pattern} (partly preregistered): an effect that
+needs a binding cap and arises at admission. H2--H4 test the ``not in the engine, not without a binding cap'' side;
+``present at $C=8$'' ($R>1$) is descriptive. (iii)~\emph{Evaluation under A2}: every X2 estimate refers to X2's own
+workload, including its stratified competitor arrivals. Relative to v5's H1 cell, X2 kept the gateway design, victim
+tenants, request shapes, endpoint, decision rules, vLLM 0.17.1 and, on g0m0, the model and GPU class; it changed the
+competitor arrival law (A2), the seeds (24 vs 10), the load selection (per-platform calibration; 205 vs 200\,tok/s
+on g0m0), the instrumentation procedure and qualification, the date and server instance, and added three platforms.
+A2 itself changed only competitor arrival times. X2 is thus a conceptual, not exact, replication of the magnitude
+and a cross-platform evaluation of the qualitative pattern.
+
+\paragraph{Design power}
+Simulating the full conjunction under the frozen rules and the earlier study's noise estimates gave
+$P(\textsc{replicates})=0.937$ at a true ratio of 1.565 with no between-platform heterogeneity, 0.591 with
+heterogeneity $\tau=0.2$, and 0.138 at a true ratio of 1.4. The design was powered for an effect of the earlier
+magnitude, not for one near the 1.25 threshold.

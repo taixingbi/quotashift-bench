@@ -25,8 +25,8 @@ load dose-response. Load is matched in slot demand, not tokens per second (nomin
 i.i.d.\ competitor arrivals while the main stage used the stratified A2 law, so main-stage control slot demand
 differed from calibration (0.422--0.431 vs 0.408--0.418 on the RTX~3090; 0.470--0.472 vs 0.423--0.426 on the L4).
 Most importantly, the H1 estimand under A2 is the shape effect for a competitor whose requests are spread one per
-window stratum; it differs from the earlier study's estimand, and the A2 choice may itself explain much of the
-smaller effect (\S\ref{sec:discussion}).
+window stratum; it differs from the earlier study's estimand, and the A2 choice may itself contribute to the
+smaller effect, although X2 cannot test this (\S\ref{sec:disc:op}).
 
 \paragraph{Network and measurement effects}
 Latency is timed on the runner, so user and backend TTFT include the runner--server network path. The two GPU

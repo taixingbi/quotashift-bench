@@ -20,63 +20,79 @@ first-served (FCFS) admission queue, a short victim request that arrives while e
 however little work it carries.
 
 \paragraph{What is known}
-The ingredients are well established. Token-weighted fairness for LLM serving has been formalized and implemented
-with a virtual token counter that weights input and output tokens differently~\cite{sheng2024fairness};
-output-length prediction is used to approximate shortest-job-first scheduling and to
-admit work~\cite{zheng2023response,jin2023s3,fu2024ltr,patke2024qlm}; and queueing theory explains why waiting in a
-multi-server queue depends on the variability of arrivals and holding times, not only on mean
-utilization~\cite{kingman1961single,harcholbalter2013performance}. We claim none of these as new.
+The ingredients are well established (Table~\ref{tab:novelty}). Continuous batching lets the engine interleave long
+and short requests~\cite{yu2022orca,kwon2023pagedattention}; token-weighted fairness for LLM serving has been
+formalized and implemented with a virtual token counter that weights input and output tokens
+differently~\cite{sheng2024fairness}; output-length prediction is used to approximate shortest-job-first scheduling
+and to admit work~\cite{zheng2023response,jin2023s3,fu2024ltr,patke2024qlm}, on the premise that long requests delay
+short ones; and queueing theory explains why waiting in a multi-server queue depends on the variability of arrivals
+and holding times, not only on mean utilization~\cite{kingman1961single,harcholbalter2013performance}. We claim none
+of these as new.
 
 \paragraph{What is unresolved}
-Less is known about the \emph{size} of the effect under a fixed, realistic serving stack, about \emph{where} it
-arises (admission layer or engine), and about whether a measured effect carries over across models and GPUs. Effects
-of a few milliseconds are easily over- or under-stated by measurement artifacts and analysis
+We are not aware of a controlled measurement of the \emph{size} of this premise when tenants are matched on
+authorized tokens under a fixed, unmodified serving stack, of \emph{where} the resulting delay arises (admission
+layer or engine), or of whether a measured size carries over across models and GPUs. Effects of a few milliseconds
+are easily over- or under-stated by measurement artifacts and analysis
 choices~\cite{mytkowicz2009wrong,hoefler2015benchmarking,maricq2018taming}. An earlier, single-platform protocol of
 this benchmark (v5; unpublished, preregistered, archived with the project) placed three short-request victim
 tenants and one competitor behind an FCFS gateway with a global cap of $C=8$ in front of one vLLM server
 (Qwen2.5-7B, RTX~3090). A competitor spending an identical authorized token budget on decode-heavy rather than short
-requests raised victim mean user-facing TTFT by 1.565$\times$ (95\% CI [1.236, 1.982]); at $C=32$ the ratio was 0.993
-(equivalent within the margin) and on the direct vLLM path 0.997. One host, model and server process cannot show whether that magnitude
-generalizes.
+requests raised victim mean user-facing TTFT by 1.565$\times$ (95\% CI [1.236, 1.982], 10 seeds); at $C=32$ the ratio
+was 0.993 (equivalent within the margin) and on the direct vLLM path 0.997. One host, model and server process
+cannot show whether that magnitude generalizes.
 
 \paragraph{This study}
-X2 is the preregistered replication on a full $2\times2$ of models (Qwen2.5-7B-Instruct~\cite{qwen2024qwen25},
+X2 is a preregistered evaluation on a full $2\times2$ of models (Qwen2.5-7B-Instruct~\cite{qwen2024qwen25},
 Mistral-7B-Instruct-v0.3~\cite{jiang2023mistral}) and GPUs (a consumer RTX~3090 on an owned host and a data-center
-NVIDIA~L4 on AWS). It holds the serving configuration fixed and varies only the competitor's request shape at an
-equal token budget. Four frozen comparisons separate the admission layer from the engine: a binding cap ($C=8$), an
-A/A noise floor at the same point, the direct vLLM path, and a non-binding cap ($C=32$). Each platform is qualified on
-its own, including a test that the instrumentation does not move TTFT, and calibrated to a matched gateway slot
-demand. Hypotheses, thresholds, sample sizes, seeds, analysis code and the replication rule were hash-pinned before
-data collection; five dated amendments (A2--A6) are disclosed with their effect on the estimand.
+NVIDIA~L4 on AWS), designed to test whether the v5 effect replicates. It holds the serving configuration fixed and
+varies only the competitor's request shape at an equal token budget. Four frozen comparisons separate the admission
+layer from the engine: a binding cap ($C=8$), an A/A noise floor at the same point, the direct vLLM path, and a
+non-binding cap ($C=32$). Each platform is qualified on its own, including a test that the instrumentation does not
+move TTFT, and calibrated to a matched gateway slot demand. Hypotheses, thresholds, sample sizes, seeds, analysis
+code and the replication rule were hash-pinned before data collection; five dated amendments (A2--A6) are disclosed
+with their effect on the estimand.
+
+\paragraph{Not an exact replication}
+One amendment matters for interpretation. Amendment A2, adopted before any main-stage data existed for operational
+reasons (\S\ref{sec:method:workload}), replaced v5's i.i.d.\ uniform competitor arrivals with stratified arrivals,
+one per window stratum. Request counts, token budgets, request shapes, caps, seeds, victim schedules and the
+analysis stayed as frozen. Because the competitor's arrival process is part of the workload, A2 changed the estimand
+of H1, and the amendment's review said so before any A2 data existed. We therefore distinguish three things
+(\S\ref{sec:rq}): whether the \emph{qualitative} pattern of v5 reappears, whether its \emph{magnitude}
+reappears (the preregistered target of H1 and of the frozen verdict), and what X2 measures under its own arrival law.
+X2 is an exact replication of none of v5's cells.
 
 \paragraph{Results}
 The preregistered primary hypothesis, a decode-vs-short TTFT ratio above 1.25 at $C=8$, was not supported on any of
 the four platforms, and the frozen verdict is \textsc{not replicated at this power}. Every 95\% interval excludes
 1.25. The secondary hypotheses held everywhere: equivalence within [0.8, 1.25] on the direct path and at $C=32$, and
 backend TTFT equivalent within [0.9, 1.1] with negligible engine queueing. The measured effect was a small,
-precisely estimated penalty of 1.075--1.079$\times$, 5--16\,ms, most of it spent waiting for admission.
+precisely estimated penalty of 1.075--1.079$\times$, 5--16\,ms, most of it spent waiting for admission. The
+qualitative pattern of v5 thus reappeared on every platform (descriptively); its magnitude did not, and the change
+of arrival law prevents attributing the gap to any single cause.
 
 \paragraph{Contributions}
-We organize the paper around three findings and one methodological contribution.
+We organize the paper around four contributions; none is a new scheduler, fairness definition or queueing result.
 \begin{enumerate}
-\item[\textbf{C1}] \textbf{Gateway-local interference.} Under a binding FCFS cap, a token-budget-matched
-decode-heavy competitor produced a small but consistent victim TTFT penalty on all four platforms (descriptively,
-all X2a intervals exclude 1.0). 83--93\% of the added delay was admission waiting; backend TTFT was equivalent
-within [0.9, 1.1] (H4), and without the gateway or with a non-binding cap the effect was within the
-equivalence margin [0.8, 1.25] (H2, H3) (\S\ref{sec:res:secondary}, \S\ref{sec:res:locus}).
-\item[\textbf{C2}] \textbf{A preregistered cross-platform replication with a negative primary result.} H1 was not
-supported on any platform; the intervals exclude the preregistered 1.25 and the A/A noise floor shows that the
+\item[\textbf{C1}] \textbf{Measurement and localization of gateway-side interference.} Under a binding FCFS cap, a
+token-budget-matched decode-heavy competitor produced a small but consistent victim TTFT penalty on all four
+platforms (descriptively, all X2a intervals exclude 1.0). 83--93\% of the added delay was admission waiting; backend
+TTFT was equivalent within [0.9, 1.1] (H4), and without the gateway or with a non-binding cap the effect was within
+the equivalence margin [0.8, 1.25] (H2, H3) (\S\ref{sec:res:secondary}, \S\ref{sec:res:locus}).
+\item[\textbf{C2}] \textbf{A four-platform preregistered evaluation with a negative primary magnitude result.} H1 was
+not supported on any platform; the intervals exclude the preregistered 1.25 and the A/A noise floor shows that the
 threshold was resolvable. We report the exact intervals, Holm-adjusted decisions and the frozen verdict, and do not
 reinterpret the failure as success (\S\ref{sec:res:h1}).
-\item[\textbf{C3}] \textbf{A measured limit of average occupancy as an interference predictor.} Against the earlier
-1.565$\times$ cell, X2 matched offered load, slot demand and mean gateway occupancy to within 3.5\%, yet spent about
-one-fifth as much time at the cap and showed about one-ninth of the victim queueing. We present this as a measured
-discrepancy that motivates studying arrival timing, not as evidence that arrival timing caused it
-(\S\ref{sec:disc:op}).
-\item[\textbf{M}] \textbf{A measurement and verification framework} for small serving-latency effects:
-per-platform instrumentation-invariance qualification, a matched A/A noise floor, an outcome-blind evidence audit
-before analysis, and hash-pinned provenance from raw records to every printed number (\S\ref{sec:method},
-\S\ref{sec:setup}).
+\item[\textbf{C3}] \textbf{Descriptive evidence that similar mean slot occupancy can coexist with very different cap
+saturation and gateway waiting.} Against the earlier 1.565$\times$ cell, X2 matched offered load, slot demand and
+mean gateway occupancy to within 3.5\%, yet spent about one-fifth as much time at the cap and showed about one-ninth
+of the victim queueing. This is a measured discrepancy between two studies; we do not claim that arrival timing
+caused it (\S\ref{sec:disc:op}).
+\item[\textbf{C4}] \textbf{A controlled, reproducible measurement methodology for small serving-latency effects}:
+per-platform instrumentation-invariance qualification, a matched A/A noise floor, explicit equivalence tests,
+an outcome-blind evidence audit before analysis, and hash-pinned provenance from raw records to every printed number
+(\S\ref{sec:method}, \S\ref{sec:setup}).
 \end{enumerate}
 
 \paragraph{Implications}

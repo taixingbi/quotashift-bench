@@ -1,0 +1,168 @@
+\section{Methodology}
+\label{sec:method}
+
+\subsection{System under test}
+Fig.~\ref{fig:arch} shows the system. A runner replays a frozen, deterministic request schedule in open loop for four
+synthetic tenants: three \emph{victims} and one \emph{competitor}. Requests pass through a gateway that runs in the
+runner process and admits them to a single vLLM server in global FCFS order with at most $C$ requests in flight.
+The gateway also keeps per-tenant token ledgers, sized so that they never bind; it controls admission only and does
+not schedule tokens inside vLLM. On the \emph{direct} path the runner submits each request to vLLM at its scheduled
+time with no gateway, ledger or cap, and the engine's own scheduler does all queueing.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize, >={Stealth[length=2mm]},
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, inner sep=3pt, fill=white},
+  lab/.style={font=\scriptsize, align=center}]
+% --- architecture
+\node[box, minimum width=27mm] (trace) {frozen schedule\\(arrivals, token plans,\\exact prompt text)};
+\node[box, right=7mm of trace, minimum width=30mm] (runner) {runner (load generator)\\victims \texttt{v00--v02},
+Poisson\\competitor: \cD\ or \cS};
+\node[box, right=10mm of runner, minimum width=31mm, fill=orange!8] (gw) {FCFS gateway\\global cap $C\in\{8,32\}$\\
+non-binding token ledgers};
+\node[box, right=10mm of gw, minimum width=32mm, fill=blue!6] (vllm) {vLLM 0.17.1 server (1 GPU)\\continuous
+batching, PagedAttention,\\prefix cache (reset per block)};
+\draw[->] (trace) -- (runner);
+\draw[->] (runner) -- node[above, lab]{$t_{\mathrm{off}}$} (gw);
+\draw[->] (gw) -- node[above, lab]{$t_{\mathrm{sent}}$} (vllm);
+\draw[->, dashed] (runner.south) -- ++(0,-6mm) -| node[pos=0.25, below, lab]{direct path (X2c): no gateway, no cap}
+  (vllm.south);
+\draw[->] ([yshift=2mm]vllm.east) -- ++(6mm,0) node[right, lab, align=left]{$t_{\mathrm{first}}$, $t_{\mathrm{term}}$\\
+(streamed to runner)};
+\node[box, above=5mm of vllm, minimum width=32mm, fill=gray!8] (metrics) {\texttt{/metrics} scrape, 0.5\,s\\(both arms)};
+\node[box, above=5mm of gw, minimum width=31mm, fill=gray!8] (snap) {boundary host snapshots\\(outside measured window)};
+\draw[->] (vllm) -- (metrics);
+\draw[->, densely dotted] (snap) -- (vllm.north west);
+\end{tikzpicture}}
+\caption{System under test and measurement points. The runner replays the frozen schedule; the in-process FCFS
+gateway admits at most $C$ requests to one vLLM server; X2c bypasses the gateway. All times use the runner's clock.
+Host snapshots are taken only outside each measured window, which contains only the workload and the same 0.5\,s
+\texttt{/metrics} scrape in both arms.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Definitions}
+\label{sec:method:defs}
+Every request records four timestamps on the runner's monotonic clock: $t_{\mathrm{off}}$ (offered to the gateway at
+its scheduled arrival), $t_{\mathrm{sent}}$ (forwarded to vLLM; equal to $t_{\mathrm{off}}$ on the direct path),
+$t_{\mathrm{first}}$ (first streamed token) and $t_{\mathrm{term}}$ (last token or error). We use:
+\begin{itemize}
+\item \textbf{User TTFT} $=t_{\mathrm{first}}-t_{\mathrm{off}}$, the latency the tenant sees; the primary outcome.
+\item \textbf{Backend TTFT} $=t_{\mathrm{first}}-t_{\mathrm{sent}}$: engine queueing, prefill and network time.
+\item \textbf{Gateway queue wait} $=t_{\mathrm{sent}}-t_{\mathrm{off}}$, so user TTFT $=$ backend TTFT $+$ queue wait.
+\item \textbf{Slot hold} $=[t_{\mathrm{sent}},t_{\mathrm{term}})$, the interval a request occupies a gateway slot.
+\item \textbf{Load} $L$: the competitor's authorized token rate (input $+$ output tokens per second of the
+$T=120$\,s arm). The \emph{nominal} $L$ is the calibrated set point; the \emph{realized} load is the authorized token
+total actually scheduled divided by $T$, which differs slightly because request counts are integers (\S\ref{sec:method:workload}).
+\item \textbf{Slot demand} of an arm, normalized to the 8 slots of the binding cap:
+\begin{equation}
+\rho=\frac{1}{8T}\sum_{\text{requests }i}\bigl(t_{\mathrm{term},i}-t_{\mathrm{sent},i}\bigr),
+\label{eq:rho}
+\end{equation}
+the slot-seconds demanded per available slot-second, over victim and competitor requests.
+\item \textbf{Mean in flight} and \textbf{time at cap}: the time-average gateway occupancy over the window, and the
+fraction of the window during which all $C=8$ slots are busy.
+\end{itemize}
+$\rho$ is a mean-occupancy measure; time at cap and queue wait measure how often the cap binds and what it costs.
+
+\subsection{Workload and token-budget matching}
+\label{sec:method:workload}
+\paragraph{Victims}
+Each victim tenant sends Poisson arrivals at 0.3\,req/s (about 108 victim requests per arm) of short interactive
+requests: tokenizer-exact prompts with log-normal lengths (median 64 tokens) and exactly 64 output tokens
+(\texttt{ignore\_eos}), with a TTFT SLO of 2\,s and an end-to-end SLO of 30\,s. Within a seed, victim schedules and
+prompts are identical in the attack and control arms.
+
+\paragraph{Competitor}
+The experimental variable is the competitor's request shape at a fixed authorized token budget. The
+\emph{decode-heavy} attack arm (\cD) sends $N_D=\mathrm{round}(LT/320)$ requests of 64 input / 256 output tokens; the
+\emph{short} control arm (\cS) sends $N_S=\mathrm{round}(320N_D/128)$ requests of 64/64, so that total authorized
+tokens match within the frozen 5\% tolerance. For example, $N_D=77$ and $N_S=192$ at $L=205$ (24{,}640 vs 24{,}576
+tokens), and $N_D=4$, $N_S=10$ at $L=10$ (1{,}280 tokens each, a realized 10.7\,tok/s). Prompt token counts are
+checked against the server's \texttt{usage.prompt\_tokens}, and every request must generate exactly its authorized
+output. The comparison is one of request \emph{shape} at equal tokens and therefore necessarily varies request
+count.
+
+\paragraph{Arrival law (amendment A2)}
+In the main stage, the $N$ competitor arrivals in an arm follow a stratified law, $t_k=(k+U_k)\,T/N$ with
+$U_k\sim\mathrm{Uniform}[0,1)$, $k=0,\dots,N-1$: one uniform arrival per stratum of width $T/N$. A2 was adopted
+because the frozen arrival-coverage gate (first arrival $\le0.25T$, last $\ge0.75T$) fails structurally for $N=4$
+i.i.d.\ uniform arrivals (pass probability 0.43), which the L4's low load required. It applies identically to attack,
+control and A/A arms. Calibration (\S\ref{sec:setup:cal}) and the earlier v5 study used i.i.d.\ uniform arrivals;
+the frozen rate selection was not repeated under A2, and main-stage slot demand was measured again under A2.
+The A2 review recorded, before any A2 data existed, that A2 changes the estimand: H1 concerns a competitor whose
+requests are spread one per stratum.
+
+\subsection{Frozen comparisons}
+Each platform runs four cells (Table~\ref{tab:design}) at its calibrated low load. Each cell pairs an attack and a
+control arm per seed; the cells of a platform differ only in identifiers, salts and the cap.
+\begin{table}[t]
+\centering
+\caption{Frozen main-stage cells per platform. Seeds 23000--23023 for X2a/X2b, 23000--23009 for X2c/X2d.}
+\label{tab:design}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Cell & Path, cap & Attack arm & Control arm & $n$\\
+\midrule
+X2a & gateway, $C=8$ & \cD\ 64/256 & \cS\ 64/64, token-matched & 24\\
+X2b & gateway, $C=8$ & \cS\ 64/64 & \cS, independent draw (A/A) & 24\\
+X2c & direct vLLM & \cD\ 64/256 & \cS, token-matched & 10\\
+X2d & gateway, $C=32$ & \cD\ 64/256 & \cS, token-matched & 10\\
+\bottomrule
+\end{tabular}
+\end{table}
+X2a tests the effect under a binding cap (H1, H4). X2b replaces the attack with an independently drawn short
+competitor of the same size and measures the noise floor at the same operating point; the 1.25 threshold counts as
+resolvable only if $\log1.25$ exceeds twice the X2b 95\% half-width. X2c removes the gateway (H2) and X2d raises the
+cap to a non-binding 32 (H3); X2c and X2d replay the same arrival schedules.
+
+\subsection{Execution, isolation and validity gates}
+Each cell runs as one block on one vLLM server process after a verified prefix-cache reset; a per-arm prompt nonce
+prevents prefix-cache sharing across arms, and attack and control arms of a seed run in the same block. Each 120\,s
+arm is preceded by a 15\,s guard with no host action; boundary snapshots outside the measured window record host
+CPU, memory, OOM and swap counters and the process inventory, and can fail an arm (OOM kill, vLLM process change,
+$<$1\,GiB free) or flag it (flags are reported, never used to exclude). Each cell must pass 14 frozen validity gates
+before analysis, including error rates $\le$1\%, completion $\ge$95\%, victim censoring $\le$5\%, zero prompt-token
+mismatches, realized output equal to authorized output for every request, arrival coverage, a single server start,
+and agreement between the configured cap and the occupancy rebuilt from timestamps. A cell outside execution
+feasibility (E) and baseline victim-SLO feasibility (Vb) makes its hypotheses non-evaluable.
+Fig.~\ref{fig:timeline} shows one seed's arrivals and gateway occupancy.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_timeline_seed23000.pdf}
+\caption{Measured timeline, seed 23000 (Qwen2.5-7B / RTX~3090, X2a, $C=8$). Ticks: competitor and victim offer
+times; shaded: gateway slots in flight from per-request $[t_{\mathrm{sent}},t_{\mathrm{term}})$. The 77 decode-heavy
+requests hold a slot 3.9 times as long as the 192 short ones on average. On this seed neither arm reaches the cap;
+across all 24 seeds the X2a attack arm is at the cap 2.0\% of the time (Table~\ref{tab:operating}). Illustrative
+only.}
+\label{fig:timeline}
+\end{figure*}
+
+\subsection{Statistical analysis (frozen)}
+The analysis is the hash-pinned \texttt{x2\_analysis.py}, which imports the frozen v5 decision rules unchanged.
+Seeds, not requests, are the independent units.
+\begin{itemize}
+\item \textbf{H1}: one-sided $t$-test of $H_0{:}\ \bar\ell\le\log1.25$; Holm over the four platforms (family F-H1).
+\item \textbf{H2, H3}: two one-sided tests (TOST~\cite{schuirmann1987tost,lakens2017equivalence}) against
+$[\log0.8,\log1.25]$, with $p_{\mathrm{TOST}}$ the larger one-sided $p$; Holm over the eight H2/H3 tests (F-H23).
+\item \textbf{H4}: TOST of the X2a backend-TTFT log ratio within $[\log0.9,\log1.1]$ at $\alpha=0.05$, \emph{and}
+the frozen engine-queue rule on all 48 X2a arms: in vLLM's engine-global queue-time histogram (scraped from
+\texttt{/metrics} every 0.5\,s in both arms), the mean queue time is at most 10\,ms and every observation falls in
+the $\le$0.3\,s bucket. Per-victim engine queueing is not identifiable from this histogram.
+\end{itemize}
+A frozen per-cell classification (equivalent / increase / inconclusive, from the 90\% CI against [0.8, 1.25]) is
+reported alongside. Everything else in this paper (the delay decomposition, ratios of cell ratios with Welch
+intervals, model and GPU quotients and the operating-point comparison) is \emph{descriptive}: computed after the
+frozen analysis from the same records, without tests or multiplicity control.
+
+\subsection{Order of work and provenance}
+The analysis specification was verified against the protocol; an outcome-blind evidence audit (completeness,
+gates, identities, hashes, amendment compliance; no TTFT, ratio or SLO value) was committed next; only then was the
+frozen analysis run, unchanged. SHA-256 manifests cover inputs, code and outputs; the analysis reproduces
+byte-identically, and one script generates every data-bearing table and figure from the frozen outputs, asserting
+equality with the confirmatory output.

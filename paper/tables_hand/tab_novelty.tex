@@ -1,0 +1,38 @@
+% Hand-written positioning table (literature, not data). Included by both manuscript versions.
+\begin{table}[t]
+\centering
+\caption{Positioning against the most closely related work. ``Establishes'' summarizes what each line of work
+contributes; ``This paper'' states what X2 adds or tests. X2 proposes no scheduler, fairness definition or
+queueing result.}
+\label{tab:novelty}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{17mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Line of work & Establishes & This paper\\
+\midrule
+Continuous batching, paged KV~\cite{yu2022orca,kwon2023pagedattention} & The engine interleaves long and short
+requests at iteration granularity & Tests whether co-tenant TTFT changes on the direct path and in backend TTFT (H2,
+H4)\\
+Phase interference~\cite{agrawal2024sarathi,zhong2024distserve,patel2024splitwise} & Prefill and decode interfere
+inside the engine; chunking or disaggregation limits it & Studies interference between \emph{tenants}, before
+admission to the engine\\
+Token-weighted fairness~\cite{sheng2024fairness} & Fairness should count input and output tokens with separate
+weights; a scheduler enforces it & Holds FCFS fixed and measures the residual effect between tenants with
+\emph{equal} authorized tokens\\
+Length-aware scheduling~\cite{zheng2023response,jin2023s3,fu2024ltr,wu2023fastserve,patke2024qlm} & Predicting
+output length improves latency, on the premise that long jobs delay short ones & Measures the size and location of
+that premise at equal tokens, without a new policy\\
+Admission, SLO serving~\cite{crankshaw2017clipper,romero2021infaas,gujarati2020clockwork,li2023alpaserve,sun2024llumnix}
+& Policies for admission, batching and placement, evaluated against baselines & Characterizes one fixed admission
+policy; evaluates no policy\\
+Queueing theory~\cite{little1961proof,kingman1961single,harcholbalter2013performance} & Waiting depends on the
+variability of arrivals and holds, not only on means & Reports a measured instance across two studies (C3),
+descriptively\\
+Measurement rigor~\cite{mytkowicz2009wrong,kalibera2013rigorous,hoefler2015benchmarking,maricq2018taming} & Small
+performance differences are fragile to setup and analysis & Applies preregistration, an A/A floor, instrumentation
+qualification and equivalence tests (C4)\\
+\bottomrule
+\end{tabularx}
+\end{table}

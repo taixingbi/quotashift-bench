@@ -1,0 +1,63 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{What the results establish}
+Within the tested envelope (7B models, two GPU classes, vLLM 0.17.1, an FCFS gateway, one operating point per
+platform near 43\% control slot demand, stratified competitor arrivals), the evidence supports four statements.
+(1)~\emph{The preregistered magnitude did not reappear under X2's arrival law} (confirmatory): H1 failed on 0 of 4
+platforms with every 95\% upper bound at most 1.124. (2)~\emph{Equal token budgets still produced a small,
+consistent difference} (descriptive): 7.5--7.9\%, every interval above 1.0, 5--16\,ms on baselines of 67--186\,ms,
+with victim SLOs unaffected. (3)~\emph{The effect did not arise in the engine} (confirmatory equivalence plus
+descriptive decomposition): H2--H4 held and 83--93\% of the added delay was admission waiting. (4)~\emph{The
+relative effect was similar across models and GPUs} (descriptive; GPU confounded with platform), while the absolute
+penalty scaled with baseline latency. The H1 failure is not evidence that the mechanism is absent: its qualitative
+signature appeared on every platform. What failed was the preregistered magnitude, and because A2 changed the
+arrival law, the failure cannot be attributed either to the earlier estimate (itself near the threshold, lower bound
+1.236) or to the change of law.
+
+\subsection{Average occupancy did not predict interference (C3)}
+\label{sec:disc:op}
+The design expected an effect near the earlier 1.565$\times$. Table~\ref{tab:operating} compares the earlier H1 cell
+with X2a using identical definitions on frozen per-run records. On the same model and GPU, the two operating points
+were close in realized offered load (200.0--200.5 vs 204.8--205.3\,tok/s), slot demand (0.433/0.576 vs 0.422/0.572,
+control/attack) and mean gateway occupancy (3.44/4.44 vs 3.34/4.40 slots). A lighter load in X2 therefore does not
+explain the smaller effect in this comparison.
+
+What differed, measurably, was how often the cap was reached. The earlier attack arm spent 10.7\% of the window with
+all eight slots busy, against 2.0\% in X2, and its victims waited 57.7\,ms at the gateway on average, against 6.2\,ms.
+At nearly equal mean occupancy, time at cap differed by a factor of 5.4 and victim queueing by a factor of 9.3. This
+is consistent with queueing theory: waiting in a capped queue depends on how often occupancy reaches the cap, which
+depends on the variability of arrivals and holding times, not on mean utilization
+alone~\cite{kingman1961single,harcholbalter2013performance}. The earlier study's own frozen consistency check also
+found victim queueing to track time at cap (Spearman 0.916 over 300 gateway arms).
+
+One candidate cause is the competitor's arrival process. The earlier study drew the $N$ competitor arrivals
+i.i.d.\ uniformly over the window (inter-arrival gap CV 0.99); X2's main stage spread them one per stratum (CV 0.41,
+amendment A2). \textbf{This explanation is plausible but untested.} X2 contains no i.i.d.-arrival main arm, and the
+comparison also differs in date, server instance, baseline TTFT (85 vs 67\,ms), realized victim count (112 vs 108 per
+arm) and number of seeds. The A2 review stated, before any A2 data existed, that the two arrival laws define
+different estimands whose magnitudes are not directly comparable. The direct test would be a preregistered study
+that crosses arrival law (i.i.d., stratified, and possibly bursty) with \cD\ vs \cS\ at $C=8$ on one platform at
+fixed load and slot demand, with the arrival-law$\times$shape interaction as its primary contrast. That study was not
+run.
+
+\input{tables/tab_operating_point}
+
+\subsection{Implications for gateway and platform engineers}
+\label{sec:disc:impl}
+We separate what was measured from design recommendations, which this study did not evaluate.
+
+\paragraph{Measured}
+(i)~Admission queue wait ($t_{\mathrm{sent}}-t_{\mathrm{off}}$) carried the effect; engine-side metrics such as
+vLLM's TTFT and queue histograms do not see it, and backend TTFT moved by at most 1.6\,ms. (ii)~Without a binding cap
+no effect was resolved at this load: direct-path and $C=32$ ratios were 0.998--1.007, and the $C=8$ effect exceeded
+them by 7--8\% (descriptive). (iii)~Token budgets equalized cost, not occupancy: the decode-heavy arm held more
+slot-seconds ($\rho$ 0.572 vs 0.422 on Qwen / RTX~3090). (iv)~Across v5 and X2, nearly equal $\rho$ and mean
+in-flight counts came with 5.4-fold and 9.3-fold differences in time at cap and victim queueing.
+
+\paragraph{Recommendations (not evaluated here)}
+Export per-tenant admission wait and the fraction of time each cap is saturated, and record slot-hold distributions,
+not just token totals; size caps against time at cap rather than mean utilization. Where caps must bind, schedulers
+that account for output length~\cite{sheng2024fairness,fu2024ltr,patke2024qlm} target this gap; we do not evaluate
+them. X2 did not measure behaviour near saturation; a higher-load v5 cell (control $\rho=0.72$) produced a much larger
+ratio, but its A/A noise floor exceeded the 1.25 threshold and it is not part of this study.

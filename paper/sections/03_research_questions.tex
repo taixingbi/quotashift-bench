@@ -55,6 +55,27 @@ descriptive; otherwise it is \textsc{not replicated at this power}. The protocol
 as absence of the mechanism, and forbids interim looks: data were analysed only after every cell of every admissible
 platform existed.
 
+\paragraph{What X2 replicates, and what it does not}
+The verdict labels are names fixed by the protocol and are kept unchanged. They refer to one question: whether H1's
+magnitude prediction, motivated by v5's 1.565$\times$, holds together with H2--H4. We separate three levels.
+\begin{itemize}
+\item \emph{Magnitude} (preregistered; H1 and the verdict): a ratio above 1.25 at $C=8$. v5's own H1, the same
+one-sided test on 10 seeds, was supported at $p=0.030$ with a 95\% lower bound of 1.236.
+\item \emph{Qualitative pattern} (partly preregistered): an effect that requires a binding cap and arises at
+admission, not in the engine. H2--H4 test its ``not in the engine, not without a binding cap'' side; the ``present
+at $C=8$'' side ($R>1$) was not a preregistered test and is descriptive.
+\item \emph{Cross-platform evaluation under A2}: every X2 estimate refers to X2's own workload, including the
+stratified competitor arrival law.
+\end{itemize}
+Relative to v5's H1 cell, X2 kept the gateway design (global FCFS, caps 8 and 32, direct path), the victim tenants,
+the request shapes (64/256 vs token-matched 64/64), the endpoint, the decision rules, vLLM 0.17.1 and, on g0m0, the
+model and GPU class. It changed the competitor arrival law (A2), the seeds and their number (24 vs 10), the load
+selection (per-platform calibration; 205 vs 200\,tok/s on g0m0), the instrumentation procedure and qualification,
+the date and server instance, and it added three platforms. A2 itself changed only competitor arrival times: within
+X2, request counts, token budgets, shapes, caps, seeds and victim schedules are identical to the pre-A2 frozen files.
+X2 is therefore a conceptual rather than exact replication of the magnitude, and a cross-platform evaluation of the
+qualitative pattern.
+
 \paragraph{Design power}
 Simulating the full conjunction under the frozen rules and the earlier study's noise estimates gave
 $P(\textsc{replicates})=0.937$ at a true ratio of 1.565 with no between-platform heterogeneity, 0.591 with

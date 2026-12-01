@@ -2,14 +2,16 @@
 \label{sec:conclusion}
 
 We asked whether a tenant that spends an identical authorized token budget on decode-heavy rather than short
-requests degrades co-tenant TTFT on a shared LLM server, and tested a preregistered prediction of a large effect on
-four independently qualified model$\times$GPU platforms. The prediction failed: under a binding FCFS gateway cap of
+requests degrades co-tenant TTFT on a shared LLM server, and tested a preregistered prediction of a large effect,
+motivated by an earlier single-platform study, on four independently qualified model$\times$GPU platforms. X2 changed
+the competitor arrival law relative to that study and is not an exact replication. The prediction failed: under a binding FCFS gateway cap of
 8, the ratio was 1.075--1.079, every 95\% interval excluded the preregistered 1.25, H1 was supported on none of the
 four platforms, and the frozen verdict is \textsc{not replicated at this power}. The secondary hypotheses held on all
 four: the decode-heavy and short competitors were equivalent within [0.8, 1.25] on the direct vLLM path and at a
 non-binding cap of 32, and backend TTFT was equivalent within [0.9, 1.1] with negligible engine queueing.
 Descriptively, a small penalty of 5--16\,ms remained under the binding cap on every platform, 83--93\% of it admission
-waiting, with a similar relative size across models and GPUs.
+waiting, with a similar relative size across models and GPUs: the earlier study's qualitative pattern reappeared,
+its magnitude did not.
 
 For engineers, the measured lesson is about where to look: in this setting, interference between equal-budget
 tenants lived in the admission queue, and was visible in queue wait and time at cap rather than in token totals or

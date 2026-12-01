@@ -1,0 +1,51 @@
+\section{Threats to Validity}
+\label{sec:threats}
+
+\paragraph{Scope of models, GPUs and engine}
+Two 7B instruction models, two GPUs (consumer Ampere, data-center Ada), one GPU per server, and one vLLM version and
+configuration. Larger models, tensor parallelism, other engines, batching limits or quantization may change baseline
+latency and occupancy dynamics.
+
+\paragraph{Confounded platform factors}
+Model is the only cleanly crossed factor. GPU is confounded with host, operating environment, network path (wired
+LAN link vs in-VPC path) and runner, so ``GPU'' statements are statements about whole platforms. Latency is timed on
+the runner and includes the network path.
+
+\paragraph{Workload representativeness}
+Tenants, prompts and arrivals are synthetic and benign: three Poisson victims with short requests and one competitor
+with one of two fixed shapes and \texttt{ignore\_eos}. Production traffic mixes lengths, has correlated arrivals and
+terminates on EOS. The design isolates request shape at an equal token budget; it does not estimate the interference
+in any production workload.
+
+\paragraph{Operating point and arrival law}
+Each platform contributes one operating point near 43\% control slot demand; there is no load dose-response, and
+near-saturation behaviour is unmeasured. Calibration used i.i.d.\ competitor arrivals and the main stage the
+stratified A2 law, so main-stage control slot demand differed from calibration (0.422--0.431 vs 0.408--0.418 on the
+RTX~3090; 0.470--0.472 vs 0.423--0.426 on the L4). Under A2, H1's estimand differs from v5's, and the A2 choice may
+contribute to the smaller effect, although X2 cannot test this (\S\ref{sec:disc:op}).
+
+\paragraph{Measurement}
+Host monitoring is limited to boundary snapshots outside each window, so bursts inside an arm are unobservable;
+backend TTFT and the engine-queue rule (H4) guard the generation path. Engine-queue data are engine-global
+histograms, so per-victim engine queueing is not identifiable. Two of 48 g0m1 X2a arms carried host flags and were
+included as frozen.
+
+\paragraph{Gateway implementation}
+The gateway is the benchmark's own single global FCFS queue with a hard cap and a 60\,s timeout, in the runner
+process. Per-tenant queues, weighted or token-aware admission, priorities or multiple replicas could change the
+magnitude and possibly the presence of the effect. The direct path isolates admission queueing plus any change in
+engine batching, not gateway software overhead.
+
+\paragraph{Statistics}
+Power was 0.94 at the v5 effect of 1.565 and 0.14 at 1.4; the observed effects were far below 1.25 with tight
+intervals, so the H1 failure is not a power artifact at these operating points. The claim that the effect exceeds 1.0
+was not preregistered and is not Holm-protected. The H2/H3 margin [0.8, 1.25] is wide relative to the X2a effect (the
+frozen classification also labels X2a ``equivalent''), so H2 and H3 bound the direct-path and $C=32$ effects within
+that margin but do not show them smaller than the X2a effect; that rests on the observed ratios (0.998--1.007) and
+descriptive contrasts, whose Welch intervals treat seed-sharing cells as independent. The SLO was at its ceiling.
+
+\paragraph{Operational deviations and blinding}
+The two stopped A5 authorizations both stopped before any traffic of the affected stage; no measured block was
+touched, retried or re-parameterized, and g0m1 was then run fresh. Traffic-sending driver code and the analysis were
+byte-identical across authorizations (tested). The G0 operator had seen descriptive G1 summaries before G0 data
+collection; all analysis quantities were frozen and pinned before then and none changed.

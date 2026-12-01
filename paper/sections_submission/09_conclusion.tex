@@ -1,0 +1,16 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We tested, on four independently qualified model$\times$GPU platforms, a preregistered prediction that a tenant
+spending an identical token budget on decode-heavy rather than short requests raises co-tenant TTFT by more than
+1.25$\times$ behind a capped FCFS gateway, as an earlier single-platform study had found. X2 changed the competitor
+arrival law relative to that study and is not an exact replication. The prediction failed: the ratio was
+1.075--1.079, every 95\% interval excluded 1.25, H1 was supported on none of the four platforms, and the frozen
+verdict is \textsc{not replicated at this power}. H2--H4 held on all four: equivalence within [0.8, 1.25] on the
+direct path and at $C=32$, and backend TTFT equivalent within [0.9, 1.1] with negligible engine queueing. A small
+5--16\,ms penalty remained under the binding cap on every platform, 83--93\% of it admission waiting: the earlier
+qualitative pattern reappeared, its magnitude did not. In this setting, interference between equal-budget tenants
+was visible in queue wait and time at cap, not in token totals or engine metrics. At nearly the same load and mean
+occupancy as the earlier 1.57$\times$ cell, X2 spent 2.0\% rather than 10.7\% of the window at the cap; whether
+competitor arrival timing governs how much interference an equal-budget tenant can cause is the natural next
+preregistered experiment, which this paper does not run.

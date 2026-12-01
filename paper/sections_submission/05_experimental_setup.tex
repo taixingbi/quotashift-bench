@@ -1,0 +1,45 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Platforms}
+The design is a full $2\times2$ of model and GPU (Table~\ref{tab:platforms}); no platform plays a special role. The
+models are Qwen2.5-7B-Instruct (revision \texttt{a09a3545}) and Mistral-7B-Instruct-v0.3 (\texttt{c170c708}),
+with server-reported revisions checked in every run manifest. \textbf{G0} is an owned desktop host with an RTX~3090
+serving both models in sequence (g0m0, then g0m1); the runner is a separate machine on a dedicated, unrouted wired
+link (amendment A4 pointed the frozen target at that link so that no measured request uses Wi-Fi). \textbf{G1} is an
+AWS \texttt{g6.xlarge} (one 24\,GB L4) in an isolated private VPC, with the runner in the same VPC and GPU telemetry
+daemons disabled. The serving template is identical on all four platforms (Table~\ref{tab:platforms}); within a
+platform only the gateway cap varies. All four main cells of a platform ran on a single server start, verified from
+the server's process start time before and after every block.
+
+\input{tables/tab_platforms}
+
+\subsection{Qualification and calibration}
+\label{sec:setup:cal}
+Before calibration, each platform passed a one-shot qualification with no retry: Phase~1 verified identity, KV
+capacity, cache reset and request lengths and measured the isolated short-request hold time; Q0 reported host
+stability; and Q1 tested instrumentation invariance with 64 balanced pairs of segments with and without the
+production snapshot procedure, passing only if the 95\% interval of the mean paired TTFT difference lay within
+$\pm\max(1\,\mathrm{ms}, 2\%$ of the median$)$, a rule sized by simulation before the first run. All four passed;
+the gate exists because an earlier campaign on the consumer host had failed qualification with an in-band sampler.
+
+Because throughput differs greatly across GPUs, each platform chose its own load. A six-point grid derived from its
+Phase~1 hold time targeted predicted control slot demands of 0.30--0.90; calibration~A ran A/A short-vs-short blocks
+at $C=8$ (seeds 22000--22002, i.i.d.\ arrivals), and the frozen rule selected as the \emph{low} load the grid point
+whose measured control slot demand $\rho_{\mathrm{ctl}}$ (Eq.~\ref{eq:rho}) was closest to 0.43, subject to
+$\rho_{\mathrm{ctl}}\ge0.40$ and control victim SLO $\ge0.95$, using control-arm data only. Main-stage traces were
+frozen after selection. The selected nominal loads were 205 and 215\,tok/s on the RTX~3090 and 10\,tok/s on the L4, a
+20-fold difference at matched slot demand ($\rho_{\mathrm{ctl}}$ 0.408--0.426); integer request counts make the
+realized loads 204.8--205.3, 215.5--216.0 and 10.7\,tok/s (Table~\ref{tab:operating}). On the L4 the three victims
+alone account for most slot demand: the lowest grid point (5\,tok/s) already reaches $\rho_{\mathrm{ctl}}=0.41$.
+
+\subsection{Amendments, campaign and sample sizes}
+Besides A2 (\S\ref{sec:method:workload}) and A4, three dated amendments were made, none affecting a hypothesis,
+threshold or measured block. A3 replaced the prompt-token counter on the Mistral platforms only, because vLLM's
+\texttt{/tokenize} endpoint under concurrency sometimes appended an end-of-sequence token; generation was unchanged,
+and every main cell found zero planned-vs-reported token mismatches. A5 allowed the owner to pre-authorize an ordered
+list of G0 stages; two such authorizations stopped before any traffic of the affected stage, and A6 corrected the
+pre-traffic flag check that caused the second stop (\S\ref{sec:threats}). G1 ran on 2026-11-25 to 11-27 and G0 on
+11-29 and 11-30, each main stage taking 313--317 minutes. Seeds were disjoint from every earlier protocol:
+23000--23023 for the main stage (24 seeds for X2a/X2b, the first 10 for X2c/X2d), with attack/control order
+alternating by seed. Each platform has 68 seed pairs (136 arm runs); the study has 272 pairs and 544 arm runs.

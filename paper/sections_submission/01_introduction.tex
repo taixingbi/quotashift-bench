@@ -1,0 +1,68 @@
+\section{Introduction}
+\label{sec:intro}
+
+Shared LLM serving deployments divide capacity among tenants with quotas, often on tokens, because tokens are the
+unit of billing and roughly track compute. Tokens do not, however, measure \emph{occupancy}. A prompt is processed
+in one parallel prefill pass, but every output token needs one more sequential decode
+iteration~\cite{vaswani2017attention,pope2022scaling}. A 64-input/256-output request needs four times as many decode
+iterations as a 64/64 request, and holds a sequence slot, KV-cache blocks and a place under any concurrency limit
+correspondingly longer, while costing only 2.5$\times$ as many tokens. Modern engines interleave requests through
+continuous batching~\cite{yu2022orca,kwon2023pagedattention}, so a long request need not block short ones inside the
+engine; but wherever a resource is held for a request's lifetime, such as a gateway's first-come-first-served (FCFS)
+concurrency cap, a short request from another tenant that arrives while every slot is held must wait.
+
+The ingredients are known (Table~\ref{tab:novelty}): token-weighted fairness~\cite{sheng2024fairness},
+output-length-aware scheduling premised on long requests delaying short
+ones~\cite{zheng2023response,jin2023s3,fu2024ltr,patke2024qlm}, and queueing theory, in which waiting depends on the
+variability of arrivals and holds, not only on mean utilization~\cite{kingman1961single,harcholbalter2013performance}.
+We claim none of these as new. We are not aware of a controlled measurement of how \emph{large} the premise is when
+tenants are matched on authorized tokens under a fixed serving stack, \emph{where} the delay arises (admission or
+engine), and whether its size carries over across models and GPUs. Effects of a few milliseconds are easily
+mis-stated by measurement artifacts~\cite{mytkowicz2009wrong,hoefler2015benchmarking,maricq2018taming}.
+
+An earlier, single-platform protocol of this benchmark (v5; unpublished, preregistered, archived with the project)
+placed three short-request victim tenants and one competitor behind an FCFS gateway with cap $C=8$ in front of one
+vLLM server (Qwen2.5-7B, RTX~3090). A competitor spending an identical token budget on decode-heavy rather than short
+requests raised victim mean user-facing time-to-first-token (TTFT) by 1.565$\times$ (95\% CI [1.236, 1.982], 10
+seeds); at $C=32$ the ratio was 0.993 and on the direct vLLM path 0.997.
+
+\paragraph{This study}
+X2 is a preregistered evaluation on a $2\times2$ of models (Qwen2.5-7B-Instruct~\cite{qwen2024qwen25},
+Mistral-7B-Instruct-v0.3~\cite{jiang2023mistral}) and GPUs (RTX~3090 on an owned host, NVIDIA~L4 on AWS), designed
+to test whether the v5 effect replicates. It fixes the serving configuration and varies only the competitor's request
+shape at an equal token budget, in four frozen comparisons: a binding cap ($C=8$), an A/A noise floor, the direct vLLM
+path and a non-binding cap ($C=32$). Each platform is qualified and calibrated on its own; hypotheses, thresholds,
+sample sizes, seeds, analysis code and the replication rule were hash-pinned before data collection.
+\textbf{X2 is not an exact replication}: amendment A2, adopted before any main-stage data for operational reasons,
+replaced v5's i.i.d.\ competitor arrivals with stratified arrivals while keeping request counts, token budgets,
+shapes, caps, seeds and victims fixed. A2 changed the estimand of H1, so we separate the \emph{qualitative} pattern,
+the \emph{magnitude} (the preregistered target) and X2's own arrival law (\S\ref{sec:rq}).
+
+\paragraph{Results}
+The primary hypothesis, a decode-vs-short TTFT ratio above 1.25 at $C=8$, was supported on none of the four
+platforms; the frozen verdict is \textsc{not replicated at this power}, and every 95\% interval excludes 1.25. The
+secondary hypotheses held everywhere: equivalence within [0.8, 1.25] on the direct path and at $C=32$, and backend
+TTFT equivalent within [0.9, 1.1] with negligible engine queueing. The measured effect was a precisely estimated
+1.075--1.079$\times$ (5--16\,ms), mostly admission waiting: v5's qualitative pattern reappeared, its magnitude did
+not, and the change of arrival law prevents attributing the gap to a single cause.
+
+\paragraph{Contributions}
+None is a new scheduler, fairness definition or queueing result.
+\begin{enumerate}
+\item[\textbf{C1}] \textbf{Measurement and localization of gateway-side interference}: a small, consistent penalty
+under a binding FCFS cap on all four platforms, 83--93\% of it admission waiting, with backend TTFT equivalent
+within [0.9, 1.1] and the direct-path and $C=32$ effects within the equivalence margin [0.8, 1.25]
+(\S\ref{sec:res:secondary},
+\S\ref{sec:res:locus}).
+\item[\textbf{C2}] \textbf{A four-platform preregistered evaluation with a negative primary magnitude result},
+with a resolvable threshold, exact intervals, Holm-adjusted decisions and the frozen verdict (\S\ref{sec:res:h1}).
+\item[\textbf{C3}] \textbf{Descriptive evidence that similar mean slot occupancy can coexist with very different cap
+saturation and gateway waiting}: against v5's 1.565$\times$ cell, X2 matched load, slot demand and mean occupancy
+within 3.5\% but spent about one-fifth as much time at the cap with about one-ninth of the victim queueing. We do
+not claim that arrival timing caused this (\S\ref{sec:disc:op}).
+\item[\textbf{C4}] \textbf{A controlled, reproducible methodology for small serving-latency effects}:
+instrumentation-invariance qualification, a matched A/A floor, equivalence tests, an outcome-blind audit before
+analysis, and hash-pinned provenance to every printed number (\S\ref{sec:method}).
+\end{enumerate}
+The study is attack-side characterization only: it evaluates no scheduler or defense and uses synthetic benign
+tenants on owned, isolated infrastructure.
