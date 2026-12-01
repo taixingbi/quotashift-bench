@@ -21,7 +21,7 @@ interference present in any production workload.
 
 \paragraph{Calibration, operating point and arrival law}
 Each platform contributes one operating point, selected by a frozen rule near 43\% control slot demand; there is no
-load dose-response. Load is matched in slot demand, not tokens per second (205--215 vs 10 tok/s). Calibration used
+load dose-response. Load is matched in slot demand, not tokens per second (nominal 205--215 vs 10\,tok/s). Calibration used
 i.i.d.\ competitor arrivals while the main stage used the stratified A2 law, so main-stage control slot demand
 differed from calibration (0.422--0.431 vs 0.408--0.418 on the RTX~3090; 0.470--0.472 vs 0.423--0.426 on the L4).
 Most importantly, the H1 estimand under A2 is the shape effect for a competitor whose requests are spread one per
@@ -46,7 +46,11 @@ admission queueing plus any change in engine batching, not the gateway's softwar
 \paragraph{Statistical power and uncertainty}
 The design had high power for an effect of the earlier magnitude (0.94 at 1.565) and low power near the threshold
 (0.14 at 1.4). The observed effects were far below 1.25 with tight intervals, so the H1 failure is not a power
-artifact; but the descriptive claim that the effect exceeds 1.0 was not preregistered and is not Holm-protected.
+artifact at these operating points; but the descriptive claim that the effect exceeds 1.0 was not preregistered and
+is not Holm-protected. The H2/H3 equivalence margin [0.8, 1.25] is wide relative to the X2a effect: the frozen
+classification also labels X2a ``equivalent''. H2 and H3 therefore establish that the direct-path and $C=32$
+effects are within that margin, not that they are smaller than the X2a effect; the latter rests on the observed
+ratios (0.998--1.007) and the descriptive ratio-of-ratio contrasts.
 The descriptive contrasts (Welch intervals) treat cells that share seeds as independent. The victim SLO was at its
 ceiling and carries little information at this load.
 

@@ -752,3 +752,30 @@ call or AWS/GPU activity was allowed, and frozen artifacts could not change.
   - acknowledgments and the AI-assistance disclosure;
   - the archive DOI.
 - **The claim-to-evidence matrix** is `paper/CLAIM_EVIDENCE_MATRIX.md`.
+
+## ADR-X2-PAPER-R1: major revision of the X2 manuscript (2026-12-01)
+
+- **Scope.** This was a presentation and accuracy revision only.
+  - No new experiment, inference, GPU or AWS action.
+  - No change to frozen data, analysis code, hypotheses, decisions or the verdict.
+- **Single rounding from full precision.** The paper generator now reads `DESCRIPTIVE_X2.json` and
+  `V5_X2_OPERATING_POINT.json` instead of their 4-decimal CSV views. It asserts exact equality with
+  `ANALYSIS_X2.json`.
+  - This fixed the 1.117 vs 1.118 and 0.998 vs 0.997 table disagreements, and the 57.6 vs 57.7 ms disagreement.
+  - Bounds that would print as 1.000 now get 4 decimals.
+- **Nominal vs realized load.** Tables III and VIII now state which they show.
+  - Table III shows the calibration set point L. Table VIII shows the realized authorized rate after integer request
+    counts.
+  - This resolves 215/216 and 10/11 from the source (`build_v5.count`, `_token_matched_fixed_control`).
+- **Contributions reframed** as C1 (gateway-local interference, descriptive plus H2–H4), C2 (the negative
+  preregistered replication) and C3 (average occupancy did not predict interference; a measured discrepancy;
+  arrival timing untested), plus M (method).
+- **Statistical language.**
+  - "Equivalent to zero" and "vanished" are replaced by "within the equivalence margin".
+  - The paper now discloses that the [0.8, 1.25] margin also classifies X2a as equivalent.
+- **Anonymity.** The author block is anonymized for double-blind review, and the red TODO placeholders are removed.
+  A short AI-assistance statement is included.
+- **References.** 10 references were added and verified on 2026-12-01, for 39 in total.
+- **Record.** `paper/REVISION_REPORT.md` and `paper/REVIEWER_SELF_ASSESSMENT.md`.
+- **Frozen-file artifact, documented and not edited.** `reports/x2/final/V5_X2_OPERATING_POINT.md` prints g1m1's
+  attack victim queue as 42.2 ms; full precision gives 42.1.

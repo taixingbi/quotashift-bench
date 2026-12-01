@@ -31,8 +31,8 @@ Before any calibration, each platform passed a one-shot qualification with no re
 isolated short-request slot hold time; \emph{Q0} reported host stability over 16 pairs of identical idle segments;
 \emph{Q1} tested instrumentation invariance with 64 balanced pairs of segments (40 identical requests each) with and
 without the production snapshot procedure. Q1 passes only if the 95\% $t$ interval of the mean paired TTFT
-difference lies within $\pm\max(1\,\mathrm{ms}, 2\%$ of the median$)$; this test, $K$ and $M$ were sized by
-simulation before the first run to control its size under intermittent and heavy-tailed instrumentation effects.
+difference lies within $\pm\max(1\,\mathrm{ms}, 2\%$ of the median$)$; the test and its segment counts were
+sized by simulation before the first run to control its size under intermittent and heavy-tailed instrumentation effects.
 All four platforms passed. This gate exists because an earlier campaign on the same consumer host had failed
 qualification with an in-band host sampler.
 
@@ -41,20 +41,21 @@ qualification with an in-band host sampler.
 Because absolute throughput differs greatly across GPUs, each platform chose its own load rather than sharing an
 absolute rate. A six-point grid of competitor loads was derived from that platform's own Phase~1 hold time to
 target predicted control slot demands of 0.30--0.90. \emph{Calibration~A} ran A/A short-vs-short blocks at $C=8$
-(seeds 22000--22002, i.i.d.\ arrivals), and the frozen rule selected as \emph{low} the grid point whose realised
-control slot demand was closest to 0.43, subject to feasibility ($\rho_{ctl}\ge0.40$ with control victim SLO
-$\ge0.95$). Only control-arm data entered the selection. The traces for the main stage were frozen and pinned
-after selection and before any main run. Fig.~\ref{fig:calibration} shows the calibration curves: the selected
-loads were 205 and 215 tok/s on the RTX~3090 and 10 tok/s on the L4, a 20-fold difference in absolute rate at
-matched slot demand ($\rho_{ctl}$ 0.408--0.426). On the L4, the three victim tenants alone account for most of the
-slot demand: the lowest grid point (5 tok/s) already reaches $\rho_{ctl}=0.41$.
+(seeds 22000--22002, i.i.d.\ arrivals), and the frozen rule selected as the \emph{low} load $L$ the grid point whose
+measured control slot demand $\rho_{\mathrm{ctl}}$ (Eq.~\ref{eq:rho}) was closest to 0.43, subject to feasibility
+($\rho_{\mathrm{ctl}}\ge0.40$ with control victim SLO $\ge0.95$). Only control-arm data entered the selection. The traces for the main stage were frozen and pinned
+after selection and before any main run. Fig.~\ref{fig:calibration} shows the calibration curves. The selected
+nominal loads were $L=205$ and 215\,tok/s on the RTX~3090 and $L=10$\,tok/s on the L4, a 20-fold difference in
+absolute rate at matched slot demand ($\rho_{\mathrm{ctl}}$ 0.408--0.426). Integer request counts make the realized
+main-stage loads 204.8--205.3, 215.5--216.0 and 10.7\,tok/s (Table~\ref{tab:operating}). On the L4, the three victim
+tenants alone account for most of the slot demand: the lowest grid point (5\,tok/s) already reaches
+$\rho_{\mathrm{ctl}}=0.41$.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_calibration.pdf}
-\caption{Calibration~A: realised control-arm slot demand against offered competitor load (3 seeds per point,
-i.i.d.\ arrivals, $C=8$). Circled points are the loads selected by the frozen rule (closest to 0.43). Source:
-\texttt{experiments/x2/<p>/RATES.json}; generator \texttt{paper/scripts/make\_assets.py}.}
+\caption{Calibration~A: measured control-arm slot demand $\rho_{\mathrm{ctl}}$ against nominal competitor load
+(3 seeds per point, i.i.d.\ arrivals, $C=8$). Circled: the loads selected by the frozen rule (closest to 0.43).}
 \label{fig:calibration}
 \end{figure}
 
@@ -82,4 +83,5 @@ were operational stops before traffic; no measured block was affected, retried o
 \subsection{Seeds and sample sizes}
 Seeds were disjoint from every earlier protocol: 22000--22002 for calibration and 23000--23023 for the main stage
 (24 seeds for X2a/X2b, the first 10 for X2c/X2d). Within each cell, the order of the attack and control arms
-alternates by seed. Each platform has 68 seed-cells $\times$ 2 arms = 136 runs; the study has 544 main runs.
+alternates by seed. Each platform has $24+24+10+10=68$ attack/control seed pairs, or 136 arm runs; the study has
+272 pairs and 544 arm runs.

@@ -15,6 +15,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{tabularx}
 \usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,fit,calc,decorations.pathreplacing}
@@ -28,34 +29,35 @@
 \newcommand{\ratio}{\ensuremath{R}}                 % geometric-mean TTFT ratio, attack/control
 \newcommand{\cD}{\textsf{D}}                       % decode-heavy competitor
 \newcommand{\cS}{\textsf{S}}                       % short competitor
-\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
 \begin{document}
 
-\title{Equal Tokens, Unequal Waits? A Preregistered Four-Platform Study of Output-Length Interference in Shared
-LLM Serving}
+\title{Equal Tokens, Unequal Waits? A Preregistered Four-Platform Replication of Output-Length Interference
+at a Shared LLM Serving Gateway}
 
-\author{\IEEEauthorblockN{\todo{author names and affiliations}}}
+\author{\IEEEauthorblockN{Anonymous Author(s)}
+\IEEEauthorblockA{\textit{Affiliation withheld for double-blind review}}}
 
 \maketitle
 
 \begin{abstract}
-Per-tenant token quotas are a common fairness mechanism in shared large language model (LLM) serving, yet a
-decode-heavy request occupies serving capacity far longer than a short one with the same token cost.
-An earlier single-platform study by the same project measured a 1.57$\times$ increase in victim time-to-first-token
-(TTFT) when a competitor spent an identical token budget on decode-heavy instead of short requests behind a
-concurrency-capped first-come-first-served (FCFS) gateway. We report a preregistered replication on four
-independently qualified and self-calibrated platforms (Qwen2.5-7B and Mistral-7B, each on an RTX~3090 and an
-NVIDIA~L4), with 544 paired runs, an outcome-blind evidence audit and a frozen analysis. The primary hypothesis, an
-effect above 1.25$\times$ at a binding gateway cap of 8, was \emph{not supported} on any platform: the observed
-ratios were 1.075--1.079$\times$, with 95\% confidence intervals that exclude both 1.0 and 1.25. The three
-secondary hypotheses held on all four platforms: the effect was equivalent to zero on the direct vLLM path and at
-a non-binding cap of 32, and backend TTFT was unchanged. Descriptively, 83--93\% of the added delay was waiting
-in the gateway queue, and the relative effect differed by less than 0.5\% across models and GPUs. The X2
-competitor arrivals were stratified in time rather than independent as in the earlier study, and at matched load
-and slot demand the X2 attack arm saturated the gateway cap about five times less often. Whether arrival timing
-explains the smaller effect was not tested. Under identical token budgets, request shape alone produced a small,
-consistent, gateway-local TTFT penalty at this operating point, not the large effect that was preregistered.
+Shared LLM serving systems often allocate capacity by token quotas, yet a request with many output tokens holds a
+serving slot far longer than a short request of similar token cost. We ask whether this gap lets one tenant raise
+other tenants' time-to-first-token (TTFT) under an identical authorized token budget, and where in the serving
+stack any such interference arises. An earlier single-platform study by the same project measured a 1.57$\times$
+victim-TTFT increase behind a concurrency-capped first-come-first-served (FCFS) gateway. We report its preregistered
+replication on four independently qualified and calibrated model$\times$GPU platforms (Qwen2.5-7B and Mistral-7B, each
+on an RTX~3090 and an NVIDIA~L4): 544 arm runs forming 272 attack/control seed pairs, an outcome-blind evidence audit
+and a hash-pinned frozen analysis. The primary hypothesis, a ratio above 1.25 at a binding gateway cap of 8, was not
+supported on any platform; the frozen verdict is \textsc{not replicated at this power}. Observed ratios were
+1.075--1.079, and every 95\% confidence interval lay within [1.033, 1.124], excluding 1.25. All three
+secondary hypotheses held on every platform: the decode-heavy and short competitors were equivalent within
+[0.8, 1.25] on the direct vLLM path and at a non-binding cap of 32, and backend TTFT was equivalent within
+[0.9, 1.1] with negligible engine queueing. Descriptively, the small penalty was gateway-local: 83--93\% of the
+added 5--16\,ms was admission waiting. Compared with the earlier cell at nearly the same offered load and mean slot
+occupancy, the X2 attack arm spent 2.0\% rather than 10.7\% of the window at the cap, and its victims waited 6.2
+rather than 57.7\,ms. Average occupancy therefore did not predict interference in this comparison; whether
+competitor arrival timing explains the difference was not tested.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -74,16 +76,14 @@ preregistration, replication
 \input{sections/09_conclusion}
 
 \section*{Artifact availability}
-The protocol, amendments, frozen analysis code, SHA-256 provenance manifests, derived tables and the scripts that
-regenerate every figure and table of this paper are in the QuotaShift repository (\texttt{paper/README.md} maps
-each figure and table to its generating command and source file). Raw per-request records are retained privately
-with checksums and an off-machine verified backup; they are not published with the paper. \todo{public archive and
-DOI for the code and derived data, if the venue requires one}
+The protocol, amendments A2--A6, frozen analysis code, SHA-256 provenance manifests, derived tables and the script
+that regenerates every data-bearing figure and table of this paper are in the project repository, to be released in
+anonymized form for review; a claim-to-evidence matrix maps each number in the paper to its source file. Raw
+per-request records are retained privately with checksums and a verified off-machine backup and are not released.
 
-\section*{Acknowledgment}
-\todo{funding, compute and acknowledgments. Drafting of this manuscript was assisted by an AI coding assistant
-working from the repository record (\texttt{docs/AI\_ASSISTANCE\_LOG.md}); the authors must review and state the
-venue-required disclosure.}
+\section*{Use of AI assistance}
+An AI coding assistant helped draft and revise this manuscript and its figure and table generator from the
+repository record; the assistance is logged in the repository. The authors are responsible for the content.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

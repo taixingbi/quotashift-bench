@@ -1,53 +1,67 @@
-\section{Background and Motivation}
+\section{Background and Related Work}
 \label{sec:background}
 
-This section summarizes established background from the literature. Statements about the systems studied
-here are deferred to \S\ref{sec:method}--\S\ref{sec:results} and are measurements, not assumptions.
-
-\paragraph{Prefill and decode}
+\paragraph{Prefill, decode and latency metrics}
 Autoregressive Transformer inference has two phases~\cite{vaswani2017attention,pope2022scaling}. \emph{Prefill}
-processes all prompt tokens in parallel and produces the first output token; \emph{decode} then generates one token
-per forward pass, reusing cached attention keys and values (the KV cache). Prefill is compute-bound; decode is
-typically memory-bandwidth-bound and its duration grows linearly with output length. Several systems separate or
-interleave the two phases to manage their interference: chunked prefill and stall-free batching in
-Sarathi-Serve~\cite{agrawal2024sarathi}, and phase disaggregation onto separate GPUs in
-DistServe~\cite{zhong2024distserve} and Splitwise~\cite{patel2024splitwise}.
+processes the prompt in parallel and produces the first output token; \emph{decode} then generates one token per
+forward pass, reusing cached attention keys and values (the KV cache), so its duration grows with output length.
+Interactive services are evaluated by time-to-first-token (TTFT), dominated by queueing and prefill, and by
+per-token decode latency~\cite{zhong2024distserve,liu2024andes}. Systems separate or interleave the phases to limit
+their mutual interference: chunked prefill in Sarathi-Serve~\cite{agrawal2024sarathi}, and phase disaggregation in
+DistServe~\cite{zhong2024distserve} and Splitwise~\cite{patel2024splitwise}. These works study interference
+between \emph{phases} inside the engine; we study interference between \emph{tenants} that arises before a
+request reaches it.
 
-\paragraph{TTFT and token latency}
-Interactive LLM services are commonly evaluated by time-to-first-token (TTFT), dominated by queueing and prefill,
-and by time-per-output-token or inter-token latency, dominated by decode~\cite{zhong2024distserve,liu2024andes}.
-We distinguish \emph{user-facing} TTFT, measured from when a client offers a request, from \emph{backend} TTFT,
-measured from when the request is sent to the engine; the difference is time spent waiting in front of the engine.
+\paragraph{Continuous batching and vLLM}
+Orca's iteration-level scheduling admits and retires requests between decode iterations~\cite{yu2022orca}; vLLM's
+PagedAttention allocates the KV cache in blocks so that many sequences can be resident at
+once~\cite{kwon2023pagedattention}; other engines adopt related designs~\cite{zheng2024sglang,holmes2024fastgen}.
+With continuous batching a long-output request does not stall the batch, but it does hold a sequence slot and KV
+blocks for its lifetime. Our direct-path and backend measurements (H2, H4) test whether, at our load, the engine
+absorbs a decode-heavy competitor without harming co-tenants.
 
-\paragraph{Continuous batching and KV-cache management}
-Orca introduced iteration-level scheduling, which admits and retires requests between decode iterations instead
-of waiting for a whole batch to finish~\cite{yu2022orca}. vLLM's PagedAttention allocates the KV cache in
-fixed-size blocks, raising the number of concurrently resident sequences~\cite{kwon2023pagedattention}; other
-engines adopt related designs~\cite{zheng2024sglang,holmes2024fastgen}. With continuous batching, a long-output
-request does not stall the batch, but it does hold a sequence slot and KV blocks for its whole lifetime.
+\paragraph{Token-based fairness and quotas}
+Sheng et al.\ argue that request counts are a poor fairness unit for LLM serving and propose the Virtual Token
+Counter, which weights service by input and output tokens with separate costs~\cite{sheng2024fairness}; it descends
+from weighted fair queueing~\cite{demers1989fair}. Such schedulers decide \emph{which} tenant is served next. We
+instead hold a simple, widely deployed policy fixed (an FCFS concurrency cap in front of an engine) and measure how
+much interference remains between tenants with \emph{equal} token budgets but different request shapes. Our results
+quantify the occupancy gap that token-weighted schemes target; they do not evaluate those schemes.
 
-\paragraph{Concurrency limits, head-of-line blocking and gateway queueing}
-Deployments often place an API gateway or router in front of engines, with a cap on in-flight requests to bound
-memory, protect latency, or enforce tenant limits. A capped FCFS gateway is a multi-server queue: when all $C$ slots
-are busy, new arrivals wait, regardless of how small their own work is. This is head-of-line blocking at the
-admission layer. In such a queue, waiting depends on the distribution of holding times and of arrivals, not only
-on their means; bursts of long holders can exhaust all slots even at moderate mean utilization. Queue-aware LLM
-schedulers and admission controllers address this with request prioritization, output-length prediction or
-preemption~\cite{wu2023fastserve,fu2024ltr,patke2024qlm,sun2024llumnix}.
+\paragraph{Admission control and SLO-aware serving}
+Serving systems for DNNs and LLMs control admission, batching and placement to meet latency
+objectives~\cite{crankshaw2017clipper,romero2021infaas,gujarati2020clockwork,li2023alpaserve}; LLM-specific
+systems add queue management with request groups and SLOs~\cite{patke2024qlm}, live migration across
+instances~\cite{sun2024llumnix}, and quality-of-experience-aware token delivery~\cite{liu2024andes}. These works
+design policies and evaluate them against baselines. X2 is a measurement study of one fixed admission policy, aimed
+at quantifying a specific cross-tenant effect and locating it.
 
-\paragraph{Fairness and multi-tenant isolation}
-Token-based fairness for LLM serving has been formalized by Sheng et al.\ (Virtual Token Counter), who argue
-that request counts are a poor fairness unit and weight service by input and output tokens~\cite{sheng2024fairness}.
-Interference between co-located workloads, and its effect on tail latency, is a long-standing systems
-concern~\cite{dean2013tail,li2014tales,leverich2014reconciling,lo2015heracles}, as is predictable latency for
-shared DNN serving~\cite{gujarati2020clockwork}. Our question sits between these lines: if each tenant receives the
-same \emph{token} budget, can the \emph{shape} of one tenant's requests still change another tenant's latency, and
-where in the stack does the change arise?
+\paragraph{Output-length-aware scheduling}
+Because output length determines decode time, several systems predict it: to group requests of similar
+length~\cite{zheng2023response}, to size KV allocations~\cite{jin2023s3}, to approximate shortest-job-first by
+ranking~\cite{fu2024ltr}, or to preempt long jobs with a multi-level feedback queue~\cite{wu2023fastserve}. Their
+premise, that long-output requests delay short ones in a shared queue, is the mechanism whose size X2 measures under
+equal token budgets. X2's data are consistent with the premise in a binding FCFS queue (descriptively) and bound
+its size at the tested operating points.
 
-\paragraph{Why measure rather than assume}
-The direction of the effect is intuitive; its magnitude is not. It depends on whether the cap binds, on the
-arrival process, on engine batching, and on the platform. Prior work also shows that benchmark conclusions about
-small latency differences are fragile to measurement setup and analysis
-choices~\cite{mytkowicz2009wrong,kalibera2013rigorous,hoefler2015benchmarking}. We therefore fix hypotheses and
-analysis in advance~\cite{nosek2018preregistration} and test equivalence explicitly where the claim is
-``no effect''~\cite{schuirmann1987tost,lakens2017equivalence}.
+\paragraph{Shared-infrastructure interference}
+Interference between co-located workloads and its effect on tail latency is a long-standing
+concern~\cite{dean2013tail,li2014tales,leverich2014reconciling,lo2015heracles}, as is predictable latency for shared
+DNN serving~\cite{gujarati2020clockwork}. Most of this work concerns contention for hardware (cores, caches, memory
+bandwidth, network). In our setting the measured contention point is a logical resource, the gateway's admission
+slots, while the GPU engine itself showed only a small effect.
+
+\paragraph{Queueing and capacity planning}
+A global cap of $C$ in-flight requests in FCFS order makes the gateway a multi-server queue. By Little's
+law~\cite{little1961proof}, mean occupancy equals arrival rate times mean holding time, so token-matched competitors
+with longer holds raise mean occupancy. Waiting, however, depends on how often occupancy reaches the cap, which
+depends on the variability of arrivals and of holding times as well as on their
+means~\cite{kingman1961single,harcholbalter2013performance}. This is the textbook reason why the same mean slot demand
+can produce different queueing (\S\ref{sec:disc:op}).
+
+\paragraph{Rigorous performance measurement}
+Conclusions about small latency differences are fragile to measurement setup, environment and analysis
+choices~\cite{mytkowicz2009wrong,kalibera2013rigorous,hoefler2015benchmarking,maricq2018taming}. We therefore
+preregister hypotheses and analysis~\cite{nosek2018preregistration}, use seeds rather than requests as independent
+units, test equivalence explicitly where the claim is ``no effect''~\cite{schuirmann1987tost,lakens2017equivalence},
+and control multiplicity with Holm's procedure~\cite{holm1979simple}.

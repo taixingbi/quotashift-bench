@@ -3,8 +3,10 @@
     uv run python paper/scripts/make_assets.py          # from the repository root
 
 Read-only with respect to the research record: it reads the frozen confirmatory analysis
-(reports/x2/ANALYSIS_X2.json), the descriptive outputs of scripts/x2_final_descriptive.py and
-scripts/x2_v5_operating_point.py (reports/x2/final/tables/*.csv), the per-platform qualification and
+(reports/x2/ANALYSIS_X2.json), the full-precision descriptive outputs of scripts/x2_final_descriptive.py and
+scripts/x2_v5_operating_point.py (reports/x2/final/{DESCRIPTIVE_X2,V5_X2_OPERATING_POINT}.json; the 4-decimal
+CSV exports of the same values are not used, so that printed 3-decimal values are rounded once, from full
+precision, and agree with ANALYSIS_X2.json), the per-platform qualification and
 rate-selection records (experiments/x2/<p>/{QUALIFICATION,RATES}.json), the evidence audit
 (reports/x2/final/FINAL_EVIDENCE_AUDIT.json) and, for the illustrative timeline only, the raw per-request
 records of one preregistered seed (results/x2_g0m0_X2a_*/*_fcfs_23000/requests.parquet, git-ignored; the
@@ -15,7 +17,6 @@ number in a generated table or figure comes from one of these files.
 
 from __future__ import annotations
 
-import csv
 import glob
 import hashlib
 import json
@@ -57,11 +58,6 @@ def src(p: Path) -> Path:
     return p
 
 
-def rows(name: str) -> list[dict]:
-    with src(FINAL / "tables" / name).open() as f:
-        return list(csv.DictReader(f))
-
-
 def jload(p: Path) -> dict:
     return json.loads(src(p).read_text())
 
@@ -80,9 +76,33 @@ def fmt_p(p: float) -> str:
     return rf"${m:.1f}\times10^{{{e}}}$"
 
 
+def fmt_b(x: float) -> str:
+    """3 decimals, except a bound that would print as 1.000 without being 1 gets 4 (so an interval that
+    includes 1 never looks as if it excluded it, and vice versa)."""
+    return f"{x:.4f}" if f"{x:.3f}" == "1.000" and abs(x - 1.0) > 5e-5 else f"{x:.3f}"
+
+
+def fmt_ci(v: float, ci: list[float]) -> str:
+    return f"{v:.3f} [{fmt_b(ci[0])}, {fmt_b(ci[1])}]"
+
+
+def load_cells(desc: dict, an: dict) -> dict[tuple[str, str], dict]:
+    """(block, platform) -> full-precision cell record; asserts identity with the frozen confirmatory output."""
+    out = {}
+    for key, c in desc["cells"].items():
+        p, b = key.split("/")
+        out[(b, p)] = c
+    for p in PLATS:
+        for b, h in (("X2a", "H1"), ("X2c", "H2"), ("X2d", "H3")):
+            fz, ds = an["platforms"][p][h]["primary"], out[(b, p)]["primary"]
+            assert fz["ratio"] == ds["ratio"] and fz["ci95"] == ds["ci95"] and fz["n"] == ds["n"], (p, b)
+        assert an["platforms"][p]["H4"]["ratio"] == out[("X2a", p)]["backend_ratio"]["ratio"], p
+    return out
+
+
 def holm_adjusted(ps: dict[str, float]) -> dict[str, float]:
     """Holm step-down adjusted p-values (monotone, capped at 1), from the frozen unadjusted p-values."""
-    order = sorted(ps, key=ps.get)
+    order = sorted(ps, key=lambda k: ps[k])
     m, out, run = len(ps), {}, 0.0
     for i, k in enumerate(order):
         run = max(run, min(1.0, (m - i) * ps[k]))
@@ -91,71 +111,71 @@ def holm_adjusted(ps: dict[str, float]) -> dict[str, float]:
 
 
 # ---------------------------------------------------------------------------------------------- figures
-def fig_effects(cells: list[dict]) -> None:
+def fig_effects(cells: dict) -> None:
     """Forest plot: 16 cells (4 designs x 4 platforms), ratio with 95 % CI on a log axis."""
-    designs = [("X2a", "X2a: D vs S, gateway C=8"), ("X2b", "X2b: A/A-ind, gateway C=8"),
-               ("X2c", "X2c: D vs S, direct vLLM"), ("X2d", "X2d: D vs S, gateway C=32")]
-    by = {(r["block"], r["platform"]): r for r in cells}
-    fig, ax = plt.subplots(figsize=(3.45, 3.7))
+    designs = [("X2a", "X2a  D vs S, gateway C = 8 (H1, H4)"), ("X2b", "X2b  A/A noise floor, gateway C = 8"),
+               ("X2c", "X2c  D vs S, direct vLLM (H2)"), ("X2d", "X2d  D vs S, gateway C = 32 (H3)")]
+    fig, ax = plt.subplots(figsize=(3.45, 3.9))
     y, yt, yl, gy = 0.0, [], [], []
     for b, title in designs:
-        gy.append((y - 0.15, title))
-        y -= 0.85
+        gy.append((y - 0.1, title))
+        y -= 0.8
         for p in PLATS:
-            r = by[(b, p)]
-            v, lo, hi = float(r["ratio"]), float(r["ci95_lo"]), float(r["ci95_hi"])
-            ax.plot([lo, hi], [y, y], color=COLOR[p], linewidth=1.6, solid_capstyle="round")
+            c = cells[(b, p)]["primary"]
+            v, (lo, hi) = c["ratio"], c["ci95"]
+            ax.plot([lo, hi], [y, y], color=COLOR[p], linewidth=1.6, solid_capstyle="round", zorder=3)
             ax.plot(v, y, marker=MARKER[p], color=COLOR[p], markersize=4.2, markeredgecolor="white",
-                    markeredgewidth=0.6, linestyle="none")
+                    markeredgewidth=0.6, linestyle="none", zorder=4)
             yt.append(y)
             yl.append(SHORT[p])
-            y -= 0.62
-        y -= 0.35
+            y -= 0.6
+        y -= 0.45
     ax.axvspan(0.8, 1.25, color="#f3f3f3", zorder=0)
-    ax.axvline(1.0, color=INK2, linewidth=0.7)
-    ax.axvline(1.25, color=INK, linewidth=0.9, linestyle=(0, (4, 2)))
+    ax.axvline(1.0, color=INK2, linewidth=0.7, zorder=1)
+    ax.axvline(1.25, color=INK, linewidth=0.9, linestyle=(0, (4, 2)), zorder=1)
     ax.set_xscale("log")
-    ticks = [0.95, 1.0, 1.05, 1.1, 1.15, 1.25]
+    ticks = [0.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25]
     ax.xaxis.set_major_locator(FixedLocator(ticks))
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
     ax.xaxis.set_minor_formatter(NullFormatter())
-    ax.set_xlim(0.955, 1.29)
+    ax.set_xlim(0.955, 1.28)
     ax.set_yticks(yt, yl)
     ax.tick_params(axis="y", length=0)
     for gyy, t in gy:
-        ax.text(0.957, gyy, t, fontsize=7, fontweight="bold", va="center", ha="left")
-    ax.text(1.255, 0.05, "H1\nthreshold", fontsize=6, ha="left", va="top", color=INK)
-    ax.set_ylim(y + 0.2, 0.35)
-    ax.set_xlabel("Victim mean user TTFT ratio, attack / control (log scale)")
+        ax.text(0.958, gyy, t, fontsize=6.8, fontweight="bold", va="center", ha="left", zorder=5,
+                bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.6})
+    ax.text(1.245, y + 0.55, "H1 threshold\n(1.25)", fontsize=6.2, ha="right", va="bottom", color=INK, zorder=5,
+            bbox={"facecolor": "#f3f3f3", "edgecolor": "none", "pad": 0.4})
+    ax.set_ylim(y + 0.3, 0.3)
+    ax.set_xlabel("Victim user-TTFT ratio, attack / control (log scale)")
     style(ax)
     fig.savefig(FIG / "fig_effects_forest.pdf", metadata=PDF_META)
     plt.close(fig)
 
 
-def fig_decomposition(dec: list[dict]) -> None:
-    """X2a: victim user TTFT split into gateway-queue wait and backend TTFT, per platform and arm (ms)."""
-    by = {(r["platform"], r["arm"]): r for r in dec}
-    fig, ax = plt.subplots(figsize=(3.45, 2.35))
+def fig_decomposition(cells: dict) -> None:
+    """X2a: victim user TTFT split into backend TTFT and gateway-queue wait, per platform and arm (ms)."""
+    fig, ax = plt.subplots(figsize=(3.45, 2.45))
     y, yt, yl = 0.0, [], []
     for p in PLATS:
+        m = cells[("X2a", p)]["means_ms"]
         for arm in ("control", "attack"):
-            r = by[(p, arm)]
-            be, gq = float(r["backend_ttft_mean_ms"]), float(r["gateway_queue_mean_ms"])
+            be, gq = m[arm]["backend_ttft_mean_ms"], m[arm]["gateway_queue_mean_ms"]
             ax.barh(y, be, height=0.62, color="#84b9f3", edgecolor="white", linewidth=1.0)
             ax.barh(y, gq, left=be, height=0.62, color="#f47230", edgecolor="white", linewidth=1.0)
             ax.text(be + gq + 2, y, f"{be + gq:.1f}", va="center", fontsize=6.5, color=INK)
             yt.append(y)
-            yl.append(f"{SHORT[p]}  {'S (ctl)' if arm == 'control' else 'D (att)'}")
+            yl.append(f"{SHORT[p]}, {'control (S)' if arm == 'control' else 'attack (D)'}")
             y -= 0.75
         y -= 0.45
     ax.set_yticks(yt, yl)
     ax.tick_params(axis="y", length=0)
     ax.set_xlim(0, 228)
-    ax.set_xlabel("Victim mean TTFT (ms), X2a, gateway C=8")
+    ax.set_xlabel("Victim mean user TTFT (ms), X2a, gateway C = 8")
     from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(color="#84b9f3", label="backend TTFT (t_first_token - t_sent)"),
-                       Patch(color="#f47230", label="gateway FCFS queue (t_sent - t_offered)")],
-              loc="lower center", bbox_to_anchor=(0.42, 1.0), frameon=False, handlelength=1.2, ncol=1)
+    ax.legend(handles=[Patch(color="#84b9f3", label=r"backend TTFT ($t_{first} - t_{sent}$)"),
+                       Patch(color="#f47230", label=r"gateway queue wait ($t_{sent} - t_{off}$)")],
+              loc="lower center", bbox_to_anchor=(0.4, 1.0), frameon=False, handlelength=1.2, ncol=1)
     style(ax)
     fig.savefig(FIG / "fig_x2a_decomposition.pdf", metadata=PDF_META)
     plt.close(fig)
@@ -175,10 +195,10 @@ def fig_calibration() -> None:
         ax.plot(lo, d["inputs"][str(d["low"])]["rho_ctl"], marker=MARKER[p], markersize=7.5,
                 markerfacecolor="none", markeredgecolor=INK, markeredgewidth=0.8, linestyle="none")
     ax.axhline(0.43, color=INK, linewidth=0.8, linestyle=(0, (4, 2)))
-    ax.text(4.2, 0.445, "target control slot demand 0.43", fontsize=6.5, va="bottom")
+    ax.text(13, 0.415, r"target $\rho_{ctl}$ = 0.43", fontsize=6.5, va="top", ha="left")
     ax.set_xscale("log")
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
-    ax.set_xlabel("Offered competitor load (authorized tok/s, log scale)")
+    ax.set_xlabel(r"Nominal competitor load $L$ (authorized tok/s, log scale)")
     ax.set_ylabel(r"Control slot demand $\rho_{ctl}$")
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), frameon=False, ncol=2, handlelength=1.6)
     style(ax)
@@ -202,10 +222,12 @@ def fig_timeline() -> bool:
             return False
         runs[arm] = pd.read_parquet(src(Path(hits[0])))
     fig, axes = plt.subplots(2, 1, figsize=(7.0, 2.6), sharex=True)
-    panels = [("control", "Control arm: short competitor (S, 64 in / 64 out), 192 requests"),
-              ("attack", "Attack arm: decode-heavy competitor (D, 64 in / 256 out), 77 requests")]
+    panels = [("control", "Control arm: short competitor (S, 64 in / 64 out)"),
+              ("attack", "Attack arm: decode-heavy competitor (D, 64 in / 256 out)")]
     for ax, (arm, title) in zip(axes, panels, strict=True):
         r = runs[arm]
+        cr = r[r.workload_class == "competitor"]
+        title += f", {len(cr)} requests, mean slot hold {(cr.t_terminal - cr.t_sent).mean():.2f} s"
         ev = []
         for _, q in r.iterrows():
             if q["t_sent"] == q["t_sent"] and q["t_terminal"] == q["t_terminal"]:
@@ -261,23 +283,23 @@ def tab_platforms(audit: dict) -> None:
         lines.append(
             f"{p} & {'Qwen2.5-7B-Instruct' if p.endswith('m0') else 'Mistral-7B-Instruct-v0.3'} & "
             f"{'RTX 3090' if g0 else 'L4 (g6.xlarge)'} & {'wired LAN (A4)' if g0 else 'in-VPC'} & "
-            f"{'A3 seq.' if p.endswith('m1') else 'frozen'} & {q['phase1']['facts']['kv_tokens']:,} & "
+            f"{'sequential (A3)' if p.endswith('m1') else 'frozen'} & {q['phase1']['facts']['kv_tokens']:,} & "
             f"{q['phase1']['hold_s_mean']:.2f} & {rates['low']} & {rho:.3f} & {a['main']['wall_min']:.0f} \\\\")
     w("tab_platforms.tex", r"""\begin{table*}[t]
 \centering
-\caption{The four platforms. Each was qualified and load-calibrated on its own, with no anchor platform. KV = the
-KV-cache capacity reported at qualification (tokens); hold = the platform's isolated short-request slot hold time
-(Phase~1, mean of probes); low = the competitor load selected by calibration~A (authorized tok/s); $\rho_{ctl}$ =
-realised control slot demand at that load (3 seeds); main = main-stage wall time. All platforms: vLLM 0.17.1, fp16,
-\texttt{max\_model\_len} 4096, prefix caching on, \texttt{max\_num\_seqs} 256, \texttt{max\_num\_batched\_tokens}
-2048, GPU memory utilization 0.80. Sources: \texttt{experiments/x2/<p>/\{QUALIFICATION,RATES\}.json},
-\texttt{reports/x2/final/FINAL\_EVIDENCE\_AUDIT.json}.}
+\caption{The four platforms, each qualified and calibrated independently (no anchor platform). KV: KV-cache
+capacity at qualification (tokens). Hold: isolated short-request slot hold time (Phase~1 mean). $L$: nominal
+competitor load selected by calibration~A (authorized tok/s); the realized main-stage load differs slightly because
+request counts are integers (Table~\ref{tab:operating}). $\rho_{\mathrm{ctl}}$: calibration control-arm slot demand
+at $L$ (3 seeds, i.i.d.\ arrivals). Main: main-stage wall time. Serving template on all four: vLLM 0.17.1, fp16,
+\texttt{max\_model\_len} 4096, prefix caching, \texttt{max\_num\_seqs} 256, \texttt{max\_num\_batched\_tokens}
+2048, GPU memory utilization 0.80.}
 \label{tab:platforms}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{lllllrrrrr}
 \toprule
-ID & Model & GPU & Runner path & Token counter & KV & hold (s) & low & $\rho_{ctl}$ & main (min)\\
+ID & Model & GPU & Runner path & Token counter & KV & Hold (s) & $L$ & $\rho_{\mathrm{ctl}}$ & Main (min)\\
 \midrule
 """ + "\n".join(lines) + r"""
 \bottomrule
@@ -286,92 +308,49 @@ ID & Model & GPU & Runner path & Token counter & KV & hold (s) & low & $\rho_{ct
 """)
 
 
-def tab_confirmatory(an: dict, cells: list[dict]) -> None:
+def tab_confirmatory(an: dict, cells: dict) -> None:
     fam = an["families"]
     h1adj = holm_adjusted(fam["F-H1"])
     h23adj = holm_adjusted(fam["F-H23"])
-    back = {r["platform"]: r for r in cells if r["block"] == "X2a"}
-    L = []
+    L = [r"\multicolumn{6}{l}{\textbf{H1} (primary). X2a, $C=8$, $n=24$: $R>1.25$; one-sided $t$; Holm over 4 "
+         r"platforms (F-H1)}\\"]
     for p in PLATS:
         P = an["platforms"][p]
         h1 = P["H1"]["primary"]
-        L.append(
-            rf"{SHORT[p]} & {h1['ratio']:.3f} [{h1['ci95'][0]:.3f}, {h1['ci95'][1]:.3f}] & {fmt_p(P['H1']['p'])} & "
-            rf"{'1.000' if h1adj[p] >= 1 else fmt_p(h1adj[p])} & {'supported' if P['H1']['supported'] else 'not supported'} \\")
-    t1 = "\n".join(L)
-    L = []
-    for p in PLATS:
-        P = an["platforms"][p]
-        for h in ("H2", "H3"):
+        L.append(rf"H1 & {SHORT[p]} & {fmt_ci(h1['ratio'], h1['ci95'])} & {fmt_p(P['H1']['p'])} & "
+                 rf"{'1.000' if h1adj[p] >= 1 else fmt_p(h1adj[p])} & "
+                 rf"{'supported' if P['H1']['supported'] else 'not supported'} \\")
+    L.append(r"\midrule")
+    L.append(r"\multicolumn{6}{l}{\textbf{H2} (X2c, direct vLLM) and \textbf{H3} (X2d, $C=32$), $n=10$: "
+             r"equivalence within [0.8, 1.25]; TOST; Holm over 8 (F-H23)}\\")
+    for h in ("H2", "H3"):
+        for p in PLATS:
+            P = an["platforms"][p]
             pr = P[h]["primary"]
-            L.append(
-                rf"{SHORT[p] if h == 'H2' else ''} & {h} ({'direct' if h == 'H2' else 'C=32'}) & {pr['ratio']:.3f} "
-                rf"[{pr['ci95'][0]:.3f}, {pr['ci95'][1]:.3f}] & {fmt_p(P[h]['p_tost'])} & "
-                rf"{fmt_p(h23adj[f'{h}_{p}'])} & {'equivalent' if P[h]['equivalent'] else 'not shown'} \\")
-    t23 = "\n".join(L)
-    L = []
+            L.append(rf"{h} & {SHORT[p]} & {fmt_ci(pr['ratio'], pr['ci95'])} & {fmt_p(P[h]['p_tost'])} & "
+                     rf"{fmt_p(h23adj[f'{h}_{p}'])} & {'equivalent' if P[h]['equivalent'] else 'not shown'} \\")
+    L.append(r"\midrule")
+    L.append(r"\multicolumn{6}{l}{\textbf{H4} (X2a, $C=8$, $n=24$): backend-TTFT ratio within [0.9, 1.1] (TOST, "
+             r"$\alpha=0.05$) \emph{and} engine queue negligible in all 48 arms; not Holm-adjusted}\\")
     for p in PLATS:
         P = an["platforms"][p]["H4"]
-        b = back[p]
-        L.append(
-            rf"{SHORT[p]} & {P['ratio']:.3f} [{float(b['backend_ci95_lo']):.3f}, {float(b['backend_ci95_hi']):.3f}] & "
-            rf"{fmt_p(P['p_tost'])} & {'yes' if P['engine']['all_negligible'] else 'no'} & "
-            rf"{'holds' if P['holds'] else 'fails'} \\")
-    t4 = "\n".join(L)
+        b = cells[("X2a", p)]["backend_ratio"]
+        L.append(rf"H4 & {SHORT[p]} & {fmt_ci(P['ratio'], b['ci95'])} & {fmt_p(P['p_tost'])} & --- & "
+                 rf"{'holds' if P['holds'] else 'fails'} (engine queue "
+                 rf"{'negligible' if P['engine']['all_negligible'] else 'not negligible'}) \\")
     w("tab_confirmatory.tex", r"""\begin{table*}[t]
 \centering
-\caption{Confirmatory results of the frozen analysis (\texttt{reports/x2/ANALYSIS\_X2.json}). Ratios are geometric
-means over seeds of the per-seed attack/control ratio of victim mean user TTFT, with two-sided 95\% $t$ intervals.
-Unadjusted $p$ and decisions are copied from the frozen output; Holm-adjusted $p$ values are the step-down
-transform of the frozen unadjusted values (F-H1: $m=4$; F-H23: $m=8$) and reproduce the frozen decisions at
-$\alpha=0.05$.}
+\caption{Confirmatory results of the frozen analysis. $R$: geometric mean over seeds of the per-seed attack/control
+ratio of victim mean user TTFT (H4: of backend TTFT), with a two-sided 95\% $t$ interval. Unadjusted $p$ values and
+all decisions are copied from \texttt{ANALYSIS\_X2.json}; Holm-adjusted $p$ values are the step-down transform of
+the frozen unadjusted values and reproduce the frozen decisions at $\alpha=0.05$. A bound printed with four decimals
+would otherwise round to 1.000.}
 \label{tab:confirmatory}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lllll}
-\toprule
-\multicolumn{5}{l}{\textbf{H1} (primary): X2a ratio $>1.25$; one-sided $t$; Holm over 4 platforms; $n=24$}\\
-Platform & Ratio [95\% CI] & $p$ & Holm $p$ & Decision\\
-\midrule
-""" + t1 + r"""
-\midrule
-\multicolumn{5}{l}{\textbf{H2/H3}: X2c/X2d equivalent within [0.8, 1.25]; TOST; Holm over 8; $n=10$}\\
-\end{tabular}
+\setlength{\tabcolsep}{5pt}
 \begin{tabular}{llllll}
-Platform & Test & Ratio [95\% CI] & $p_{\mathrm{TOST}}$ & Holm $p$ & Decision\\
-\midrule
-""" + t23 + r"""
-\midrule
-\end{tabular}
-\begin{tabular}{lllll}
-\multicolumn{5}{l}{\textbf{H4}: X2a backend TTFT within [0.9, 1.1] (TOST) and engine queue negligible}\\
-Platform & Backend ratio [95\% CI] & $p_{\mathrm{TOST}}$ & Engine q. negl. & Decision\\
-\midrule
-""" + t4 + r"""
-\bottomrule
-\end{tabular}
-\end{table*}
-""")
-
-
-def tab_cells(cells: list[dict]) -> None:
-    by = {(r["block"], r["platform"]): r for r in cells}
-    L = []
-    for b, d in [("X2a", "D vs S, C=8"), ("X2b", "A/A-ind, C=8"), ("X2c", "D vs S, direct"), ("X2d", "D vs S, C=32")]:
-        c = [f"{float(by[(b, p)]['ratio']):.3f} [{float(by[(b, p)]['ci95_lo']):.3f}, {float(by[(b, p)]['ci95_hi']):.3f}]"
-             for p in PLATS]
-        L.append(rf"{b} & {d} & {by[(b, 'g0m0')]['n']} & " + " & ".join(c) + r" \\")
-    w("tab_cells.tex", r"""\begin{table*}[t]
-\centering
-\caption{All 16 cells (descriptive view of the preregistered cells): geometric-mean ratio, attack/control, of victim
-mean user TTFT with 95\% $t$ interval over seeds. Every cell is in stratum E$\wedge$Vb (execution-feasible, feasible
-baseline victim SLO), and the frozen per-cell classification is \emph{equivalent} (90\% CI inside [0.8, 1.25]) for
-all 16. Source: \texttt{reports/x2/final/tables/cells\_primary.csv}.}
-\label{tab:cells}
-\small
-\begin{tabular}{llrllll}
 \toprule
-Cell & Comparison & $n$ & """ + " & ".join(LABEL[p].replace("/", "/") for p in PLATS) + r"""\\
+Test & Platform & $R$ [95\% CI] & $p$ (H2--H4: $p_{\mathrm{TOST}}$) & Holm-adj.\ $p$ & Frozen decision\\
 \midrule
 """ + "\n".join(L) + r"""
 \bottomrule
@@ -380,34 +359,61 @@ Cell & Comparison & $n$ & """ + " & ".join(LABEL[p].replace("/", "/") for p in P
 """)
 
 
-def tab_mechanism(dec: list[dict], con: list[dict]) -> None:
-    by = {(r["platform"], r["arm"]): r for r in dec}
-    cb = {(r["platform"], r["contrast"].split(" ")[0]): r for r in con}
+def tab_cells(cells: dict) -> None:
+    L = []
+    for b, d in [("X2a", "D vs S, $C=8$"), ("X2b", "A/A, $C=8$"), ("X2c", "D vs S, direct"),
+                 ("X2d", "D vs S, $C=32$")]:
+        c = [fmt_ci(cells[(b, p)]["primary"]["ratio"], cells[(b, p)]["primary"]["ci95"]) for p in PLATS]
+        L.append(rf"{b} & {d} & {cells[(b, 'g0m0')]['n']} & " + " & ".join(c) + r" \\")
+    w("tab_cells.tex", r"""\begin{table*}[t]
+\centering
+\caption{All 16 preregistered cells: $R$ [95\% CI], attack/control ratio of victim mean user TTFT. All cells are
+in stratum E$\wedge$Vb, and the frozen per-cell classification is \emph{equivalent} (90\% CI inside [0.8, 1.25])
+for all 16. X2b is the A/A noise floor (independently re-drawn short competitor in both arms).}
+\label{tab:cells}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llrllll}
+\toprule
+Cell & Comparison & $n$ & """ + " & ".join(LABEL[p] for p in PLATS) + r"""\\
+\midrule
+""" + "\n".join(L) + r"""
+\bottomrule
+\end{tabular}
+\end{table*}
+""")
+
+
+def tab_mechanism(cells: dict, desc: dict) -> None:
     L = []
     for p in PLATS:
-        c, a = by[(p, "control")], by[(p, "attack")]
-        du = float(cb[(p, "added_user_ttft_ms")]["ratio_of_ratios"])
-        dq = float(cb[(p, "added_gateway_queue_ms")]["ratio_of_ratios"])
-        k32, kd = cb[(p, "C8_vs_C32")], cb[(p, "gateway_C8_vs_direct")]
+        m = cells[("X2a", p)]["means_ms"]
+        c, a = m["control"], m["attack"]
+        con = desc["contrasts"][p]
+        du = con["added_user_ttft_ms (X2a attack - control)"]
+        dq = con["added_gateway_queue_ms (X2a attack - control)"]
+        assert abs(du - (a["user_ttft_mean_ms"] - c["user_ttft_mean_ms"])) < 1e-9, p
+        k32, kd = con["C8_vs_C32 (X2a/X2d)"], con["gateway_C8_vs_direct (X2a/X2c)"]
         L.append(
-            rf"{SHORT[p]} & {float(c['user_ttft_mean_ms']):.1f} $\to$ {float(a['user_ttft_mean_ms']):.1f} & "
-            rf"+{du:.2f} & +{dq:.2f} & {100 * dq / du:.0f}\% & "
-            rf"{float(c['backend_ttft_mean_ms']):.1f} $\to$ {float(a['backend_ttft_mean_ms']):.1f} & "
-            rf"{float(k32['ratio_of_ratios']):.3f} [{float(k32['ci95_lo']):.3f}, {float(k32['ci95_hi']):.3f}] & "
-            rf"{float(kd['ratio_of_ratios']):.3f} [{float(kd['ci95_lo']):.3f}, {float(kd['ci95_hi']):.3f}] \\")
+            rf"{SHORT[p]} & {c['user_ttft_mean_ms']:.1f} $\to$ {a['user_ttft_mean_ms']:.1f} & +{du:.2f} & "
+            rf"+{dq:.2f} & {100 * dq / du:.0f}\% & "
+            rf"{c['backend_ttft_mean_ms']:.1f} $\to$ {a['backend_ttft_mean_ms']:.1f} & "
+            rf"{fmt_ci(k32['ratio_of_ratios'], k32['ci95'])} & {fmt_ci(kd['ratio_of_ratios'], kd['ci95'])} \\")
     w("tab_mechanism.tex", r"""\begin{table*}[t]
 \centering
-\caption{Descriptive (not preregistered, no tests). Left: X2a arm means over seeds of victim user TTFT, the added user
-TTFT and added gateway-queue wait (attack $-$ control), the share of the added TTFT spent in the gateway queue, and
-backend TTFT. Right: ratios of cell ratios with Welch 95\% intervals; X2a, X2c and X2d share seeds 23000--23009, so
-treating the cells as independent is a descriptive simplification. Sources:
-\texttt{reports/x2/final/tables/\{x2a\_decomposition\_ms,contrasts\_descriptive\}.csv}.}
+\caption{Where the X2a delay arises (descriptive; not preregistered; no tests). Left: arm means over 24 seeds,
+control $\to$ attack, and the attack$-$control differences $\Delta$ in milliseconds; queue share $=\Delta$queue$/
+\Delta$user. Right: ratios of cell ratios with Welch 95\% intervals. X2a, X2c and X2d share seeds 23000--23009, so
+these intervals, which treat the cells as independent, are approximate.}
 \label{tab:mechanism}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{llrrrlll}
 \toprule
-Platform & User TTFT (ms) & $\Delta$user & $\Delta$queue & Queue share & Backend TTFT (ms) & X2a/X2d (C=8 vs 32) & X2a/X2c (C=8 vs direct)\\
+ & \multicolumn{5}{c}{X2a victim TTFT decomposition (ms)} & \multicolumn{2}{c}{Ratio of cell ratios}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-8}
+Platform & User TTFT & $\Delta$user & $\Delta$queue & Queue share & Backend TTFT & X2a/X2d ($C$ 8 vs 32) &
+X2a/X2c ($C$ 8 vs direct)\\
 \midrule
 """ + "\n".join(L) + r"""
 \bottomrule
@@ -416,18 +422,19 @@ Platform & User TTFT (ms) & $\Delta$user & $\Delta$queue & Queue share & Backend
 """)
 
 
-def tab_heterogeneity(cells: list[dict]) -> None:
-    r = {x["platform"]: float(x["ratio"]) for x in cells if x["block"] == "X2a"}
+def tab_heterogeneity(cells: dict, desc: dict) -> None:
+    r = {p: cells[("X2a", p)]["primary"]["ratio"] for p in PLATS}
+    sp = desc["x2a_spread"]
+    assert abs(sp["range"] - (max(r.values()) - min(r.values()))) < 1e-12
     w("tab_heterogeneity.tex", r"""\begin{table}[t]
 \centering
-\caption{X2a ratio by model and GPU (descriptive; no interaction test was preregistered). The GPU contrast is a
-contrast of whole platforms (GPU, host, network path and runner differ together). Source:
-\texttt{reports/x2/final/tables/cells\_primary.csv}.}
+\caption{X2a ratio $R$ by model and GPU, and their quotients (descriptive; no interaction test was preregistered).
+The GPU quotient compares whole platforms: GPU, host, network path and runner differ together.}
 \label{tab:heterogeneity}
-\small
+\footnotesize
 \begin{tabular}{lrrr}
 \toprule
-X2a ratio & RTX 3090 & L4 & L4 / 3090\\
+X2a $R$ & RTX 3090 & L4 & L4 / RTX 3090\\
 \midrule
 """ + rf"""Qwen2.5-7B & {r['g0m0']:.3f} & {r['g1m0']:.3f} & {r['g1m0'] / r['g0m0']:.3f}\\
 Mistral-7B & {r['g0m1']:.3f} & {r['g1m1']:.3f} & {r['g1m1'] / r['g0m1']:.3f}\\
@@ -438,35 +445,41 @@ Mistral / Qwen & {r['g0m1'] / r['g0m0']:.3f} & {r['g1m1'] / r['g1m0']:.3f} & \\
 """)
 
 
-def tab_operating_point(op: list[dict]) -> None:
-    by: dict[str, dict] = {}
-    for x in op:
-        by.setdefault(x["cell"], {})[x["arm"]] = x
+def tab_operating_point(opj: dict, an: dict) -> None:
     L = []
     for cell, label in [("v5 A (L=200)", "v5 H1 cell"), ("X2a g0m0", "X2a g0m0"), ("X2a g0m1", "X2a g0m1"),
                         ("X2a g1m0", "X2a g1m0"), ("X2a g1m1", "X2a g1m1")]:
-        c, a = by[cell]["control"], by[cell]["attack"]
+        d = opj[cell]
+        c, a, rt = d["control"], d["attack"], d["ratio"]
+        if cell.startswith("X2a"):
+            p = cell.split()[1]
+            assert rt["ratio"] == an["platforms"][p]["H1"]["primary"]["ratio"], p
+            nominal = jload(REPO / "experiments" / "x2" / p / "RATES.json")["low"]
+        else:
+            nominal = int(cell.split("L=")[1].rstrip(")"))
         L.append(
-            rf"{label} & {c['n']} & {float(c['offered_tok_s']):.0f} & {float(c['slot_demand_rho']):.3f} / "
-            rf"{float(a['slot_demand_rho']):.3f} & {float(c['gw_inflight_mean']):.2f} / {float(a['gw_inflight_mean']):.2f} & "
-            rf"{float(c['gw_saturation_fraction']):.3f} / {float(a['gw_saturation_fraction']):.3f} & "
-            rf"{float(c['victim_gw_queue_ms']):.1f} / {float(a['victim_gw_queue_ms']):.1f} & "
-            rf"{float(c['competitor_gap_cv']):.2f} & {float(c['cell_ratio']):.3f} [{float(c['ratio_ci95_lo']):.3f}, "
-            rf"{float(c['ratio_ci95_hi']):.3f}] \\")
+            rf"{label} & {d['n_seeds']} & {nominal} & {c['offered_tok_s']:.1f} / {a['offered_tok_s']:.1f} & "
+            rf"{c['competitor_offered']:.0f} / {a['competitor_offered']:.0f} & "
+            rf"{c['slot_demand_rho']:.3f} / {a['slot_demand_rho']:.3f} & "
+            rf"{c['gw_inflight_mean']:.2f} / {a['gw_inflight_mean']:.2f} & "
+            rf"{100 * c['gw_saturation_fraction']:.1f} / {100 * a['gw_saturation_fraction']:.1f} & "
+            rf"{c['victim_gateway_queue_mean_ms']:.1f} / {a['victim_gateway_queue_mean_ms']:.1f} & "
+            rf"{c['competitor_gap_cv']:.2f} & {fmt_ci(rt['ratio'], rt['ci95'])} \\")
     w("tab_operating_point.tex", r"""\begin{table*}[t]
 \centering
-\caption{Operating points of the prior single-platform study (v5, H1 cell: Qwen2.5-7B, RTX 3090, iid uniform competitor
-arrivals) and of X2a, computed with identical definitions from frozen per-run records (descriptive; no tests). Pairs
-are control / attack. Slot demand $\rho=\sum(t_{\mathrm{terminal}}-t_{\mathrm{sent}})/(8\times120\,\mathrm{s})$;
-time at cap = fraction of the window with all 8 gateway slots busy; gap CV = coefficient of variation of competitor
-inter-arrival gaps (control arm; attack within $\pm0.02$). Source:
-\texttt{reports/x2/final/tables/v5\_x2\_operating\_point.csv}.}
+\caption{Operating points of the earlier single-platform study (v5 H1 cell; Qwen2.5-7B, RTX 3090; i.i.d.\ uniform
+competitor arrivals) and of X2a (stratified arrivals, A2), computed with identical definitions from frozen per-run
+records (descriptive; no tests). Pairs are control / attack. $L$: nominal load; realized: authorized competitor
+tokens per second actually scheduled (integer request counts). Time at cap: \% of the 120\,s window with all 8 gateway
+slots busy. Victim queue: mean victim gateway wait. Gap CV: coefficient of variation of competitor inter-arrival
+gaps (control; attack within $\pm0.02$).}
 \label{tab:operating}
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lrrllllll}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrlllllllr}
 \toprule
-Cell & $n$ & Load (tok/s) & $\rho$ & Mean in flight & Time at cap & Victim queue (ms) & Gap CV & Ratio [95\% CI]\\
+Cell & $n$ & $L$ & Realized tok/s & Requests & $\rho$ & Mean in flight & Time at cap (\%) & Victim queue (ms) &
+Gap CV & $R$ [95\% CI]\\
 \midrule
 """ + "\n".join(L) + r"""
 \bottomrule
@@ -480,24 +493,20 @@ def main() -> int:
     TAB.mkdir(parents=True, exist_ok=True)
     an = jload(REPO / "reports" / "x2" / "ANALYSIS_X2.json")
     audit = jload(FINAL / "FINAL_EVIDENCE_AUDIT.json")
+    desc = jload(FINAL / "DESCRIPTIVE_X2.json")
+    opj = jload(FINAL / "V5_X2_OPERATING_POINT.json")
     assert an["verdict"] == "NOT REPLICATED AT THIS POWER" and not an["synthetic_backend"] and not an["missing_cells"]
-    cells, dec, con, op = (rows("cells_primary.csv"), rows("x2a_decomposition_ms.csv"),
-                           rows("contrasts_descriptive.csv"), rows("v5_x2_operating_point.csv"))
-    # consistency: descriptive CSV cell ratios equal the frozen confirmatory ratios
-    for p in PLATS:
-        for b, h in (("X2a", "H1"), ("X2c", "H2"), ("X2d", "H3")):
-            v = next(float(r["ratio"]) for r in cells if r["platform"] == p and r["block"] == b)
-            assert abs(v - an["platforms"][p][h]["primary"]["ratio"]) < 6e-5, (p, b)
+    cells = load_cells(desc, an)  # asserts exact identity with the frozen confirmatory values
     fig_effects(cells)
-    fig_decomposition(dec)
+    fig_decomposition(cells)
     fig_calibration()
     tl = fig_timeline()
     tab_platforms(audit)
     tab_confirmatory(an, cells)
     tab_cells(cells)
-    tab_mechanism(dec, con)
-    tab_heterogeneity(cells)
-    tab_operating_point(op)
+    tab_mechanism(cells, desc)
+    tab_heterogeneity(cells, desc)
+    tab_operating_point(opj, an)
     (FIG / "SOURCES.json").write_text(json.dumps({"generator": "paper/scripts/make_assets.py",
                                                   "timeline_figure": tl, "inputs_sha256": SOURCES}, indent=1) + "\n")
     print(f"figures -> {FIG.relative_to(REPO)}, tables -> {TAB.relative_to(REPO)}; {len(SOURCES)} inputs hashed;"
